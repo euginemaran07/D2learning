@@ -99,19 +99,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Laptop className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
               <span>Practical Learning</span>
             </span>
-            <span className="text-emerald-700 hidden md:inline" aria-hidden="true">
+            <span className="text-emerald-700 hidden lg:inline" aria-hidden="true">
               |
             </span>
-            <span className="hidden md:inline-flex items-center gap-1.5 text-emerald-100/90">
+            <span className="hidden lg:inline-flex items-center gap-1.5 text-emerald-100/90">
               <Rocket className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
               <span>Future Ready Skills</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex items-center gap-4 text-xs shrink-0">
             <a
               href={`tel:${supportPhone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 py-1 sm:py-0 text-emerald-100/90 hover:text-white transition-colors tabular-nums"
+              className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 py-1 sm:py-0 text-emerald-100/90 hover:text-white transition-colors tabular-nums whitespace-nowrap"
             >
               <Phone className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
               <span>{supportPhone}</span>

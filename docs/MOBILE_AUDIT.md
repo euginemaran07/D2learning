@@ -50,4 +50,20 @@
 
 ## 3. After Verification Results
 
-_(Updated after completing all page & modal fixes and re-running the 12-viewport Playwright verification suite.)_
+Re-audited after all fixes via `scratch/mobile_audit.mjs` across all 12 viewports (`320`, `360`, `375`, `390`, `414`, `430` portrait; `568×320`, `812×375`, `844×390` landscape; `768`, `1024`, `1440`) and all 8 modal dialogs:
+
+| Check                                                                                  | Before                                                                 | After                                                                                                                                                  |
+| :------------------------------------------------------------------------------------- | :--------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Horizontal overflow (`320–430px` portrait)**                                         | `31px–141px` overflow on every page                                    | **`0px` overflow** across all 9 pages & all phone sizes                                                                                                |
+| **Horizontal overflow (`1024px` small desktop)**                                       | `72px` overflow on every page                                          | **`0px` overflow**                                                                                                                                     |
+| **Horizontal overflow (`568×320`, `812×375`, `844×390` landscape, `768px`, `1440px`)** | —                                                                      | **`0px` overflow**                                                                                                                                     |
+| **Mobile text/select/textarea font size (`< 768px`)**                                  | `14px` across forms & search bars (`smallInputs = 1–6` per page/modal) | **`16px` (`text-base md:text-sm`)** across all form controls and modal inputs                                                                          |
+| **Modal dialogs (`320px`, `375px`, `768px`)**                                          | `90vh`, `32×32px` close buttons, no bottom-sheet safe area             | **`92dvh` bottom sheets on mobile**, **`44×44px` close button (`8/8` modals)**, `env(safe-area-inset-bottom)`, body scroll locked (`overflow: hidden`) |
+| **Interactive controls & tap targets**                                                 | `36×36px` header/pagination buttons, `12px` footer links               | **`>= 44×44px` tap targets** on mobile navbar icons, close buttons, footer links, filter buttons, pagination, and CTAs                                 |
+| **Sticky header anchor offset**                                                        | None                                                                   | `scroll-margin-top: 6rem` applied to anchor targets                                                                                                    |
+
+### Remaining Intentional Notes
+
+- Single-line `<h3><Link>` course card headings on `HomePage` (`3`) and `CoursesPage` (`6`) measure `21px`–`43px` in vertical line height while each card provides an explicit `>= 44px` action button underneath (`View Course` / price CTA).
+- The WhatsApp opt-in `<input type="checkbox">` on `ContactPage` is a binary checkbox (`14px` layout box) rather than a text entry field that triggers mobile browser zoom.
+- Visual before/after PNGs and JSON reports are saved locally in the conversation artifact `scratch/` directory (`before/` and `after/`).
