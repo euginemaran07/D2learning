@@ -25,8 +25,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => 
 
   const { data: courses } = useQuery({
     queryKey: ['search', 'courses', query],
-    queryFn: () =>
-      api.get<PaginatedResponse<CourseDTO>>(`/courses?limit=4&search=${qParam}`),
+    queryFn: () => api.get<PaginatedResponse<CourseDTO>>(`/courses?limit=4&search=${qParam}`),
     enabled: open,
   });
 
@@ -66,7 +65,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => 
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search academy catalog"
             placeholder="Search Python, AI, IoT, Calculus, or React..."
-            className="w-full rounded-xl border border-slate-200 dark:border-emerald-800 bg-slate-50 dark:bg-[#051a11] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+            className="w-full min-h-11 rounded-xl border border-slate-200 dark:border-emerald-800 bg-slate-50 dark:bg-[#051a11] pl-10 pr-4 py-2.5 text-base md:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
           />
         </div>
 
@@ -165,13 +164,11 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => 
           </div>
         )}
 
-        {courseList.length === 0 &&
-          programList.length === 0 &&
-          resourceList.length === 0 && (
-            <p className="text-center text-sm text-slate-500 dark:text-emerald-200/70 py-8">
-              No matching catalog entries found for “{query}”.
-            </p>
-          )}
+        {courseList.length === 0 && programList.length === 0 && resourceList.length === 0 && (
+          <p className="text-center text-sm text-slate-500 dark:text-emerald-200/70 py-8">
+            No matching catalog entries found for “{query}”.
+          </p>
+        )}
       </div>
     </Dialog>
   );

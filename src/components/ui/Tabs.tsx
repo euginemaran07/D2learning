@@ -22,6 +22,7 @@ export function Tabs<T extends string>({
   return (
     <div
       role="tablist"
+      data-allow-x-scroll="true"
       className={`inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-emerald-950/70 border border-slate-200 dark:border-emerald-900 overflow-x-auto max-w-full ${className}`}
     >
       {items.map((item) => {
@@ -33,7 +34,7 @@ export function Tabs<T extends string>({
             type="button"
             aria-selected={active}
             onClick={() => onChange(item.id)}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors ${
+            className={`min-h-11 sm:min-h-9 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors ${
               active
                 ? 'bg-[#063a23] text-white shadow-xs dark:bg-emerald-600'
                 : 'text-slate-700 dark:text-emerald-200 hover:text-slate-950 dark:hover:text-white'

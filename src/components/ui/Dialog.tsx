@@ -42,7 +42,7 @@ export const Dialog: React.FC<DialogProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-xs p-0 sm:p-4"
       onClick={onClose}
       role="presentation"
     >
@@ -50,11 +50,11 @@ export const Dialog: React.FC<DialogProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`w-full ${maxWidthClass} max-h-[90vh] flex flex-col rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-800/70 shadow-2xl overflow-hidden`}
+        className={`w-full ${maxWidthClass} max-h-[92dvh] sm:max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-800/70 shadow-2xl overflow-hidden`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#063a23] text-white px-6 py-4 flex items-start justify-between gap-4 shrink-0">
-          <div>
+        <div className="bg-[#063a23] text-white px-5 sm:px-6 py-4 flex items-start justify-between gap-3 shrink-0">
+          <div className="min-w-0">
             {subtitle && (
               <p className="text-xs font-semibold text-amber-300 mb-0.5">{subtitle}</p>
             )}
@@ -66,16 +66,22 @@ export const Dialog: React.FC<DialogProps> = ({
             type="button"
             onClick={onClose}
             aria-label={`Close ${title}`}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0 focus-visible:outline-2 focus-visible:outline-white"
+            className="w-11 h-11 -mr-1.5 -mt-1 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0 focus-visible:outline-2 focus-visible:outline-white"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-6 overflow-y-auto flex-1">{children}</div>
+        <div
+          className={`p-5 sm:p-6 overflow-y-auto flex-1 overscroll-contain ${
+            footer ? '' : 'pb-[max(1.5rem,env(safe-area-inset-bottom))]'
+          }`}
+        >
+          {children}
+        </div>
 
         {footer && (
-          <div className="px-6 py-4 bg-slate-50 dark:bg-[#04140d] border-t border-slate-200 dark:border-emerald-900 shrink-0">
+          <div className="px-5 sm:px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-slate-50 dark:bg-[#04140d] border-t border-slate-200 dark:border-emerald-900 shrink-0">
             {footer}
           </div>
         )}

@@ -28,7 +28,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     <ToastContext.Provider value={{ showToast }}>
       {children}
       <div
-        className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"
+        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 right-4 sm:left-auto sm:right-5 z-50 flex flex-col gap-2 sm:max-w-sm"
         aria-live="polite"
       >
         {toasts.map((t) => (
@@ -51,9 +51,9 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               type="button"
               onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}
               aria-label="Dismiss notification"
-              className="text-white/70 hover:text-white"
+              className="w-11 h-11 -mr-2 flex items-center justify-center text-white/75 hover:text-white shrink-0"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         ))}

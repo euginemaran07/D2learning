@@ -27,10 +27,11 @@ export const ProgramDialog: React.FC<ProgramDialogProps> = ({
       maxWidthClass="max-w-2xl"
       footer={
         program && (
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <Button
               variant="outline"
               size="sm"
+              className="w-full sm:w-auto"
               onClick={() => {
                 onClose();
                 onBookCounseling(program.title);
@@ -41,11 +42,10 @@ export const ProgramDialog: React.FC<ProgramDialogProps> = ({
             <Button
               variant="accent"
               size="sm"
+              className="w-full sm:w-auto"
               onClick={() => {
                 onClose();
-                navigate(
-                  `/courses?category=${encodeURIComponent(program.categoryFilter)}`
-                );
+                navigate(`/courses?category=${encodeURIComponent(program.categoryFilter)}`);
               }}
             >
               <span>View Track Courses</span>
@@ -77,7 +77,7 @@ export const ProgramDialog: React.FC<ProgramDialogProps> = ({
                   <div className="text-sm font-bold text-slate-900 dark:text-white">
                     {m.title}
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-emerald-100/75 mt-1 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-emerald-100/75 mt-1 leading-relaxed">
                     {m.details}
                   </p>
                 </div>

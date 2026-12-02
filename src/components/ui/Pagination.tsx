@@ -33,7 +33,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           disabled={page <= 1}
           onClick={() => onPageChange(Math.max(1, page - 1))}
           aria-label="Previous page"
-          className="w-9 h-9 rounded-xl border border-slate-200 dark:border-emerald-800 text-slate-600 dark:text-emerald-200 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
+          className="w-11 h-11 sm:w-9 sm:h-9 rounded-xl border border-slate-200 dark:border-emerald-800 text-slate-600 dark:text-emerald-200 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -44,7 +44,7 @@ export const Pagination: React.FC<PaginationProps> = ({
             type="button"
             onClick={() => onPageChange(p)}
             aria-current={page === p ? 'page' : undefined}
-            className={`w-9 h-9 rounded-xl font-bold text-xs tabular-nums transition-colors ${
+            className={`w-11 h-11 sm:w-9 sm:h-9 rounded-xl font-bold text-xs tabular-nums transition-colors ${
               page === p
                 ? 'bg-[#063a23] text-white dark:bg-emerald-600'
                 : 'border border-slate-200 dark:border-emerald-800 text-slate-700 dark:text-emerald-200 hover:bg-emerald-50 dark:hover:bg-emerald-900/40'
@@ -59,7 +59,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           disabled={page >= totalPages}
           onClick={() => onPageChange(Math.min(totalPages, page + 1))}
           aria-label="Next page"
-          className="w-9 h-9 rounded-xl border border-slate-200 dark:border-emerald-800 text-slate-600 dark:text-emerald-200 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
+          className="w-11 h-11 sm:w-9 sm:h-9 rounded-xl border border-slate-200 dark:border-emerald-800 text-slate-600 dark:text-emerald-200 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <ChevronRight className="w-4 h-4" />
         </button>

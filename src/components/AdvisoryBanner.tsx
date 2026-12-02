@@ -17,12 +17,12 @@ export const AdvisoryBanner: React.FC<AdvisoryBannerProps> = ({
   onSecondaryAction,
 }) => {
   return (
-    <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-10">
-      <div className="bg-gradient-to-r from-[#063a23] via-[#0a3826] to-[#042718] rounded-3xl p-8 sm:p-11 text-white shadow-xl border border-emerald-900/70 relative overflow-hidden">
+    <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-10">
+      <div className="bg-gradient-to-r from-[#063a23] via-[#0a3826] to-[#042718] rounded-3xl p-6 sm:p-11 text-white shadow-xl border border-emerald-900/70 relative overflow-hidden">
         <div className="absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-[#f07412]/15 blur-3xl pointer-events-none" />
         <div className="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-7">
+        <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-7">
           <div className="max-w-2xl">
             <span className="inline-block text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-2">
               Empower Your Career
@@ -39,16 +39,16 @@ export const AdvisoryBanner: React.FC<AdvisoryBannerProps> = ({
             <button
               type="button"
               onClick={onScheduleCall}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#f07412] to-[#ea580c] hover:from-[#ea580c] hover:to-[#d86208] text-white font-bold text-sm shadow-lg shadow-orange-950/30 transition-all whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 min-h-12 px-5 sm:px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#d9531e] to-[#c2410c] hover:from-[#c2410c] hover:to-[#9a3412] text-white font-bold text-sm shadow-lg shadow-orange-950/30 transition-all text-center sm:whitespace-nowrap"
             >
-              <CalendarCheck className="w-4 h-4" />
+              <CalendarCheck className="w-4 h-4 shrink-0" />
               <span>Schedule Free Mentor Call</span>
             </button>
 
             <button
               type="button"
               onClick={onSecondaryAction}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-100 hover:text-white font-semibold text-sm border border-emerald-600/50 transition-all whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3.5 rounded-xl bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-100 hover:text-white font-semibold text-sm border border-emerald-600/50 transition-all text-center sm:whitespace-nowrap"
             >
               {secondaryLabel.toLowerCase().includes('download') ? (
                 <FileDown className="w-4 h-4 text-emerald-300" />

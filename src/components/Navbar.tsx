@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   GraduationCap,
@@ -46,6 +46,25 @@ export const Navbar: React.FC<NavbarProps> = ({
   const { theme, toggleTheme } = useTheme();
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileOpen]);
 
   const handleLogout = async () => {
     await logout();
@@ -63,39 +82,46 @@ export const Navbar: React.FC<NavbarProps> = ({
       </a>
 
       {/* Top Utility Strip */}
-      <div className="relative z-40 w-full bg-[#063a23] text-emerald-100 text-xs py-2 px-4 sm:px-8 border-b border-emerald-900/50">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-medium tracking-wide">
-            <span className="inline-flex items-center gap-1.5 text-white whitespace-nowrap">
-              <GraduationCap className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-              Empowering Learners
+      <div className="relative z-40 w-full bg-[#063a23] text-emerald-100 text-xs py-1.5 sm:py-2 px-4 sm:px-6 xl:px-8 border-b border-emerald-900/50">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 text-xs font-medium tracking-wide">
+            <span className="inline-flex items-center gap-1.5 text-white">
+              <GraduationCap
+                className="w-3.5 h-3.5 text-amber-400 shrink-0"
+                aria-hidden="true"
+              />
+              <span>Empowering Learners</span>
             </span>
-            <span className="text-emerald-700" aria-hidden="true">|</span>
-            <span className="inline-flex items-center gap-1.5 text-emerald-100/90 whitespace-nowrap">
-              <Laptop className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-              Practical Learning
+            <span className="text-emerald-700 hidden min-[375px]:inline" aria-hidden="true">
+              |
             </span>
-            <span className="text-emerald-700 hidden sm:inline" aria-hidden="true">|</span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-emerald-100/90 whitespace-nowrap">
-              <Rocket className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-              Future Ready Skills
+            <span className="hidden min-[375px]:inline-flex items-center gap-1.5 text-emerald-100/90">
+              <Laptop className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
+              <span>Practical Learning</span>
+            </span>
+            <span className="text-emerald-700 hidden md:inline" aria-hidden="true">
+              |
+            </span>
+            <span className="hidden md:inline-flex items-center gap-1.5 text-emerald-100/90">
+              <Rocket className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
+              <span>Future Ready Skills</span>
             </span>
           </div>
 
           <div className="flex items-center gap-4 text-xs">
             <a
               href={`tel:${supportPhone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-1.5 text-emerald-100/90 hover:text-white transition-colors whitespace-nowrap tabular-nums"
+              className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 py-1 sm:py-0 text-emerald-100/90 hover:text-white transition-colors tabular-nums"
             >
-              <Phone className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-              {supportPhone}
+              <Phone className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
+              <span>{supportPhone}</span>
             </a>
             <a
               href={`mailto:${supportEmail}`}
-              className="hidden sm:inline-flex items-center gap-1.5 text-emerald-100/90 hover:text-white transition-colors whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 text-emerald-100/90 hover:text-white transition-colors"
             >
-              <Mail className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-              {supportEmail}
+              <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
+              <span>{supportEmail}</span>
             </a>
           </div>
         </div>
@@ -103,12 +129,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Main Sticky Navigation */}
       <header className="bg-white/95 dark:bg-[#051a11]/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100 dark:border-emerald-900/70 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-[68px] flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 h-[68px] flex items-center justify-between gap-2 xl:gap-4">
           <BrandLogo onClick={() => setMobileOpen(false)} />
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-1 text-sm font-semibold"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-sm font-semibold"
           >
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -116,9 +142,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `px-4 py-2 rounded-full whitespace-nowrap shrink-0 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 ${
+                  `px-2.5 xl:px-4 py-2 rounded-full whitespace-nowrap shrink-0 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 ${
                     isActive
-                      ? 'bg-[#ea580c] text-white font-bold shadow-sm'
+                      ? 'bg-[#c2410c] text-white font-bold shadow-sm'
                       : 'text-slate-700 dark:text-emerald-100 hover:text-[#0a3826] dark:hover:text-white hover:bg-emerald-50/70 dark:hover:bg-emerald-900/40'
                   }`
                 }
@@ -128,12 +154,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={onOpenSearch}
               aria-label="Search courses, programs, and resources"
-              className="w-9 h-9 rounded-full text-slate-600 dark:text-emerald-200 hover:text-[#0a3826] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-emerald-900/50 flex items-center justify-center transition-colors"
+              className="w-11 h-11 lg:w-9 lg:h-9 rounded-full text-slate-600 dark:text-emerald-200 hover:text-[#0a3826] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-emerald-900/50 flex items-center justify-center transition-colors"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -142,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="w-9 h-9 rounded-full text-slate-600 dark:text-emerald-200 hover:text-[#0a3826] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-emerald-900/50 flex items-center justify-center transition-colors"
+              className="w-11 h-11 lg:w-9 lg:h-9 rounded-full text-slate-600 dark:text-emerald-200 hover:text-[#0a3826] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-emerald-900/50 flex items-center justify-center transition-colors"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -151,7 +177,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <>
                 <Link
                   to={roleHomePath(user.role)}
-                  className="hidden sm:inline-flex items-center gap-2 bg-[#063a23] hover:bg-[#095131] dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors whitespace-nowrap"
+                  className="hidden sm:inline-flex items-center gap-2 min-h-11 lg:min-h-10 bg-[#063a23] hover:bg-[#095131] dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white px-3 xl:px-4 py-2 rounded-lg text-sm font-bold transition-colors whitespace-nowrap"
                 >
                   <LayoutDashboard className="w-4 h-4" />
                   <span>{user.role.charAt(0).toUpperCase() + user.role.slice(1)} Portal</span>
@@ -161,7 +187,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={handleLogout}
                   aria-label="Sign out"
                   title="Sign out"
-                  className="hidden sm:inline-flex w-9 h-9 rounded-lg border border-slate-200 dark:border-emerald-800 text-slate-600 dark:text-emerald-200 hover:bg-slate-50 dark:hover:bg-emerald-900/40 items-center justify-center"
+                  className="hidden sm:inline-flex w-11 h-11 lg:w-9 lg:h-9 rounded-lg border border-slate-200 dark:border-emerald-800 text-slate-600 dark:text-emerald-200 hover:bg-slate-50 dark:hover:bg-emerald-900/40 items-center justify-center"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -170,7 +196,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <>
                 <Link
                   to="/login"
-                  className="hidden sm:inline-flex items-center gap-2 border border-slate-300 dark:border-emerald-800 text-slate-700 dark:text-emerald-100 hover:border-[#0a3826] dark:hover:border-emerald-500 px-4 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap"
+                  className="hidden sm:inline-flex items-center gap-1.5 min-h-11 lg:min-h-10 border border-slate-300 dark:border-emerald-800 text-slate-700 dark:text-emerald-100 hover:border-[#0a3826] dark:hover:border-emerald-500 px-3 xl:px-4 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap"
                 >
                   <User className="w-4 h-4 text-slate-500 dark:text-emerald-300" />
                   <span>Login</span>
@@ -178,7 +204,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                 <Link
                   to="/courses"
-                  className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#f07412] to-[#ea580c] hover:from-[#ea580c] hover:to-[#d86208] text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all whitespace-nowrap"
+                  className="hidden sm:inline-flex items-center gap-1.5 min-h-11 lg:min-h-10 bg-gradient-to-r from-[#d9531e] to-[#c2410c] hover:from-[#c2410c] hover:to-[#9a3412] text-white px-3 xl:px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all whitespace-nowrap"
                 >
                   <span>Enroll Now</span>
                   <ArrowRight className="w-4 h-4" />
@@ -191,7 +217,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="lg:hidden w-9 h-9 rounded-lg border border-slate-200 dark:border-emerald-800 flex items-center justify-center text-slate-700 dark:text-emerald-100 hover:bg-slate-50 dark:hover:bg-emerald-900/40"
+              className="lg:hidden w-11 h-11 rounded-lg border border-slate-200 dark:border-emerald-800 flex items-center justify-center text-slate-700 dark:text-emerald-100 hover:bg-slate-50 dark:hover:bg-emerald-900/40"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -199,69 +225,77 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {mobileOpen && (
-          <div className="lg:hidden border-t border-slate-100 dark:border-emerald-900 bg-white dark:bg-[#051a11] px-4 py-4 space-y-3 shadow-lg">
-            <div className="grid grid-cols-2 gap-2">
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `px-4 py-2.5 rounded-xl text-sm font-semibold text-left transition-colors ${
-                      isActive
-                        ? 'bg-[#ea580c] text-white font-bold'
-                        : 'bg-slate-50 dark:bg-emerald-950/70 text-slate-700 dark:text-emerald-100'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
+          <>
+            <div
+              className="lg:hidden fixed inset-0 top-[68px] bg-slate-950/45 backdrop-blur-xs z-30"
+              aria-hidden="true"
+              onClick={() => setMobileOpen(false)}
+            />
+            <div className="lg:hidden relative z-40 border-t border-slate-100 dark:border-emerald-900 bg-white dark:bg-[#051a11] px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] space-y-3 shadow-xl max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
+              <div className="grid grid-cols-2 gap-2">
+                {NAV_ITEMS.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `px-4 py-2.5 min-h-11 rounded-xl text-sm font-semibold flex items-center text-left transition-colors ${
+                        isActive
+                          ? 'bg-[#c2410c] text-white font-bold'
+                          : 'bg-slate-50 dark:bg-emerald-950/70 text-slate-700 dark:text-emerald-100'
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+              </div>
+              <div className="pt-2 border-t border-slate-100 dark:border-emerald-900 flex flex-col min-[360px]:flex-row items-stretch min-[360px]:items-center gap-2">
+                {user ? (
+                  <>
+                    <Link
+                      to={roleHomePath(user.role)}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex-1 min-h-11 inline-flex items-center justify-center gap-2 bg-[#063a23] text-white px-4 py-2.5 rounded-xl text-sm font-bold"
+                    >
+                      <LayoutDashboard className="w-4 h-4" />
+                      <span>Open {user.role} Portal</span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        void handleLogout();
+                      }}
+                      className="min-h-11 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-emerald-800 text-sm font-semibold"
+                    >
+                      Sign Out
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      to="/login"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex-1 min-h-11 inline-flex items-center justify-center gap-2 border border-slate-300 dark:border-emerald-800 text-slate-700 dark:text-emerald-100 px-4 py-2.5 rounded-xl text-sm font-semibold"
+                    >
+                      <User className="w-4 h-4" />
+                      <span>Login</span>
+                    </Link>
+                    <Link
+                      to="/courses"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex-1 min-h-11 inline-flex items-center justify-center gap-1.5 bg-[#c2410c] text-white px-4 py-2.5 rounded-xl text-sm font-bold"
+                    >
+                      <span>Enroll Now</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </>
+                )}
+              </div>
             </div>
-            <div className="pt-2 border-t border-slate-100 dark:border-emerald-900 flex items-center gap-2">
-              {user ? (
-                <>
-                  <Link
-                    to={roleHomePath(user.role)}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex-1 inline-flex items-center justify-center gap-2 bg-[#063a23] text-white px-4 py-2.5 rounded-xl text-sm font-bold"
-                  >
-                    <LayoutDashboard className="w-4 h-4" />
-                    <span>Open {user.role} Portal</span>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      void handleLogout();
-                    }}
-                    className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-emerald-800 text-sm font-semibold"
-                  >
-                    Sign Out
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link
-                    to="/login"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex-1 inline-flex items-center justify-center gap-2 border border-slate-300 dark:border-emerald-800 text-slate-700 dark:text-emerald-100 px-4 py-2.5 rounded-xl text-sm font-semibold"
-                  >
-                    <User className="w-4 h-4" />
-                    <span>Login</span>
-                  </Link>
-                  <Link
-                    to="/register"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex-1 inline-flex items-center justify-center gap-2 bg-[#ea580c] text-white px-4 py-2.5 rounded-xl text-sm font-bold"
-                  >
-                    <span>Sign Up</span>
-                  </Link>
-                </>
-              )}
-            </div>
-          </div>
+          </>
         )}
       </header>
     </>

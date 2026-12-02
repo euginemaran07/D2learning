@@ -1,7 +1,7 @@
 import React from 'react';
 
 const CONTROL_BASE =
-  'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-700/40 focus:border-[#063a23] disabled:opacity-60 disabled:bg-slate-50 dark:bg-[#071f15] dark:text-emerald-50 dark:border-emerald-800/80 dark:placeholder:text-emerald-200/40 dark:focus:border-emerald-400';
+  'w-full min-h-11 rounded-xl border bg-white px-3.5 py-2.5 text-base md:text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-700/40 focus:border-[#063a23] disabled:opacity-60 disabled:bg-slate-50 dark:bg-[#071f15] dark:text-emerald-50 dark:border-emerald-800/80 dark:placeholder:text-emerald-200/40 dark:focus:border-emerald-400';
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   hasError?: boolean;

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Check } from 'lucide-react';
@@ -46,7 +46,10 @@ export const CounselingDialog: React.FC<CounselingDialogProps> = ({
   const { user } = useAuth();
   const { showToast } = useToast();
   const [bookedInfo, setBookedInfo] = useState<CounselingForm | null>(null);
-  const slotOptions = slots && slots.length > 0 ? slots : DEFAULT_SLOTS;
+  const slotOptions = useMemo(
+    () => (slots && slots.length > 0 ? slots : DEFAULT_SLOTS),
+    [slots]
+  );
 
   const {
     register,
@@ -134,6 +137,7 @@ export const CounselingDialog: React.FC<CounselingDialogProps> = ({
           >
             <Input
               id="counseling-name"
+              autoComplete="name"
               placeholder="e.g. Ananya Verma"
               hasError={Boolean(errors.fullName)}
               {...register('fullName')}
@@ -150,20 +154,20 @@ export const CounselingDialog: React.FC<CounselingDialogProps> = ({
               <Input
                 id="counseling-phone"
                 type="tel"
+                inputMode="tel"
+                autoComplete="tel"
                 placeholder="+91 98765 43210"
                 hasError={Boolean(errors.phone)}
                 {...register('phone')}
               />
             </FormField>
 
-            <FormField
-              label="Email"
-              htmlFor="counseling-email"
-              error={errors.email?.message}
-            >
+            <FormField label="Email" htmlFor="counseling-email" error={errors.email?.message}>
               <Input
                 id="counseling-email"
                 type="email"
+                inputMode="email"
+                autoComplete="email"
                 placeholder="you@example.com"
                 hasError={Boolean(errors.email)}
                 {...register('email')}

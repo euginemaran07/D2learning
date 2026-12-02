@@ -25,12 +25,17 @@ export const ResourceDialog: React.FC<ResourceDialogProps> = ({
       maxWidthClass="max-w-2xl"
       footer={
         resource && (
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <span className="text-xs text-slate-600 dark:text-emerald-200/80 tabular-nums">
-              {formatShortCount(resource.downloadsCount)} downloads · Rating{' '}
-              {resource.rating}/5.0
+              {formatShortCount(resource.downloadsCount)} downloads · Rating {resource.rating}
+              /5.0
             </span>
-            <Button variant="accent" size="sm" onClick={() => onDownload(resource)}>
+            <Button
+              variant="accent"
+              size="sm"
+              className="w-full sm:w-auto"
+              onClick={() => onDownload(resource)}
+            >
               <Download className="w-4 h-4" />
               <span>Download Full Study Pack</span>
             </Button>
@@ -53,7 +58,7 @@ export const ResourceDialog: React.FC<ResourceDialogProps> = ({
                 <h3 className="text-sm font-bold text-[#063a23] dark:text-emerald-300 mb-1.5">
                   {sec.heading}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-emerald-100/80 leading-relaxed">
+                <p className="text-sm text-slate-700 dark:text-emerald-100/80 leading-relaxed">
                   {sec.content}
                 </p>
               </div>
