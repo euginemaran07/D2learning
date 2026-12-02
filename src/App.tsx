@@ -122,7 +122,7 @@ export default function App() {
         onNavigate={(page) => navigate(page)}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenLogin={() => setLoginOpen(true)}
-        onOpenEnroll={() => setSelectedCourse(COURSES_DATA[0])}
+        onOpenEnroll={() => setSelectedCourse(COURSES_DATA[0] ?? null)}
         user={user}
       />
 

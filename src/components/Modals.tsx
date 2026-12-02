@@ -853,7 +853,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     e.preventDefault();
     if (!email.trim()) return;
     onLogin({
-      name: name.trim() || email.split('@')[0],
+      name: name.trim() || email.split('@')[0] || 'Learner',
       email: email.trim(),
       track,
     });

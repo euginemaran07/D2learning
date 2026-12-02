@@ -1,0 +1,79 @@
+import 'dotenv/config';
+import { z } from 'zod';
+
+const DEFAULT_ADMIN_PASSWORDS = new Set(['ChangeMeAdmin123!', 'admin123', 'password', '12345678']);
+const DEFAULT_DEV_SECRETS = new Set([
+  'dev-access-secret-change-me-at-least-32-chars',
+  'dev-refresh-secret-change-me-at-least-32-chars',
+  'dev-cookie-secret-change-me-at-least-32-chars',
+]);
+
+const envSchema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  PORT: z.coerce.number().int().min(1).max(65535).default(3001),
+  APP_URL: z.string().url().default('http://localhost:3000'),
+  CORS_ORIGIN: z.string().default('http://localhost:3000'),
+  DB_PATH: z.string().min(1).default('./data/academy.db'),
+  UPLOAD_DIR: z.string().min(1).default('./uploads'),
+  JWT_ACCESS_SECRET: z.string().min(32, 'JWT_ACCESS_SECRET must be at least 32 characters'),
+  JWT_REFRESH_SECRET: z.string().min(32, 'JWT_REFRESH_SECRET must be at least 32 characters'),
+  JWT_ACCESS_EXPIRES_IN: z.string().min(2).default('15m'),
+  JWT_REFRESH_EXPIRES_DAYS: z.coerce.number().int().min(1).max(90).default(7),
+  COOKIE_SECRET: z.string().min(32, 'COOKIE_SECRET must be at least 32 characters'),
+  ADMIN_NAME: z.string().min(2).default('D2 Academy Admin'),
+  ADMIN_EMAIL: z.string().email().default('admin@d2learning.in'),
+  ADMIN_PASSWORD: z.string().min(8).default('ChangeMeAdmin123!'),
+});
+
+export type AppEnv = z.infer<typeof envSchema>;
+
+export function loadEnv(raw: NodeJS.ProcessEnv = process.env): AppEnv {
+  const parsed = envSchema.safeParse({
+    NODE_ENV: raw.NODE_ENV ?? 'development',
+    PORT: raw.PORT ?? '3001',
+    APP_URL: raw.APP_URL ?? 'http://localhost:3000',
+    CORS_ORIGIN: raw.CORS_ORIGIN ?? raw.APP_URL ?? 'http://localhost:3000',
+    DB_PATH: raw.DB_PATH ?? './data/academy.db',
+    UPLOAD_DIR: raw.UPLOAD_DIR ?? './uploads',
+    JWT_ACCESS_SECRET:
+      raw.JWT_ACCESS_SECRET ?? 'dev-access-secret-change-me-at-least-32-chars',
+    JWT_REFRESH_SECRET:
+      raw.JWT_REFRESH_SECRET ?? 'dev-refresh-secret-change-me-at-least-32-chars',
+    JWT_ACCESS_EXPIRES_IN: raw.JWT_ACCESS_EXPIRES_IN ?? '15m',
+    JWT_REFRESH_EXPIRES_DAYS: raw.JWT_REFRESH_EXPIRES_DAYS ?? '7',
+    COOKIE_SECRET:
+      raw.COOKIE_SECRET ?? 'dev-cookie-secret-change-me-at-least-32-chars',
+    ADMIN_NAME: raw.ADMIN_NAME ?? 'D2 Academy Admin',
+    ADMIN_EMAIL: raw.ADMIN_EMAIL ?? 'admin@d2learning.in',
+    ADMIN_PASSWORD: raw.ADMIN_PASSWORD ?? 'ChangeMeAdmin123!',
+  });
+
+  if (!parsed.success) {
+    const issues = parsed.error.issues
+      .map((i) => `${i.path.join('.')}: ${i.message}`)
+      .join('; ');
+    throw new Error(`Invalid environment configuration: ${issues}`);
+  }
+
+  const cfg = parsed.data;
+  if (cfg.NODE_ENV === 'production') {
+    if (DEFAULT_ADMIN_PASSWORDS.has(cfg.ADMIN_PASSWORD)) {
+      throw new Error(
+        'Refusing to start in production with a default ADMIN_PASSWORD. Set a strong unique ADMIN_PASSWORD.'
+      );
+    }
+    if (
+      DEFAULT_DEV_SECRETS.has(cfg.JWT_ACCESS_SECRET) ||
+      DEFAULT_DEV_SECRETS.has(cfg.JWT_REFRESH_SECRET) ||
+      DEFAULT_DEV_SECRETS.has(cfg.COOKIE_SECRET)
+    ) {
+      throw new Error(
+        'Refusing to start in production with default JWT/COOKIE secrets. Set strong unique secrets.'
+      );
+    }
+  }
+
+  return cfg;
+}
+
+export const env = loadEnv();
