@@ -1,0 +1,6 @@
+{
+  "name": "D2 Learning - Root Academy",
+  "description": "Learn, practice, and grow with D2 Learning Root Academy through structured courses, mentor-led programs, open study resources, and hands-on engineering labs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

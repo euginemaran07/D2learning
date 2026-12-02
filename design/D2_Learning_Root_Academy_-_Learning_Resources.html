@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Learning Resources | D2 Learning Root Academy</title>
+<!-- Tailwind CSS v3 with Forms & Container Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Font Awesome for crisp brand & educational UI icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              forest: '#0B3B2C',
+              darkgreen: '#072e23',
+              emerald: '#059669',
+              mint: '#F2FBF7',
+              mintdark: '#E6F4EA',
+              orange: '#F97316',
+              deeporange: '#EA580C',
+              sand: '#FEF8EE',
+              charcoal: '#1F2937'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="custom-typography">
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      color: #1f2937;
+      background-color: #FAFCFB;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+<style data-purpose="decorations-and-cards">
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(11, 59, 44, 0.05), 0 2px 6px -1px rgba(11, 59, 44, 0.03);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-shadow:hover {
+      box-shadow: 0 16px 32px -4px rgba(11, 59, 44, 0.12), 0 6px 12px -2px rgba(11, 59, 44, 0.05);
+      transform: translateY(-3px);
+    }
+    .leaf-watermark {
+      background-image: radial-gradient(rgba(5, 150, 105, 0.05) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="min-h-screen flex flex-col leaf-watermark text-slate-800">
+<!-- BEGIN: TopUtilityHeader -->
+<div class="bg-[#072e23] text-white text-xs py-2 px-4 border-b border-emerald-900/60 font-medium tracking-wide">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+<!-- Left Value Props -->
+<div class="flex items-center gap-6 text-emerald-100/90 text-[13px]">
+<span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-orange-400"></i> Empowering Learners</span>
+<span class="hidden sm:inline text-emerald-800">|</span>
+<span class="hidden sm:inline-flex items-center gap-1.5"><i class="fa-solid fa-lightbulb text-amber-300"></i> Practical Learning</span>
+<span class="hidden md:inline text-emerald-800">|</span>
+<span class="hidden md:inline-flex items-center gap-1.5"><i class="fa-solid fa-rocket text-emerald-400"></i> Future Ready Skills</span>
+</div>
+<!-- Right Contact Info & Socials -->
+<div class="flex items-center gap-5 text-emerald-200/90 text-[13px]">
+<a class="hover:text-white transition-colors flex items-center gap-1.5" href="tel:+919876543210">
+<i class="fa-solid fa-phone text-orange-400"></i> +91 98765 43210
+        </a>
+<span class="text-emerald-800">|</span>
+<a class="hover:text-white transition-colors flex items-center gap-1.5" href="mailto:support@d2learning.in">
+<i class="fa-solid fa-envelope text-orange-400"></i> support@d2learning.in
+        </a>
+<div class="flex items-center gap-2.5 ml-2 pl-3 border-l border-emerald-800/80 text-white/80">
+<a aria-label="YouTube" class="hover:text-orange-400 transition-colors" href="#"><i class="fa-brands fa-youtube"></i></a>
+<a aria-label="Instagram" class="hover:text-orange-400 transition-colors" href="#"><i class="fa-brands fa-instagram"></i></a>
+<a aria-label="LinkedIn" class="hover:text-orange-400 transition-colors" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+</div>
+</div>
+</div>
+</div>
+<!-- END: TopUtilityHeader -->
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+<!-- Brand Logo Mark with Tree Icon -->
+<a class="flex items-center gap-3.5 group" href="#">
+<div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
+<!-- Tree Logo Emblem SVG matching brand aesthetic -->
+<svg class="w-full h-full" fill="none" viewbox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<circle cx="32" cy="18" fill="#EA580C" r="9"></circle>
+<text fill="white" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle" x="32" y="22">ABC</text>
+<circle cx="19" cy="30" fill="#059669" r="8"></circle>
+<path d="M16 29L19 32L23 27" stroke="white" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="45" cy="30" fill="#10B981" r="8"></circle>
+<path d="M42 27H48M42 30H48M42 33H46" stroke="white" stroke-linecap="round" stroke-width="1.8"></path>
+<path d="M32 28V52M32 40L21 34M32 42L43 35" stroke="#78350F" stroke-linecap="round" stroke-width="3.5"></path>
+<path d="M22 53C26 51 38 51 42 53" stroke="#059669" stroke-linecap="round" stroke-width="3"></path>
+<rect fill="#F97316" height="6" rx="2" width="14" x="25" y="47"></rect>
+</svg>
+</div>
+<div>
+<span class="block text-xl font-extrabold tracking-tight text-[#0B3B2C] leading-none">
+            D2 LEARNING
+          </span>
+<span class="block text-[10px] font-bold tracking-[0.22em] text-emerald-800 uppercase mt-1">
+            ROOT ACADEMY
+          </span>
+</div>
+</a>
+<!-- Primary Navigation Links -->
+<nav class="hidden lg:flex items-center gap-1.5 font-medium text-slate-700 text-sm">
+<a class="px-4 py-2 rounded-full hover:text-[#0B3B2C] hover:bg-emerald-50/70 transition-all font-semibold" href="#">Home</a>
+<a class="px-4 py-2 rounded-full hover:text-[#0B3B2C] hover:bg-emerald-50/70 transition-all font-semibold" href="#">Courses</a>
+<div class="relative group">
+<button class="px-4 py-2 rounded-full hover:text-[#0B3B2C] hover:bg-emerald-50/70 transition-all inline-flex items-center gap-1 font-semibold">
+            Programs <i class="fa-solid fa-chevron-down text-[10px] opacity-70 group-hover:rotate-180 transition-transform"></i>
+</button>
+</div>
+<!-- Active Link: Resources pill with signature bright orange style -->
+<a class="px-5 py-2 rounded-full bg-[#EA580C] text-white font-semibold shadow-sm shadow-orange-500/20" href="#">Resources</a>
+<div class="relative group">
+<button class="px-4 py-2 rounded-full hover:text-[#0B3B2C] hover:bg-emerald-50/70 transition-all inline-flex items-center gap-1 font-semibold">
+            About <i class="fa-solid fa-chevron-down text-[10px] opacity-70 group-hover:rotate-180 transition-transform"></i>
+</button>
+</div>
+<a class="px-4 py-2 rounded-full hover:text-[#0B3B2C] hover:bg-emerald-50/70 transition-all font-semibold" href="#">Contact</a>
+</nav>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3">
+<button aria-label="Search Academy" class="w-10 h-10 rounded-full border border-slate-200 text-slate-600 hover:text-emerald-800 hover:border-emerald-300 hover:bg-emerald-50/50 flex items-center justify-center transition-all">
+<i class="fa-solid fa-magnifying-glass text-sm"></i>
+</button>
+<a class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-slate-700 border border-slate-300 rounded-full hover:border-[#0B3B2C] hover:text-[#0B3B2C] transition-all" href="#">
+<i class="fa-regular fa-user text-emerald-700"></i> Login
+        </a>
+<a class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-r from-[#EA580C] to-[#F97316] rounded-full shadow-md shadow-orange-500/25 hover:shadow-orange-600/35 hover:scale-[1.02] active:scale-[0.98] transition-all" href="#">
+          Enroll Now <i class="fa-solid fa-arrow-right text-xs"></i>
+</a>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: HeroPageHeader -->
+<section class="relative bg-gradient-to-b from-[#F2FBF7] to-white pt-10 pb-12 border-b border-emerald-100/70 overflow-hidden">
+<!-- Subtle organic background curves -->
+<div class="absolute -top-24 right-0 w-96 h-96 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/2 -left-20 w-80 h-80 bg-orange-100/30 rounded-full blur-2xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<!-- Breadcrumb & Badge -->
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+<nav class="flex items-center gap-2 text-xs font-semibold text-slate-500">
+<a class="hover:text-emerald-700 flex items-center gap-1.5" href="#"><i class="fa-solid fa-house"></i> Home</a>
+<span class="text-slate-300">/</span>
+<span class="text-[#0B3B2C] bg-emerald-100/60 px-2.5 py-0.5 rounded-full font-bold">Resources</span>
+</nav>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+          ACADEMIC &amp; INDUSTRY ARCHIVE
+        </span>
+</div>
+<!-- Main Headline & Subtitle Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-7">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-emerald-200/80 text-emerald-800 text-xs font-semibold shadow-xs mb-3.5">
+<i class="fa-solid fa-book-open text-orange-500"></i> Open Curriculum Repository
+          </div>
+<h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B3B2C] tracking-tight leading-[1.18]">
+            Learning <span class="text-[#EA580C] underline decoration-emerald-200 underline-offset-4 decoration-4">Resources</span> &amp; Knowledge Vault
+          </h1>
+<p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
+            Explore our curated repository of verified study guides, comprehensive notes, step-by-step tutorials, and hands-on practice materials designed to accelerate your technical and academic mastery.
+          </p>
+<!-- Quick Metrics Ribbon -->
+<div class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+<div class="bg-white/80 backdrop-blur-sm p-3 rounded-xl border border-emerald-100 shadow-xs">
+<div class="text-emerald-800 font-extrabold text-xl">450+</div>
+<div class="text-[12px] text-slate-500 font-medium">Verified Guides</div>
+</div>
+<div class="bg-white/80 backdrop-blur-sm p-3 rounded-xl border border-emerald-100 shadow-xs">
+<div class="text-[#EA580C] font-extrabold text-xl">100% Free</div>
+<div class="text-[12px] text-slate-500 font-medium">For Learners</div>
+</div>
+<div class="bg-white/80 backdrop-blur-sm p-3 rounded-xl border border-emerald-100 shadow-xs">
+<div class="text-emerald-800 font-extrabold text-xl">Weekly</div>
+<div class="text-[12px] text-slate-500 font-medium">Fresh Updates</div>
+</div>
+<div class="bg-white/80 backdrop-blur-sm p-3 rounded-xl border border-emerald-100 shadow-xs">
+<div class="text-[#EA580C] font-extrabold text-xl">PDF &amp; Code</div>
+<div class="text-[12px] text-slate-500 font-medium">Direct Downloads</div>
+</div>
+</div>
+</div>
+<!-- Hero Graphic Showcase (Using Provided Image 15) -->
+<div class="lg:col-span-5">
+<div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white group">
+<img alt="Modern educational study guides and cheat sheets on clean desk with digital tablet, notebook, colorful highlighters and coding reference cards" class="w-full h-64 sm:h-72 object-cover object-center group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNPff72zgQMAosJNwrJNiL8yDvYDxOtEsYdE3Mh0NdWN88SNUWRWFiBXH236Q7EGFffvSoyif-HonQiZYp4FIR1b689XOM45s8fvlaL9DYlcVdnRsPbGvM24_Rb7X2sAWP4PpSXtz4OcnIZHX1q8rqd6sXrKHSvjcUj6gXPahiO8aTBtCWW_0HlBKM-HpJ0x3Kk1_cnIg2Ai5FwXkQu9lTueh8Ov1-1OEnS73F90I"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0B3B2C]/80 via-transparent to-transparent flex items-end p-5">
+<div class="text-white">
+<span class="bg-[#EA580C] text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Featured Collection</span>
+<p class="font-bold text-sm sm:text-base mt-1.5 text-white/95">Master Formula Cheatsheets &amp; Lab Handbooks</p>
+<span class="text-xs text-emerald-200">Includes CS, IoT, AI, and Engineering Mathematics</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroPageHeader -->
+<!-- BEGIN: InteractiveSearchAndFilter -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20" data-purpose="search-and-filters">
+<div class="bg-white rounded-2xl shadow-lg border border-emerald-100 p-4 sm:p-5">
+<!-- Full-Width Search Input -->
+<div class="relative flex items-center mb-4">
+<i class="fa-solid fa-magnifying-glass absolute left-4 text-emerald-700 text-lg"></i>
+<input class="w-full pl-12 pr-32 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all text-sm font-medium" placeholder="Search notes, tutorials, practice sheets, or interview cheat sheets..." type="text"/>
+<button class="absolute right-2 px-5 py-2.5 bg-[#EA580C] hover:bg-[#F97316] text-white font-bold text-sm rounded-lg shadow-sm transition-all flex items-center gap-1.5">
+<span>Search</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+</button>
+</div>
+<!-- Categories & Filter Row -->
+<div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-1 border-t border-slate-100">
+<!-- Category Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0 scrollbar-none">
+<button class="px-4 py-2 rounded-xl text-xs font-bold bg-[#0B3B2C] text-white shadow-xs whitespace-nowrap">
+            All Resources
+          </button>
+<button class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 transition-colors whitespace-nowrap">
+            Study Notes
+          </button>
+<button class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 transition-colors whitespace-nowrap">
+            Tutorials &amp; Walkthroughs
+          </button>
+<button class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 transition-colors whitespace-nowrap">
+            Practice Sets &amp; Labs
+          </button>
+<button class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 transition-colors whitespace-nowrap">
+            Career Guides &amp; Interview Prep
+          </button>
+</div>
+<!-- Format & Sorting Dropdowns -->
+<div class="flex items-center gap-2.5 w-full md:w-auto justify-end">
+<div class="flex items-center gap-1 text-xs text-slate-500 font-medium">
+<i class="fa-solid fa-filter text-emerald-700"></i>
+<select class="text-xs font-bold border-slate-200 rounded-lg py-1.5 px-2 bg-slate-50 text-slate-700 focus:ring-emerald-600 focus:border-emerald-600">
+<option>All Formats</option>
+<option>PDF Guide</option>
+<option>Code Repo</option>
+<option>Interactive Notebook</option>
+</select>
+</div>
+<div class="flex items-center gap-1 text-xs text-slate-500 font-medium">
+<span class="text-slate-400">Sort:</span>
+<select class="text-xs font-bold border-slate-200 rounded-lg py-1.5 px-2 bg-slate-50 text-slate-700 focus:ring-emerald-600 focus:border-emerald-600">
+<option>Most Downloaded</option>
+<option>Most Recent</option>
+<option>Highest Rated</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: InteractiveSearchAndFilter -->
+<!-- BEGIN: MainContentSection -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Primary Resource Cards (approx 70% width) -->
+<section class="lg:col-span-8">
+<div class="flex items-center justify-between mb-5">
+<h2 class="text-lg font-bold text-[#0B3B2C] flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#EA580C]"></span> Curated Learning Materials (84 Available)
+          </h2>
+<span class="text-xs font-semibold text-slate-500">Showing 1 - 6</span>
+</div>
+<!-- Resource Cards Grid (2-column layout) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5" data-purpose="resource-cards-grid">
+<!-- Card 1: Programming & Dev -->
+<article class="bg-white rounded-2xl p-5 border border-emerald-100 card-shadow flex flex-col justify-between" data-purpose="resource-card">
+<div>
+<!-- Badges -->
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">
+<i class="fa-solid fa-code text-[11px]"></i> Programming &amp; Dev
+                </span>
+<span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                  PDF Guide • 42 Pages
+                </span>
+</div>
+<!-- Title & Summary -->
+<h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-800 transition-colors leading-snug">
+                Modern Full-Stack Architecture &amp; React 19 Cheat Sheet
+              </h3>
+<p class="mt-2 text-xs text-slate-600 leading-relaxed font-normal">
+                Comprehensive reference notes covering server components, state management workflows, and production API design patterns.
+              </p>
+</div>
+<div class="mt-4 pt-3.5 border-t border-slate-100">
+<!-- Meta Info -->
+<div class="flex items-center justify-between text-xs text-slate-500 mb-3 font-medium">
+<span><i class="fa-regular fa-clock text-slate-400"></i> Updated 2 days ago</span>
+<span class="font-bold text-slate-700"><i class="fa-solid fa-star text-amber-400"></i> 4.9 <span class="text-slate-400 font-normal">(1.2k)</span></span>
+</div>
+<!-- Action Button -->
+<div class="flex items-center gap-2">
+<a class="flex-1 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors" href="#">
+                  View Resource <i class="fa-solid fa-arrow-right text-[10px]"></i>
+</a>
+<button aria-label="Direct Download" class="p-2 rounded-xl border border-slate-200 hover:border-emerald-600 hover:text-emerald-700 transition-colors text-slate-600" title="Quick Download">
+<i class="fa-solid fa-arrow-down-to-bracket text-xs"></i>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Data Science & AI -->
+<article class="bg-white rounded-2xl p-5 border border-orange-100 card-shadow flex flex-col justify-between" data-purpose="resource-card">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-orange-100 text-[#EA580C]">
+<i class="fa-solid fa-brain text-[11px]"></i> Data Science &amp; AI
+                </span>
+<span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                  Interactive Notebook • .ipynb
+                </span>
+</div>
+<h3 class="text-base font-bold text-slate-900 leading-snug">
+                Foundations of Deep Learning: Math &amp; PyTorch Cheatsheet
+              </h3>
+<p class="mt-2 text-xs text-slate-600 leading-relaxed font-normal">
+                Intuitive visual breakdowns of tensor operations, backpropagation equations, and practical transformer architecture implementations.
+              </p>
+</div>
+<div class="mt-4 pt-3.5 border-t border-slate-100">
+<div class="flex items-center justify-between text-xs text-slate-500 mb-3 font-medium">
+<span><i class="fa-regular fa-clock text-slate-400"></i> Updated Oct 2024</span>
+<span class="font-bold text-slate-700"><i class="fa-solid fa-star text-amber-400"></i> 4.95 <span class="text-slate-400 font-normal">(2.8k)</span></span>
+</div>
+<div class="flex items-center gap-2">
+<a class="flex-1 py-2 px-3 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors" href="#">
+                  View Resource <i class="fa-solid fa-arrow-right text-[10px]"></i>
+</a>
+<button aria-label="Direct Download" class="p-2 rounded-xl border border-slate-200 hover:border-orange-500 hover:text-orange-600 transition-colors text-slate-600" title="Quick Download">
+<i class="fa-solid fa-arrow-down-to-bracket text-xs"></i>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3: Electronics & IoT -->
+<article class="bg-white rounded-2xl p-5 border border-teal-100 card-shadow flex flex-col justify-between" data-purpose="resource-card">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 text-teal-800">
+<i class="fa-solid fa-microchip text-[11px]"></i> Electronics &amp; IoT
+                </span>
+<span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                  Schematics &amp; Code Pack
+                </span>
+</div>
+<h3 class="text-base font-bold text-slate-900 leading-snug">
+                ESP32 &amp; Arduino Sensor Interfacing Master Handbook
+              </h3>
+<p class="mt-2 text-xs text-slate-600 leading-relaxed font-normal">
+                Step-by-step wiring diagrams, pinout configurations, and production C++ code snippets for 25+ standard sensors and telemetry.
+              </p>
+</div>
+<div class="mt-4 pt-3.5 border-t border-slate-100">
+<div class="flex items-center justify-between text-xs text-slate-500 mb-3 font-medium">
+<span><i class="fa-regular fa-clock text-slate-400"></i> Updated 1 week ago</span>
+<span class="font-bold text-slate-700"><i class="fa-solid fa-star text-amber-400"></i> 4.88 <span class="text-slate-400 font-normal">(950)</span></span>
+</div>
+<div class="flex items-center gap-2">
+<a class="flex-1 py-2 px-3 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors" href="#">
+                  View Resource <i class="fa-solid fa-arrow-right text-[10px]"></i>
+</a>
+<button aria-label="Direct Download" class="p-2 rounded-xl border border-slate-200 hover:border-teal-600 hover:text-teal-700 transition-colors text-slate-600" title="Quick Download">
+<i class="fa-solid fa-arrow-down-to-bracket text-xs"></i>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 4: Academic Foundation -->
+<article class="bg-white rounded-2xl p-5 border border-emerald-100 card-shadow flex flex-col justify-between" data-purpose="resource-card">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-green-100 text-green-900">
+<i class="fa-solid fa-compass-drafting text-[11px]"></i> Academic Foundation
+                </span>
+<span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                  Problem Set • PDF
+                </span>
+</div>
+<h3 class="text-base font-bold text-slate-900 leading-snug">
+                Calculus &amp; Linear Algebra for Computer Science Engineers
+              </h3>
+<p class="mt-2 text-xs text-slate-600 leading-relaxed font-normal">
+                120+ solved examination problems focusing on vectors, eigenvalues, matrix decompositions, and multivariable rate problems.
+              </p>
+</div>
+<div class="mt-4 pt-3.5 border-t border-slate-100">
+<div class="flex items-center justify-between text-xs text-slate-500 mb-3 font-medium">
+<span><i class="fa-regular fa-clock text-slate-400"></i> Updated Sep 2024</span>
+<span class="font-bold text-slate-700"><i class="fa-solid fa-star text-amber-400"></i> 4.92 <span class="text-slate-400 font-normal">(3.1k)</span></span>
+</div>
+<div class="flex items-center gap-2">
+<a class="flex-1 py-2 px-3 rounded-xl bg-green-50 hover:bg-green-100 text-green-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors" href="#">
+                  View Resource <i class="fa-solid fa-arrow-right text-[10px]"></i>
+</a>
+<button aria-label="Direct Download" class="p-2 rounded-xl border border-slate-200 hover:border-green-600 hover:text-green-700 transition-colors text-slate-600" title="Quick Download">
+<i class="fa-solid fa-arrow-down-to-bracket text-xs"></i>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 5: Career Preparation -->
+<article class="bg-white rounded-2xl p-5 border border-amber-100 card-shadow flex flex-col justify-between" data-purpose="resource-card">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900">
+<i class="fa-solid fa-briefcase text-[11px]"></i> Career &amp; Placement
+                </span>
+<span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                  Handbook &amp; Templates
+                </span>
+</div>
+<h3 class="text-base font-bold text-slate-900 leading-snug">
+                Tech Interview Playbook: System Design &amp; Behavioral Rubrics
+              </h3>
+<p class="mt-2 text-xs text-slate-600 leading-relaxed font-normal">
+                Tested frameworks for surviving senior engineering interviews, whiteboard system architectural challenges, and salary negotiation tips.
+              </p>
+</div>
+<div class="mt-4 pt-3.5 border-t border-slate-100">
+<div class="flex items-center justify-between text-xs text-slate-500 mb-3 font-medium">
+<span><i class="fa-regular fa-clock text-slate-400"></i> Updated 3 days ago</span>
+<span class="font-bold text-slate-700"><i class="fa-solid fa-star text-amber-400"></i> 4.98 <span class="text-slate-400 font-normal">(4.4k)</span></span>
+</div>
+<div class="flex items-center gap-2">
+<a class="flex-1 py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors" href="#">
+                  View Resource <i class="fa-solid fa-arrow-right text-[10px]"></i>
+</a>
+<button aria-label="Direct Download" class="p-2 rounded-xl border border-slate-200 hover:border-amber-600 hover:text-amber-700 transition-colors text-slate-600" title="Quick Download">
+<i class="fa-solid fa-arrow-down-to-bracket text-xs"></i>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 6: Programming & Dev (Docker/Cloud) -->
+<article class="bg-white rounded-2xl p-5 border border-emerald-100 card-shadow flex flex-col justify-between" data-purpose="resource-card">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">
+<i class="fa-solid fa-box text-[11px]"></i> Programming &amp; Dev
+                </span>
+<span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                  Docker &amp; K8s QuickRef
+                </span>
+</div>
+<h3 class="text-base font-bold text-slate-900 leading-snug">
+                Containerization &amp; Microservices Deployment Quick Reference
+              </h3>
+<p class="mt-2 text-xs text-slate-600 leading-relaxed font-normal">
+                Essential command reference, production multi-stage Dockerfiles, and Helm chart manifests for clean cloud deployments.
+              </p>
+</div>
+<div class="mt-4 pt-3.5 border-t border-slate-100">
+<div class="flex items-center justify-between text-xs text-slate-500 mb-3 font-medium">
+<span><i class="fa-regular fa-clock text-slate-400"></i> Updated Nov 2024</span>
+<span class="font-bold text-slate-700"><i class="fa-solid fa-star text-amber-400"></i> 4.86 <span class="text-slate-400 font-normal">(1.5k)</span></span>
+</div>
+<div class="flex items-center gap-2">
+<a class="flex-1 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors" href="#">
+                  View Resource <i class="fa-solid fa-arrow-right text-[10px]"></i>
+</a>
+<button aria-label="Direct Download" class="p-2 rounded-xl border border-slate-200 hover:border-emerald-600 hover:text-emerald-700 transition-colors text-slate-600" title="Quick Download">
+<i class="fa-solid fa-arrow-down-to-bracket text-xs"></i>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination Section -->
+<div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200" data-purpose="pagination-controls">
+<p class="text-xs text-slate-500 font-medium">
+            Showing <strong class="text-slate-800">1-6</strong> of <strong class="text-slate-800">84</strong> verified educational resources
+          </p>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg border border-slate-200 text-slate-400 hover:border-emerald-600 hover:text-emerald-800 flex items-center justify-center text-xs transition-colors" disabled="">
+<i class="fa-solid fa-chevron-left"></i>
+</button>
+<button class="w-8 h-8 rounded-lg bg-[#0B3B2C] text-white font-bold text-xs shadow-xs">1</button>
+<button class="w-8 h-8 rounded-lg border border-slate-200 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 font-bold text-xs transition-colors">2</button>
+<button class="w-8 h-8 rounded-lg border border-slate-200 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 font-bold text-xs transition-colors">3</button>
+<span class="px-1 text-slate-400 text-xs">...</span>
+<button class="w-8 h-8 rounded-lg border border-slate-200 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 font-bold text-xs transition-colors">8</button>
+<button class="w-8 h-8 rounded-lg border border-slate-200 text-slate-700 hover:border-emerald-600 hover:text-emerald-800 flex items-center justify-center text-xs transition-colors">
+<i class="fa-solid fa-chevron-right"></i>
+</button>
+</div>
+</div>
+</section>
+<!-- Right Column: Sidebar Panels (approx 30% width) -->
+<aside class="lg:col-span-4 space-y-6" data-purpose="sidebar-panels">
+<!-- Panel 1: Popular Downloads -->
+<div class="bg-white rounded-2xl p-5 border border-emerald-100 card-shadow">
+<div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+<h3 class="font-extrabold text-sm text-[#0B3B2C] flex items-center gap-2">
+<i class="fa-solid fa-fire text-[#EA580C]"></i> Popular Downloads
+            </h3>
+<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Top Ranked</span>
+</div>
+<div class="space-y-3.5">
+<!-- Rank 1 -->
+<div class="flex items-start gap-3 group">
+<span class="w-6 h-6 rounded-full bg-[#EA580C] text-white flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5 shadow-xs">
+                1
+              </span>
+<div class="flex-1">
+<a class="text-xs font-bold text-slate-800 group-hover:text-[#EA580C] transition-colors leading-snug block" href="#">
+                  Tech Interview Playbook &amp; FAANG Rubrics
+                </a>
+<div class="flex items-center justify-between text-[11px] text-slate-500 mt-1">
+<span><i class="fa-solid fa-download text-emerald-600"></i> 4.4k downloads</span>
+<span class="text-[#EA580C] font-semibold hover:underline">PDF</span>
+</div>
+</div>
+</div>
+<!-- Rank 2 -->
+<div class="flex items-start gap-3 group">
+<span class="w-6 h-6 rounded-full bg-emerald-800 text-white flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5 shadow-xs">
+                2
+              </span>
+<div class="flex-1">
+<a class="text-xs font-bold text-slate-800 group-hover:text-[#EA580C] transition-colors leading-snug block" href="#">
+                  Calculus &amp; Linear Algebra CS Solved Problem Bank
+                </a>
+<div class="flex items-center justify-between text-[11px] text-slate-500 mt-1">
+<span><i class="fa-solid fa-download text-emerald-600"></i> 3.1k downloads</span>
+<span class="text-[#EA580C] font-semibold hover:underline">PDF</span>
+</div>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="flex items-start gap-3 group">
+<span class="w-6 h-6 rounded-full bg-emerald-700 text-white flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5 shadow-xs">
+                3
+              </span>
+<div class="flex-1">
+<a class="text-xs font-bold text-slate-800 group-hover:text-[#EA580C] transition-colors leading-snug block" href="#">
+                  Deep Learning Math &amp; PyTorch Architecture Sheet
+                </a>
+<div class="flex items-center justify-between text-[11px] text-slate-500 mt-1">
+<span><i class="fa-solid fa-download text-emerald-600"></i> 2.8k downloads</span>
+<span class="text-[#EA580C] font-semibold hover:underline">Notebook</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Panel 2: Recently Added List -->
+<div class="bg-white rounded-2xl p-5 border border-emerald-100 card-shadow">
+<div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+<h3 class="font-extrabold text-sm text-[#0B3B2C] flex items-center gap-2">
+<i class="fa-solid fa-sparkles text-amber-500"></i> Recently Added
+            </h3>
+<span class="text-[11px] text-slate-400 font-medium">This Week</span>
+</div>
+<ul class="space-y-3">
+<li class="flex items-start gap-2.5 pb-2.5 border-b border-slate-50">
+<i class="fa-regular fa-file-code text-emerald-700 text-xs mt-1"></i>
+<div>
+<a class="text-xs font-semibold text-slate-800 hover:text-emerald-700 block transition-colors" href="#">
+                  Next.js 15 Server Actions Quick Guide
+                </a>
+<span class="text-[10px] text-emerald-700 font-medium bg-emerald-50 px-1.5 py-0.5 rounded mt-0.5 inline-block">Added yesterday</span>
+</div>
+</li>
+<li class="flex items-start gap-2.5 pb-2.5 border-b border-slate-50">
+<i class="fa-regular fa-file-lines text-teal-700 text-xs mt-1"></i>
+<div>
+<a class="text-xs font-semibold text-slate-800 hover:text-emerald-700 block transition-colors" href="#">
+                  RISC-V Architecture Assembly Cheat Sheet
+                </a>
+<span class="text-[10px] text-slate-500 font-medium mt-0.5 inline-block">Added 3 days ago</span>
+</div>
+</li>
+<li class="flex items-start gap-2.5">
+<i class="fa-regular fa-file-zipper text-orange-600 text-xs mt-1"></i>
+<div>
+<a class="text-xs font-semibold text-slate-800 hover:text-emerald-700 block transition-colors" href="#">
+                  PostgreSQL Indexing &amp; Performance Tuning Notes
+                </a>
+<span class="text-[10px] text-slate-500 font-medium mt-0.5 inline-block">Added 4 days ago</span>
+</div>
+</li>
+</ul>
+</div>
+<!-- Panel 3: Need Custom Study Materials Box -->
+<div class="bg-gradient-to-br from-[#F2FBF7] to-[#E6F4EA] rounded-2xl p-6 border border-emerald-200/80 text-center relative overflow-hidden">
+<div class="w-12 h-12 rounded-full bg-white text-emerald-700 flex items-center justify-center mx-auto mb-3 shadow-sm border border-emerald-100">
+<i class="fa-solid fa-graduation-cap text-lg"></i>
+</div>
+<h4 class="font-extrabold text-sm text-[#0B3B2C]">Need Custom Study Materials?</h4>
+<p class="text-xs text-slate-600 mt-1.5 leading-relaxed font-normal">
+            Looking for a specific subject rubric or lab code? Submit a resource request to our curriculum faculty.
+          </p>
+<a class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 bg-[#0B3B2C] hover:bg-[#072e23] text-white text-xs font-bold rounded-xl transition-all shadow-sm" href="#">
+<span>Request Resource</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+</a>
+</div>
+</aside>
+</div>
+</main>
+<!-- END: MainContentSection -->
+<!-- BEGIN: AdvisoryBannerCTA -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full">
+<div class="bg-gradient-to-r from-[#0B3B2C] via-[#072e23] to-[#041a14] rounded-3xl p-8 sm:p-10 text-white relative overflow-hidden shadow-xl border border-emerald-900">
+<!-- Ambient organic shapes -->
+<div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-emerald-600/20 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-orange-500/10 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+<div class="max-w-2xl text-center lg:text-left">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-emerald-900/80 text-orange-400 border border-emerald-700 mb-3">
+<i class="fa-solid fa-user-graduate"></i> EXPERT MENTORSHIP
+          </span>
+<h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+            Ready to accelerate your learning journey? Speak with our Academic Advisors today.
+          </h3>
+<p class="mt-2 text-sm text-emerald-200/90 leading-relaxed font-normal">
+            Get personalized guidance on selecting learning tracks, university project reviews, or career development bootcamps.
+          </p>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">
+<a class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white font-bold text-sm shadow-lg shadow-orange-600/30 hover:shadow-orange-600/50 hover:scale-[1.02] transition-all text-center flex items-center justify-center gap-2" href="#">
+<i class="fa-solid fa-calendar-check"></i> Schedule Free Mentor Call
+          </a>
+<a class="w-full sm:w-auto px-5 py-3.5 rounded-full bg-emerald-900/70 hover:bg-emerald-800 text-emerald-100 hover:text-white font-semibold text-sm border border-emerald-700 transition-all text-center flex items-center justify-center gap-2" href="#">
+<i class="fa-solid fa-file-arrow-down"></i> Download Resource Pack
+          </a>
+</div>
+</div>
+</div>
+</section>
+<!-- END: AdvisoryBannerCTA -->
+<!-- BEGIN: AcademyFooter -->
+<footer class="bg-[#072e23] text-white pt-14 pb-8 border-t border-emerald-950 mt-auto">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-emerald-900/60">
+<!-- Brand Info -->
+<div class="lg:col-span-2">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center p-1.5 border border-white/20">
+<svg class="w-full h-full" fill="none" viewbox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<circle cx="32" cy="18" fill="#EA580C" r="9"></circle>
+<text fill="white" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle" x="32" y="22">ABC</text>
+<circle cx="19" cy="30" fill="#10B981" r="8"></circle>
+<circle cx="45" cy="30" fill="#34D399" r="8"></circle>
+<path d="M32 28V52M32 40L21 34M32 42L43 35" stroke="#FBBF24" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<div>
+<span class="block text-lg font-extrabold tracking-tight text-white leading-none">D2 LEARNING</span>
+<span class="block text-[9px] font-bold tracking-[0.22em] text-emerald-400 uppercase mt-0.5">ROOT ACADEMY</span>
+</div>
+</div>
+<p class="text-xs text-emerald-200/80 leading-relaxed max-w-sm font-normal">
+            Building strong concepts, real-world practical skills, and future-proof career foundations through industry-aligned hands-on learning.
+          </p>
+<div class="flex items-center gap-3 mt-4 text-emerald-300">
+<a aria-label="YouTube" class="w-8 h-8 rounded-full bg-emerald-900/80 hover:bg-[#EA580C] hover:text-white flex items-center justify-center transition-colors text-xs" href="#"><i class="fa-brands fa-youtube"></i></a>
+<a aria-label="Instagram" class="w-8 h-8 rounded-full bg-emerald-900/80 hover:bg-[#EA580C] hover:text-white flex items-center justify-center transition-colors text-xs" href="#"><i class="fa-brands fa-instagram"></i></a>
+<a aria-label="LinkedIn" class="w-8 h-8 rounded-full bg-emerald-900/80 hover:bg-[#EA580C] hover:text-white flex items-center justify-center transition-colors text-xs" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+<a aria-label="GitHub" class="w-8 h-8 rounded-full bg-emerald-900/80 hover:bg-[#EA580C] hover:text-white flex items-center justify-center transition-colors text-xs" href="#"><i class="fa-brands fa-github"></i></a>
+</div>
+</div>
+<!-- Col 1: Core Programs -->
+<div>
+<h4 class="font-bold text-xs uppercase tracking-wider text-orange-400 mb-3.5">Learning Tracks</h4>
+<ul class="space-y-2 text-xs text-emerald-200/80 font-medium">
+<li><a class="hover:text-white transition-colors" href="#">Full-Stack Development</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Data Science &amp; AI</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Embedded Systems &amp; IoT</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Academic Engineering Core</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Cloud &amp; DevOps Mastery</a></li>
+</ul>
+</div>
+<!-- Col 2: Academic Links -->
+<div>
+<h4 class="font-bold text-xs uppercase tracking-wider text-orange-400 mb-3.5">Resources &amp; Tools</h4>
+<ul class="space-y-2 text-xs text-emerald-200/80 font-medium">
+<li><a class="hover:text-white transition-colors" href="#">Study Guides &amp; Notes</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Code Lab Repositories</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Interview Preparation</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Student Project Showcase</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Webinar Archives</a></li>
+</ul>
+</div>
+<!-- Col 3: Contact Academy -->
+<div>
+<h4 class="font-bold text-xs uppercase tracking-wider text-orange-400 mb-3.5">Connect With Us</h4>
+<ul class="space-y-2.5 text-xs text-emerald-200/80 font-medium">
+<li class="flex items-start gap-2">
+<i class="fa-solid fa-location-dot text-orange-400 mt-0.5"></i>
+<span>Tech Zone Hub, Silicon Avenue, Innovation Park, India</span>
+</li>
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-phone text-orange-400"></i>
+<span>+91 98765 43210</span>
+</li>
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-envelope text-orange-400"></i>
+<span>support@d2learning.in</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Copyright Bar -->
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-300/70 font-medium">
+<div>
+          © 2025 D2 Learning Root Academy. All rights reserved.
+        </div>
+<div class="flex items-center gap-4 text-[11px]">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<span class="text-emerald-800">•</span>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+<span class="text-emerald-800">•</span>
+<a class="hover:text-white transition-colors" href="#">Honor Code</a>
+<span class="text-emerald-800">•</span>
+<a class="hover:text-white transition-colors" href="#">Sitemap</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: AcademyFooter -->
+</body></html>
