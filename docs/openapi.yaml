@@ -1,0 +1,369 @@
+openapi: 3.1.0
+info:
+  title: D2 Learning Root Academy API
+  version: 1.0.0
+  description: REST API v1 for D2 Learning Root Academy (public catalog, auth, admin/teacher/student portals).
+servers:
+  - url: /api/v1
+    description: Versioned API base path
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: d2_access
+    csrfHeader:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            details: {}
+    PaginationMeta:
+      type: object
+      properties:
+        page: { type: integer }
+        limit: { type: integer }
+        total: { type: integer }
+        totalPages: { type: integer }
+paths:
+  /auth/csrf:
+    get:
+      summary: Issue CSRF double-submit cookie & token
+      responses:
+        '200': { description: CSRF token issued }
+  /auth/register:
+    post:
+      summary: Student self-signup
+      responses:
+        '201': { description: Registered and authenticated }
+        '409': { description: Email already exists }
+  /auth/login:
+    post:
+      summary: Email and password login (sets httpOnly access + refresh cookies)
+      responses:
+        '200': { description: Authenticated }
+        '401': { description: Invalid credentials }
+        '403': { description: Locked or deactivated }
+  /auth/refresh:
+    post:
+      summary: Rotate refresh token with reuse detection
+      responses:
+        '200': { description: Session refreshed }
+        '401': { description: Invalid or reused refresh token }
+  /auth/logout:
+    post:
+      summary: Revoke refresh token and clear session cookies
+      responses:
+        '200': { description: Signed out }
+  /auth/me:
+    get:
+      summary: Get current authenticated user
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: User profile }
+        '401': { description: Unauthenticated }
+  /auth/forgot-password:
+    post:
+      summary: Request password reset link
+      responses:
+        '200': { description: Reset email dispatched }
+  /auth/reset-password:
+    post:
+      summary: Complete password reset using token
+      responses:
+        '200': { description: Password reset }
+  /auth/change-password:
+    post:
+      summary: Change password for logged-in user
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Password updated }
+  /auth/profile:
+    patch:
+      summary: Update current user profile
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Profile updated }
+  /courses:
+    get:
+      summary: List paginated courses with category, level, duration, rating, search, and sort filters
+      responses:
+        '200': { description: Paginated course list }
+    post:
+      summary: Create a course (admin)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Course created }
+  /courses/{slug}:
+    get:
+      summary: Get course details and batches by slug or ID
+      responses:
+        '200': { description: Course details }
+        '404': { description: Course not found }
+  /courses/{id}:
+    patch:
+      summary: Update course (admin)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Updated }
+    delete:
+      summary: Delete course (admin)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '204': { description: Deleted }
+  /programs:
+    get:
+      summary: List learning programs
+      responses:
+        '200': { description: Paginated program list }
+    post:
+      summary: Create program (admin)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Program created }
+  /mentors:
+    get:
+      summary: List faculty mentors
+      responses:
+        '200': { description: Paginated mentor list }
+    post:
+      summary: Create mentor profile (admin)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Mentor created }
+  /batches:
+    get:
+      summary: List course batches
+      responses:
+        '200': { description: Paginated batches }
+    post:
+      summary: Create batch (admin)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Batch created }
+  /sessions:
+    get:
+      summary: List class sessions scoped to user role
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Paginated sessions }
+    post:
+      summary: Schedule class session (admin or owning teacher)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Session created }
+  /enrollments:
+    get:
+      summary: List enrollments scoped to role (admin=all, teacher=own courses, student=own)
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Paginated enrollments }
+    post:
+      summary: Submit enrollment request (student) or enroll student (admin)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Enrollment created }
+  /enrollments/{id}:
+    patch:
+      summary: Approve/reject enrollment or update payment status (admin)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Enrollment updated }
+  /enrollments/export:
+    get:
+      summary: Export enrollments CSV (admin)
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: CSV download }
+  /attendance/session/{sessionId}:
+    get:
+      summary: Get attendance roster for a session (admin or owning teacher)
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Session attendance }
+  /attendance/me:
+    get:
+      summary: Get current student's attendance records
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Student attendance }
+  /attendance/mark:
+    post:
+      summary: Mark attendance for a session (admin or owning teacher)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Attendance saved }
+  /assignments:
+    get:
+      summary: List assignments scoped to role
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Paginated assignments }
+    post:
+      summary: Create assignment (admin or owning teacher)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Assignment created }
+  /assignments/{id}/submissions:
+    post:
+      summary: Submit assignment work (enrolled student)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Submission recorded }
+  /submissions:
+    get:
+      summary: List submissions scoped to role
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Paginated submissions }
+  /submissions/{id}/grade:
+    patch:
+      summary: Grade submission (admin or owning teacher)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Graded }
+  /counseling:
+    get:
+      summary: List counseling requests scoped to role
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Paginated counseling requests }
+    post:
+      summary: Book counseling session (public or student)
+      responses:
+        '201': { description: Counseling request created }
+  /counseling/{id}:
+    patch:
+      summary: Update counseling request (admin, assigned teacher, or owning student)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Updated }
+  /counseling/export:
+    get:
+      summary: Export counseling requests CSV (admin)
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: CSV download }
+  /resources:
+    get:
+      summary: List resources (public + enrolled-only if authenticated & enrolled)
+      responses:
+        '200': { description: Paginated resources }
+    post:
+      summary: Create study resource (admin or owning teacher)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Created }
+  /resources/{id}/download:
+    get:
+      summary: Download resource pack or attached file
+      responses:
+        '200': { description: File stream or generated study pack }
+  /resource-requests:
+    get:
+      summary: List resource requests (admin=all, user=own)
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Paginated requests }
+    post:
+      summary: Submit custom study resource request
+      responses:
+        '201': { description: Request submitted }
+  /contact:
+    get:
+      summary: List contact messages inbox (admin)
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Paginated messages }
+    post:
+      summary: Submit public contact inquiry
+      responses:
+        '201': { description: Message stored }
+  /announcements:
+    get:
+      summary: List announcements visible to authenticated user
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Paginated announcements }
+    post:
+      summary: Post announcement (admin or course teacher)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: Created }
+  /notifications:
+    get:
+      summary: List notifications for current user
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Paginated notifications }
+  /files:
+    post:
+      summary: Upload file via multipart/form-data (max 10 MB)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: File uploaded }
+  /files/{id}:
+    get:
+      summary: Download file with access control
+      responses:
+        '200': { description: File download }
+  /users:
+    get:
+      summary: List users (admin)
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Paginated users }
+    post:
+      summary: Create user with any role (admin)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '201': { description: User created }
+  /users/export:
+    get:
+      summary: Export users CSV (admin)
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: CSV download }
+  /faqs:
+    get:
+      summary: List FAQs
+      responses:
+        '200': { description: FAQ list }
+  /settings:
+    get:
+      summary: Get public academy settings & counseling slot rules
+      responses:
+        '200': { description: Settings }
+    put:
+      summary: Update site settings (admin)
+      security: [{ cookieAuth: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Settings updated }
+  /admin/stats:
+    get:
+      summary: Admin dashboard KPIs, charts, and recent audit activity
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Dashboard stats }
+  /teacher/stats:
+    get:
+      summary: Teacher dashboard summary
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Teacher stats }
+  /student/stats:
+    get:
+      summary: Student dashboard summary
+      security: [{ cookieAuth: [] }]
+      responses:
+        '200': { description: Student stats }

@@ -4,8 +4,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "dev": "concurrently -n api,web -c green,cyan \"tsx watch server/index.ts\" \"vite --port=3000 --host=0.0.0.0\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:client": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build && esbuild server/index.ts --bundle --platform=node --packages=external --format=esm --outfile=dist-server/index.mjs",
+    "start": "NODE_ENV=production node dist-server/index.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist dist-server",
     "lint": "tsc --noEmit",

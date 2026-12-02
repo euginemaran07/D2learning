@@ -400,12 +400,17 @@ const isDirectRun =
   process.argv[1]?.includes('seed');
 
 if (isDirectRun) {
-  const db = createDbConnection(env.DB_PATH);
-  try {
-    runMigrations(db);
-    await seedDatabase(db, env);
-    console.log(`Database seeded successfully (${env.NODE_ENV} mode) at ${env.DB_PATH}`);
-  } finally {
-    db.close();
-  }
+  (async () => {
+    const db = createDbConnection(env.DB_PATH);
+    try {
+      runMigrations(db);
+      await seedDatabase(db, env);
+      console.log(`Database seeded successfully (${env.NODE_ENV} mode) at ${env.DB_PATH}`);
+    } finally {
+      db.close();
+    }
+  })().catch((err) => {
+    console.error('Seed failed:', err);
+    process.exit(1);
+  });
 }
