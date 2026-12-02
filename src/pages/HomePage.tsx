@@ -76,8 +76,7 @@ const PROGRAM_CARDS = [
 ];
 
 export const HomePage: React.FC = () => {
-  const { openCounseling, openIntro, settings } =
-    useOutletContext<PublicOutletContext>();
+  const { openCounseling, openIntro, settings } = useOutletContext<PublicOutletContext>();
   const navigate = useNavigate();
 
   const { data: coursesRes, isLoading } = useQuery({
@@ -132,26 +131,30 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 bg-emerald-50 dark:bg-emerald-950 text-[#0c462e] dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 px-3.5 py-1.5 rounded-full text-xs font-bold mb-5">
-                <GraduationCap className="w-4 h-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+                <GraduationCap
+                  className="w-4 h-4 text-emerald-700 dark:text-emerald-400"
+                  aria-hidden="true"
+                />
                 <span>Next-Gen Root Academy</span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] leading-[1.08] font-bold text-slate-900 dark:text-white tracking-tight mb-5">
+              <h1 className="font-display text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[56px] leading-[1.1] font-bold text-slate-900 dark:text-white tracking-tight mb-5">
                 Learn <span className="text-[#063a23] dark:text-emerald-400">·</span> Practice{' '}
                 <span className="text-[#063a23] dark:text-emerald-400">·</span>{' '}
-                <span className="text-[#ea580c]">Grow</span>
+                <span className="text-[#c2410c] dark:text-orange-400">Grow</span>
                 <br />
                 with D2 Learning
               </h1>
 
               <p className="text-slate-600 dark:text-emerald-100/80 text-sm sm:text-base leading-relaxed max-w-xl mb-7">
-                Build strong conceptual roots, gain practical engineering skills, and prepare for a future-ready career with mentor-led cohorts and real-world labs.
+                Build strong conceptual roots, gain practical engineering skills, and prepare
+                for a future-ready career with mentor-led cohorts and real-world labs.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 mb-7">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-7">
                 <Link
                   to="/courses"
-                  className="inline-flex items-center gap-2 bg-[#063a23] hover:bg-emerald-900 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white px-6 py-3.5 rounded-xl text-sm font-bold shadow-md transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 bg-[#063a23] hover:bg-emerald-900 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white px-6 py-3.5 rounded-xl text-sm font-bold shadow-md transition-colors"
                 >
                   <span>Explore Courses</span>
                   <ArrowRight className="w-4 h-4" />
@@ -160,7 +163,7 @@ export const HomePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={openIntro}
-                  className="inline-flex items-center gap-2.5 border border-slate-300 dark:border-emerald-800 text-slate-800 dark:text-emerald-100 px-5 py-3 rounded-xl text-sm font-bold hover:bg-slate-50 dark:hover:bg-emerald-950 transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 min-h-12 border border-slate-300 dark:border-emerald-800 text-slate-800 dark:text-emerald-100 px-5 py-3 rounded-xl text-sm font-bold hover:bg-slate-50 dark:hover:bg-emerald-950 transition-colors"
                 >
                   <span className="w-5 h-5 rounded-full bg-slate-900 dark:bg-emerald-400 flex items-center justify-center text-white dark:text-slate-950">
                     <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
@@ -174,12 +177,22 @@ export const HomePage: React.FC = () => {
                   <Check className="w-4 h-4 text-[#ea580c] stroke-[3]" aria-hidden="true" />
                   Expert Mentors
                 </span>
-                <span className="text-slate-300 dark:text-emerald-800 hidden sm:inline" aria-hidden="true">|</span>
+                <span
+                  className="text-slate-300 dark:text-emerald-800 hidden sm:inline"
+                  aria-hidden="true"
+                >
+                  |
+                </span>
                 <span className="flex items-center gap-1.5">
                   <Check className="w-4 h-4 text-[#ea580c] stroke-[3]" aria-hidden="true" />
                   Hands-on Labs
                 </span>
-                <span className="text-slate-300 dark:text-emerald-800 hidden sm:inline" aria-hidden="true">|</span>
+                <span
+                  className="text-slate-300 dark:text-emerald-800 hidden sm:inline"
+                  aria-hidden="true"
+                >
+                  |
+                </span>
                 <span className="flex items-center gap-1.5">
                   <Check className="w-4 h-4 text-[#ea580c] stroke-[3]" aria-hidden="true" />
                   Real Capstones
@@ -201,15 +214,15 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Key Stats Ribbon */}
-          <div className="mt-10 sm:mt-12 bg-[#063a23] text-white rounded-2xl sm:rounded-full py-5 px-6 sm:px-10 shadow-xl border border-emerald-800">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-4 divide-y lg:divide-y-0 lg:divide-x divide-emerald-800/80">
+          <div className="mt-10 sm:mt-12 bg-[#063a23] text-white rounded-2xl lg:rounded-full py-5 px-5 sm:px-8 lg:px-10 shadow-xl border border-emerald-800">
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-4 lg:divide-x divide-emerald-800/80">
               {highlights.slice(0, 4).map((item, idx) => {
                 const Icons = [Users, GraduationCap, BookOpenCheck, BarChart3];
                 const Icon = Icons[idx] ?? Users;
                 return (
                   <div
                     key={item.label}
-                    className="flex items-center gap-3.5 pt-2 sm:pt-0 lg:px-5 first:pl-0"
+                    className="flex items-center gap-3.5 lg:px-5 lg:first:pl-0"
                   >
                     <div className="w-11 h-11 rounded-full bg-emerald-800/70 flex items-center justify-center shrink-0 text-amber-300">
                       <Icon className="w-5 h-5" aria-hidden="true" />
@@ -243,7 +256,7 @@ export const HomePage: React.FC = () => {
 
             <Link
               to="/programs"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#063a23] dark:text-emerald-300 hover:text-[#ea580c] transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-11 md:min-h-0 text-sm font-bold text-[#063a23] dark:text-emerald-300 hover:text-[#c2410c] transition-colors"
             >
               <span>View All Programs</span>
               <ArrowRight className="w-4 h-4" />
@@ -266,7 +279,7 @@ export const HomePage: React.FC = () => {
                       {prog.title}
                     </h3>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-emerald-100/75 leading-relaxed mb-5">
+                  <p className="text-sm text-slate-600 dark:text-emerald-100/75 leading-relaxed mb-5">
                     {prog.description}
                   </p>
                 </div>
@@ -299,7 +312,7 @@ export const HomePage: React.FC = () => {
             </div>
             <Link
               to="/courses"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#063a23] dark:text-emerald-300 hover:text-[#ea580c] transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-11 md:min-h-0 text-sm font-bold text-[#063a23] dark:text-emerald-300 hover:text-[#c2410c] transition-colors"
             >
               <span>Explore Full Catalog</span>
               <ArrowRight className="w-4 h-4" />
@@ -309,7 +322,7 @@ export const HomePage: React.FC = () => {
           {isLoading ? (
             <CardGridSkeleton count={3} />
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {featuredCourses.map((course) => (
                 <article
                   key={course.id}
@@ -327,9 +340,13 @@ export const HomePage: React.FC = () => {
                   <div className="p-5 flex-1 flex flex-col">
                     <div className="text-xs font-medium text-slate-500 dark:text-emerald-300/80 mb-1.5">
                       <span>{course.category}</span>
-                      <span className="mx-1.5" aria-hidden="true">·</span>
+                      <span className="mx-1.5" aria-hidden="true">
+                        ·
+                      </span>
                       <span>{course.level}</span>
-                      <span className="mx-1.5" aria-hidden="true">·</span>
+                      <span className="mx-1.5" aria-hidden="true">
+                        ·
+                      </span>
                       <span>{course.durationLabel}</span>
                     </div>
 
@@ -339,11 +356,11 @@ export const HomePage: React.FC = () => {
                       </Link>
                     </h3>
 
-                    <p className="text-xs text-slate-600 dark:text-emerald-100/75 line-clamp-2 leading-relaxed mb-4">
+                    <p className="text-sm text-slate-600 dark:text-emerald-100/75 line-clamp-2 leading-relaxed mb-4">
                       {course.description}
                     </p>
 
-                    <div className="mt-auto pt-3 border-t border-slate-100 dark:border-emerald-900 flex items-center justify-between gap-2">
+                    <div className="mt-auto pt-3 border-t border-slate-100 dark:border-emerald-900 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2 text-xs text-slate-700 dark:text-emerald-100">
                         <span className="font-semibold">{course.instructorName}</span>
                         <span aria-hidden="true">·</span>
@@ -355,7 +372,7 @@ export const HomePage: React.FC = () => {
 
                       <Link
                         to={`/courses/${course.slug}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-50 dark:bg-emerald-950 hover:bg-[#063a23] dark:hover:bg-emerald-600 text-[#063a23] dark:text-emerald-200 hover:text-white text-xs font-bold transition-colors"
+                        className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-9 px-3.5 py-2 rounded-lg bg-emerald-50 dark:bg-emerald-950 hover:bg-[#063a23] dark:hover:bg-emerald-600 text-[#063a23] dark:text-emerald-200 hover:text-white text-xs font-bold transition-colors"
                       >
                         <span>{formatInr(course.priceInr, course.isFree)}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
