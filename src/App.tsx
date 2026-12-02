@@ -271,7 +271,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 max-w-sm bg-[#063a23] text-white px-4 py-3 rounded-2xl shadow-xl border border-emerald-700 flex items-center gap-3 text-xs font-semibold"
+          className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 sm:max-w-sm bg-[#063a23] text-white px-4 py-3 rounded-2xl shadow-xl border border-emerald-700 flex items-center gap-3 text-xs font-semibold"
         >
           <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
           <span className="flex-1 leading-snug">{toastMessage}</span>

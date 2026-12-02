@@ -88,7 +88,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span>Next-Gen Learning Academy</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] font-extrabold text-slate-900 tracking-tight mb-4">
+              <h1 className="text-[2rem] sm:text-5xl lg:text-[54px] leading-[1.12] font-extrabold text-slate-900 tracking-tight mb-4">
                 Learn <span className="text-[#063a23]">·</span> Practice{' '}
                 <span className="text-[#063a23]">·</span>{' '}
                 <span className="text-orange-500">Grow</span>
@@ -155,8 +155,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* 4-Column Key Stats Floating Banner */}
-          <div className="mt-10 sm:mt-12 bg-[#063a23] text-white rounded-2xl sm:rounded-full py-5 px-6 sm:px-10 shadow-xl border border-emerald-800">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-4 divide-y lg:divide-y-0 lg:divide-x divide-emerald-800/80">
+          <div className="mt-10 sm:mt-12 bg-[#063a23] text-white rounded-2xl lg:rounded-full py-6 px-5 sm:px-10 shadow-xl border border-emerald-800">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-6 sm:gap-4 lg:divide-x divide-emerald-800/80">
               <div className="flex items-center gap-3.5 pt-2 sm:pt-0 lg:px-4 first:pl-0">
                 <div className="w-11 h-11 rounded-full bg-emerald-800/70 flex items-center justify-center shrink-0 text-amber-400">
                   <Users className="w-5 h-5" />

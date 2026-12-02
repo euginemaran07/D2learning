@@ -50,9 +50,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <>
       {/* Top Utility Strip */}
-      <div className="relative z-40 w-full bg-[#063a23] text-emerald-100 text-xs py-2 px-4 sm:px-8 border-b border-emerald-900/50">
+      <div className="relative z-40 w-full bg-[#063a23] text-emerald-100 text-xs py-2 px-3 sm:px-8 border-b border-emerald-900/50">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-medium tracking-wide">
+          <div className="hidden md:flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-medium tracking-wide">
             <span className="inline-flex items-center gap-1.5 text-white whitespace-nowrap">
               <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
               Empowering Learners
@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-4 sm:gap-5 text-xs">
+          <div className="w-full md:w-auto flex items-center justify-between md:justify-start gap-4 sm:gap-5 text-xs">
             <a
               href="tel:+919876543210"
               className="inline-flex items-center gap-1.5 text-emerald-100/90 hover:text-white transition-colors whitespace-nowrap tabular-nums"
@@ -131,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Main Sticky Navigation */}
       <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-[68px] flex items-center justify-between gap-4 lg:gap-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-8 h-16 sm:h-[68px] flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
           <BrandLogo onClick={() => handleNavClick('home')} />
 
           {/* Desktop Navigation Links */}
@@ -159,13 +159,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Header Actions */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onOpenSearch}
               aria-label="Search courses and resources"
               title="Search Academy"
-              className="w-10 h-10 rounded-full text-slate-600 hover:text-[#0a3826] hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full text-slate-600 hover:text-[#0a3826] hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -182,10 +182,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenEnroll}
-              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#f59e0b] to-[#f07412] hover:from-[#ea580c] hover:to-[#d86208] text-white px-4 sm:px-5 py-2 rounded-lg text-sm font-bold shadow-sm shadow-orange-500/20 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#f59e0b] to-[#f07412] hover:from-[#ea580c] hover:to-[#d86208] text-white px-3 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-bold shadow-sm shadow-orange-500/20 transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Enroll Now</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Enroll<span className="hidden min-[400px]:inline"> Now</span></span>
+              <ArrowRight className="w-4 h-4 hidden sm:block" />
             </button>
 
             {/* Mobile menu toggle */}
@@ -193,7 +193,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden w-10 h-10 rounded-lg border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 cursor-pointer"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -202,7 +202,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-slate-100 bg-white px-4 py-4 space-y-2 shadow-lg">
+          <div className="lg:hidden border-t border-slate-100 bg-white px-4 py-4 space-y-2 shadow-lg max-h-[calc(100dvh-4rem)] overflow-y-auto">
             <div className="grid grid-cols-2 gap-2">
               {NAV_ITEMS.map((item) => {
                 const isActive = currentPage === item.id;
