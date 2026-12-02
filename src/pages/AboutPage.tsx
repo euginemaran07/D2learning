@@ -1,426 +1,246 @@
 import React, { useState } from 'react';
+import { Link, useNavigate, useOutletContext } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight,
-  BookOpenCheck,
   Briefcase,
   Check,
   Code2,
-  GraduationCap,
   Home,
   ShieldCheck,
   Star,
-  TrendingUp,
   Users,
 } from 'lucide-react';
-import { IMAGES, MENTORS_DATA } from '../data/academyData';
-import { MentorProfile, PageRoute } from '../types';
+import type { MentorDTO, PaginatedResponse } from '@shared/types/domain';
+import type { PublicOutletContext } from '../layouts/PublicLayout';
+import { api } from '../lib/api';
 import { AdvisoryBanner } from '../components/AdvisoryBanner';
+import { PageMeta } from '../components/PageMeta';
 import { ResilientImage } from '../components/ResilientImage';
+import { Avatar } from '../components/ui/Avatar';
+import { CardGridSkeleton } from '../components/ui/Skeleton';
+import { MentorDialog } from '../features/modals/MentorDialog';
 
-interface AboutPageProps {
-  onNavigate: (page: PageRoute) => void;
-  onSelectMentor: (mentor: MentorProfile) => void;
-  onScheduleCall: () => void;
-}
-
-export const AboutPage: React.FC<AboutPageProps> = ({
-  onNavigate,
-  onSelectMentor,
-  onScheduleCall,
-}) => {
+export const AboutPage: React.FC = () => {
+  const { openCounseling } = useOutletContext<PublicOutletContext>();
+  const navigate = useNavigate();
   const [showAllMentors, setShowAllMentors] = useState(false);
+  const [selectedMentor, setSelectedMentor] = useState<MentorDTO | null>(null);
 
+  const { data, isLoading } = useQuery({
+    queryKey: ['mentors'],
+    queryFn: () => api.get<PaginatedResponse<MentorDTO>>('/mentors?limit=50'),
+  });
+
+  const allMentors = data?.data ?? [];
   const displayedMentors = showAllMentors
-    ? MENTORS_DATA
-    : MENTORS_DATA.filter((m) => m.featured);
-
-  const getMentorCardTheme = (tone: MentorProfile['accentTone']) => {
-    switch (tone) {
-      case 'orange':
-        return {
-          bg: 'from-[#fff7ee] via-orange-50 to-amber-50',
-          ring: 'bg-[#f07412] text-white',
-          sub: 'text-[#d86208]',
-        };
-      case 'teal':
-        return {
-          bg: 'from-[#f0f9f9] via-teal-50 to-emerald-50',
-          ring: 'bg-teal-700 text-white',
-          sub: 'text-teal-800',
-        };
-      default:
-        return {
-          bg: 'from-[#f0faf5] via-emerald-50 to-teal-50',
-          ring: 'bg-[#053d2f] text-white',
-          sub: 'text-[#05623e]',
-        };
-    }
-  };
+    ? allMentors
+    : allMentors.filter((m) => m.featured);
 
   return (
     <div className="flex-grow">
-      {/* Hero Breadcrumb & Intro */}
-      <section className="relative pt-8 pb-12 overflow-hidden bg-gradient-to-b from-[#f4fbf7] to-white border-b border-emerald-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center space-x-2 text-xs font-semibold text-gray-500 mb-6"
-          >
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="hover:text-emerald-700 flex items-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <Home className="w-3.5 h-3.5 text-gray-400" />
+      <PageMeta
+        title="About Us & Faculty Mentors"
+        description="Meet D2 Learning Root Academy educators and discover our hands-on, root-first engineering methodology."
+      />
+
+      <section className="pt-8 pb-12 bg-gradient-to-b from-[#f4fbf7] to-white dark:from-[#071e15] dark:to-[#04140d] border-b border-emerald-50 dark:border-emerald-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs font-semibold text-slate-500 dark:text-emerald-300 mb-6">
+            <Link to="/" className="hover:text-emerald-700 flex items-center gap-1.5">
+              <Home className="w-3.5 h-3.5" />
               <span>Home</span>
-            </button>
-            <span className="text-gray-300">/</span>
-            <span className="text-orange-600 font-bold">About Us</span>
+            </Link>
+            <span>/</span>
+            <span className="text-[#ea580c] font-bold">About Us</span>
           </nav>
 
-          <div className="text-center max-w-3xl mx-auto mb-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-3">
+          <div className="text-center max-w-3xl mx-auto">
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-3">
               About D2 Learning Root Academy
             </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#042f2e] tracking-tight leading-tight">
-              Learning That Builds{' '}
-              <span className="text-[#ea580c] underline decoration-orange-300 underline-offset-4">
-                Confidence
-              </span>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#042f2e] dark:text-white tracking-tight leading-tight">
+              Learning That Builds <span className="text-[#ea580c]">Confidence</span>
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              Empowering curious minds and aspiring professionals with practical, mentor-led engineering education, foundational mastery, and industry-grade real-world projects.
+            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-emerald-100/80 leading-relaxed">
+              Empowering curious minds and aspiring engineers with mentor-led practical training, conceptual depth, and industry capstones.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Story Two-Column Section */}
-      <section className="py-14 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <div>
-                <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-widest mb-2">
-                  <span className="w-6 h-0.5 bg-orange-500 inline-block" aria-hidden="true" />
-                  <span>Our Story &amp; Philosophy</span>
+      <section className="py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-snug">
+              When roots are strong, branches flourish naturally.
+            </h2>
+            <p className="text-slate-600 dark:text-emerald-100/80 leading-relaxed text-sm sm:text-base">
+              Founded by veteran educators and engineering leads, D2 Learning bridges the divide between abstract academic textbooks and real-world engineering execution.
+            </p>
+
+            <div className="space-y-4">
+              <div className="flex items-start gap-3.5 p-4 rounded-xl bg-emerald-50/70 dark:bg-[#071e15] border border-emerald-100 dark:border-emerald-900">
+                <div className="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0">
+                  <Check className="w-4 h-4 stroke-[3]" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-snug">
-                  Democratizing quality tech education through deep conceptual clarity and compassionate mentorship.
-                </h2>
-              </div>
-
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                At <strong className="text-[#042f2e]">D2 Learning Root Academy</strong>, we bridge the persistent divide between abstract academic textbooks and real engineering practice. Founded by veteran educators and passionate engineering leaders, our core philosophy is simple:{' '}
-                <span className="text-gray-800 font-semibold">
-                  when roots are strong, branches flourish naturally.
-                </span>
-              </p>
-
-              <div className="space-y-4 pt-2">
-                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                    <Check className="w-4 h-4 stroke-[3]" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900 text-sm">
-                      Active, Problem-Based Learning
-                    </h3>
-                    <p className="text-xs text-slate-600 mt-1 leading-normal">
-                      Theory is instantly validated with working code repositories, embedded circuit simulation, and peer code reviews.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-orange-50/70 border border-orange-100">
-                  <div className="w-8 h-8 rounded-lg bg-orange-500 text-white flex items-center justify-center shrink-0">
-                    <Star className="w-4 h-4 fill-white" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900 text-sm">
-                      Commitment to Future-Ready Skills
-                    </h3>
-                    <p className="text-xs text-slate-600 mt-1 leading-normal">
-                      Curriculums updated quarterly covering distributed architecture, applied generative AI, real-time IoT firmware, and foundational mathematics.
-                    </p>
-                  </div>
+                <div>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">
+                    Active, Problem-Based Learning
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-emerald-100/75 mt-1">
+                    Every concept is validated with code repositories, embedded labs, and pull-request reviews.
+                  </p>
                 </div>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-5 text-xs text-gray-700 font-semibold">
-                <span className="inline-flex items-center gap-1.5 text-emerald-800">
-                  <Check className="w-4 h-4 text-emerald-600" />
-                  Expert Mentors
-                </span>
-                <span className="text-gray-300" aria-hidden="true">|</span>
-                <span className="inline-flex items-center gap-1.5 text-emerald-800">
-                  <Check className="w-4 h-4 text-emerald-600" />
-                  Hands-on Learning
-                </span>
-                <span className="text-gray-300" aria-hidden="true">|</span>
-                <span className="inline-flex items-center gap-1.5 text-emerald-800">
-                  <Check className="w-4 h-4 text-emerald-600" />
-                  Real Projects
-                </span>
+              <div className="flex items-start gap-3.5 p-4 rounded-xl bg-orange-50/70 dark:bg-[#1a1109] border border-orange-100 dark:border-orange-900/50">
+                <div className="w-8 h-8 rounded-lg bg-[#ea580c] text-white flex items-center justify-center shrink-0">
+                  <Star className="w-4 h-4 fill-white" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">
+                    Quarterly Updated Curriculums
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-emerald-100/75 mt-1">
+                    Covering modern TypeScript systems, PyTorch &amp; LLMs, real-time IoT, and foundational math.
+                  </p>
+                </div>
               </div>
             </div>
+          </div>
 
-            {/* Right Column: Campus & Collaboration Image */}
-            <div className="lg:col-span-6 relative">
-              <div className="p-2.5 rounded-3xl bg-gradient-to-tr from-emerald-100 via-white to-orange-100 shadow-xl border border-gray-100">
-                <div className="overflow-hidden rounded-2xl relative group">
-                  <ResilientImage
-                    src={IMAGES.campusHub}
-                    alt="D2 Learning mentors and students collaborating around project table"
-                    className="w-full h-[360px] sm:h-[400px] object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-lg border border-emerald-100 flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center">
-                      <Star className="w-4 h-4 fill-white" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-extrabold text-gray-900 leading-tight tabular-nums">
-                        98% Mentor Rating
-                      </div>
-                      <div className="text-[11px] font-medium text-emerald-700">
-                        Verified Academic Excellence
-                      </div>
-                    </div>
-                  </div>
-                </div>
+          <div className="lg:col-span-6">
+            <div className="p-2.5 rounded-3xl bg-gradient-to-tr from-emerald-100 via-white to-orange-100 dark:from-emerald-950 dark:via-[#071e15] dark:to-orange-950/40 shadow-xl">
+              <div className="overflow-hidden rounded-2xl">
+                <ResilientImage
+                  src="/media/campus_mentorship_hub"
+                  alt="D2 Learning mentors and students collaborating around project table"
+                  className="w-full h-[360px] object-cover"
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Impact Metrics Ribbon */}
-      <section className="py-6 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="bg-[#053d2f] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-emerald-800">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 divide-y md:divide-y-0 md:divide-x divide-emerald-800/60 tabular-nums">
-              <div className="flex items-center space-x-4 pt-2 md:pt-0 md:px-4">
-                <div className="w-12 h-12 rounded-xl bg-emerald-800/70 border border-emerald-600/40 flex items-center justify-center text-orange-400 shrink-0">
-                  <Users className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                    5,000+
-                  </div>
-                  <div className="text-xs sm:text-sm font-medium text-emerald-200/90">
-                    Active Learners
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-4 pt-4 md:pt-0 md:px-4">
-                <div className="w-12 h-12 rounded-xl bg-emerald-800/70 border border-emerald-600/40 flex items-center justify-center text-amber-400 shrink-0">
-                  <GraduationCap className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                    50+
-                  </div>
-                  <div className="text-xs sm:text-sm font-medium text-emerald-200/90">
-                    Expert Mentors
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-4 pt-4 md:pt-0 md:px-4">
-                <div className="w-12 h-12 rounded-xl bg-emerald-800/70 border border-emerald-600/40 flex items-center justify-center text-orange-400 shrink-0">
-                  <BookOpenCheck className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                    100+
-                  </div>
-                  <div className="text-xs sm:text-sm font-medium text-emerald-200/90">
-                    Structured Courses
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-4 pt-4 md:pt-0 md:px-4">
-                <div className="w-12 h-12 rounded-xl bg-emerald-800/70 border border-emerald-600/40 flex items-center justify-center text-amber-300 shrink-0">
-                  <TrendingUp className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                    95%
-                  </div>
-                  <div className="text-xs sm:text-sm font-medium text-emerald-200/90">
-                    Learner Satisfaction
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* What Makes D2 Different */}
-      <section className="py-16 bg-[#f8fdfa] border-y border-emerald-100/60">
+      <section className="py-16 bg-[#f8fdfa] dark:bg-[#051810] border-y border-emerald-100/60 dark:border-emerald-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="text-orange-600 font-bold text-xs uppercase tracking-widest mb-2">
+            <p className="text-[#ea580c] font-bold text-xs uppercase tracking-widest mb-2">
               Our Pillars
-            </div>
-            <h2 className="text-3xl font-extrabold text-[#042f2e] tracking-tight">
+            </p>
+            <h2 className="font-display text-3xl font-bold text-[#042f2e] dark:text-white">
               What Makes D2 Different
             </h2>
-            <p className="mt-3 text-slate-600 text-sm">
-              We reject passive video-watching. Our academy focuses on true capability through real-time feedback, deep theory, and portfolio engineering.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-xs hover:shadow-md transition-all group">
-              <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center mb-5 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                <Users className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-gray-900 mb-2">
-                1-on-1 Expert Mentors
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Dedicated technical guidance from seasoned engineers, researchers, and university educators who review your code weekly.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-xs hover:shadow-md transition-all group">
-              <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5 group-hover:bg-orange-500 group-hover:text-white transition-colors">
-                <Code2 className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-gray-900 mb-2">
-                Hands-on Learning
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Interactive cloud sandboxes, physical hardware development kits, and simulated industrial engineering environments.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-xs hover:shadow-md transition-all group">
-              <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center mb-5 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-gray-900 mb-2">
-                Real Industry Projects
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Build production-ready industry capstones held to strict git pull-request standards and performance benchmarking.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-xs hover:shadow-md transition-all group">
-              <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center mb-5 group-hover:bg-orange-500 group-hover:text-white transition-colors">
-                <Briefcase className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-gray-900 mb-2">
-                Career-Focused Guidance
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Resume critiques, behavioral mock interviews, company referral networks, and lifelong access to alumni forums.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Meet Our Lead Mentors */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div>
-              <div className="text-orange-600 font-bold text-xs uppercase tracking-widest mb-2">
-                Our Educators
-              </div>
-              <h2 className="text-3xl font-extrabold text-[#042f2e] tracking-tight">
-                Meet Our Lead Mentors
-              </h2>
-              <p className="mt-2 text-slate-600 text-sm max-w-xl">
-                Learn directly from practitioners with proven industry track records and a lifelong passion for teaching.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowAllMentors((prev) => !prev)}
-              className="inline-flex items-center text-sm font-bold text-[#042f2e] hover:text-orange-600 transition-colors cursor-pointer"
-            >
-              <span>
-                {showAllMentors ? 'Show Featured Mentors' : 'View All Faculty Directory'}
-              </span>
-              <ArrowRight className="w-4 h-4 ml-1.5" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {displayedMentors.map((mentor) => {
-              const theme = getMentorCardTheme(mentor.accentTone);
+            {[
+              { icon: Users, title: '1-on-1 Expert Mentors', desc: 'Weekly code reviews and guidance from seasoned practitioners.' },
+              { icon: Code2, title: 'Hands-on Learning', desc: 'Cloud sandboxes, hardware kits, and realistic lab exercises.' },
+              { icon: ShieldCheck, title: 'Real Industry Projects', desc: 'Capstones benchmarked against production engineering quality.' },
+              { icon: Briefcase, title: 'Career Guidance', desc: 'Mock interviews, portfolio reviews, and hiring partner prep.' },
+            ].map((pillar) => {
+              const Icon = pillar.icon;
               return (
-                <article
-                  key={mentor.id}
-                  className="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all flex flex-col group"
+                <div
+                  key={pillar.title}
+                  className="bg-white dark:bg-[#071e15] p-6 rounded-2xl border border-emerald-100 dark:border-emerald-900 shadow-xs"
                 >
-                  {/* Custom Geometric Portrait Header */}
-                  <div
-                    className={`relative h-56 bg-gradient-to-br ${theme.bg} flex flex-col items-center justify-center p-6 border-b border-gray-100 overflow-hidden`}
-                  >
-                    <svg
-                      className="absolute inset-0 w-full h-full opacity-25 pointer-events-none"
-                      viewBox="0 0 320 200"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <circle cx="280" cy="30" r="65" stroke="currentColor" strokeWidth="1" className="text-emerald-700" />
-                      <circle cx="40" cy="180" r="55" stroke="currentColor" strokeWidth="1" className="text-orange-500" />
-                    </svg>
-                    <div
-                      className={`w-20 h-20 rounded-2xl ${theme.ring} flex items-center justify-center text-2xl font-extrabold shadow-md relative z-10 group-hover:scale-105 transition-transform`}
-                    >
-                      {mentor.initials}
-                    </div>
-                    <p className="mt-3 text-xs font-bold text-slate-700 relative z-10">
-                      {mentor.badge} · {mentor.studentsMentored}
-                    </p>
+                  <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-[#063a23] dark:text-emerald-300 flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5" />
                   </div>
-
-                  <div className="p-6 flex-grow flex flex-col justify-between">
-                    <div>
-                      <h3 className="text-lg font-bold text-gray-900">{mentor.name}</h3>
-                      <p className={`mt-1 text-xs font-semibold ${theme.sub}`}>
-                        {mentor.role}
-                      </p>
-                      <p className="mt-3 text-xs text-slate-600 leading-relaxed">
-                        {mentor.bio}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-slate-500 font-medium">
-                      <span>Core: {mentor.coreSkills}</span>
-                      <button
-                        type="button"
-                        onClick={() => onSelectMentor(mentor)}
-                        className="text-emerald-700 font-bold hover:text-emerald-900 inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <span>Profile</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                </article>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-emerald-100/75 leading-relaxed">
+                    {pillar.desc}
+                  </p>
+                </div>
               );
             })}
           </div>
         </div>
       </section>
 
+      <section className="py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <p className="text-[#ea580c] font-bold text-xs uppercase tracking-widest mb-2">
+                Our Educators
+              </p>
+              <h2 className="font-display text-3xl font-bold text-[#042f2e] dark:text-white">
+                Meet Our Lead Mentors
+              </h2>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowAllMentors((p) => !p)}
+              className="inline-flex items-center text-sm font-bold text-[#042f2e] dark:text-emerald-300 hover:text-[#ea580c]"
+            >
+              <span>{showAllMentors ? 'Show Featured Mentors' : `View All (${allMentors.length}) Mentors`}</span>
+              <ArrowRight className="w-4 h-4 ml-1.5" />
+            </button>
+          </div>
+
+          {isLoading ? (
+            <CardGridSkeleton count={3} />
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {displayedMentors.map((mentor) => (
+                <article
+                  key={mentor.id}
+                  className="bg-white dark:bg-[#071e15] rounded-2xl border border-slate-200 dark:border-emerald-900 overflow-hidden hover:shadow-lg transition-all flex flex-col p-6 space-y-4"
+                >
+                  <div className="flex items-center gap-4">
+                    <Avatar initials={mentor.initials} size="lg" tone={mentor.accentTone} />
+                    <div>
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                        {mentor.name}
+                      </h3>
+                      <p className="text-xs font-semibold text-[#ea580c]">{mentor.role}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-emerald-300/80 mt-0.5">
+                        {mentor.badge} · {mentor.studentsMentored}
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-slate-600 dark:text-emerald-100/80 leading-relaxed flex-1">
+                    {mentor.bio}
+                  </p>
+
+                  <div className="pt-4 border-t border-slate-100 dark:border-emerald-900 flex items-center justify-between text-xs">
+                    <span className="text-slate-500 dark:text-emerald-300/80 truncate mr-2">
+                      Core: {mentor.coreSkills}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedMentor(mentor)}
+                      className="text-emerald-800 dark:text-emerald-300 font-bold hover:underline inline-flex items-center gap-1 shrink-0"
+                    >
+                      <span>Profile</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
       <AdvisoryBanner
-        title="Ready to grow your technical roots with us?"
-        subtitle="Join thousands of learners mastering real-world skills with personalized mentor support and career-aligned curriculums."
-        secondaryLabel="Explore Courses"
-        onScheduleCall={onScheduleCall}
-        onSecondaryAction={() => onNavigate('courses')}
+        onScheduleCall={() => openCounseling()}
+        onSecondaryAction={() => navigate('/courses')}
+      />
+
+      <MentorDialog
+        mentor={selectedMentor}
+        onClose={() => setSelectedMentor(null)}
+        onBookCall={() => openCounseling()}
       />
     </div>
   );

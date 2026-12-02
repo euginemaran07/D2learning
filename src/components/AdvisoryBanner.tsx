@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowRight, CalendarCheck, FileDown } from 'lucide-react';
-import { PageRoute } from '../types';
 
 interface AdvisoryBannerProps {
   title?: string;
@@ -8,7 +7,6 @@ interface AdvisoryBannerProps {
   secondaryLabel?: string;
   onScheduleCall: () => void;
   onSecondaryAction: () => void;
-  onNavigate?: (page: PageRoute) => void;
 }
 
 export const AdvisoryBanner: React.FC<AdvisoryBannerProps> = ({
@@ -26,10 +24,10 @@ export const AdvisoryBanner: React.FC<AdvisoryBannerProps> = ({
 
         <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-7">
           <div className="max-w-2xl">
-            <span className="inline-block text-xs font-extrabold uppercase tracking-widest text-amber-400 mb-2">
+            <span className="inline-block text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-2">
               Empower Your Career
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
               {title}
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-emerald-100/90 leading-relaxed font-normal">
@@ -41,7 +39,7 @@ export const AdvisoryBanner: React.FC<AdvisoryBannerProps> = ({
             <button
               type="button"
               onClick={onScheduleCall}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#f07412] to-[#ea580c] hover:from-[#ea580c] hover:to-[#d86208] text-white font-bold text-sm shadow-lg shadow-orange-950/30 transition-all whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#f07412] to-[#ea580c] hover:from-[#ea580c] hover:to-[#d86208] text-white font-bold text-sm shadow-lg shadow-orange-950/30 transition-all whitespace-nowrap"
             >
               <CalendarCheck className="w-4 h-4" />
               <span>Schedule Free Mentor Call</span>
@@ -50,7 +48,7 @@ export const AdvisoryBanner: React.FC<AdvisoryBannerProps> = ({
             <button
               type="button"
               onClick={onSecondaryAction}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-100 hover:text-white font-semibold text-sm border border-emerald-600/50 transition-all whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-100 hover:text-white font-semibold text-sm border border-emerald-600/50 transition-all whitespace-nowrap"
             >
               {secondaryLabel.toLowerCase().includes('download') ? (
                 <FileDown className="w-4 h-4 text-emerald-300" />
