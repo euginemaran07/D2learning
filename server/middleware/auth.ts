@@ -10,6 +10,7 @@ export const REFRESH_COOKIE = 'd2_refresh';
 export const CSRF_COOKIE = 'd2_csrf';
 
 declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace Express {
     interface Request {
       user?: AccessTokenPayload;

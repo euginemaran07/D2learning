@@ -1,12 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  CalendarPlus,
-  CheckSquare,
-  Megaphone,
-  Upload,
-  Users,
-} from 'lucide-react';
+import { CalendarPlus, CheckSquare, Megaphone, Upload, Users } from 'lucide-react';
 import type {
   AttendanceDTO,
   AttendanceStatus,
@@ -55,7 +49,7 @@ export const TeacherCoursesTab: React.FC = () => {
     enabled: Boolean(user),
   });
 
-  const courses = coursesData?.data ?? [];
+  const courses = useMemo(() => coursesData?.data ?? [], [coursesData]);
   const [selectedCourseId, setSelectedCourseId] = useState('');
 
   useEffect(() => {
@@ -133,9 +127,7 @@ export const TeacherCoursesTab: React.FC = () => {
   const { data: existingAttendance } = useQuery({
     queryKey: ['session-attendance', attendanceSession?.id],
     queryFn: () =>
-      api.get<{ data: AttendanceDTO[] }>(
-        `/attendance/session/${attendanceSession?.id ?? ''}`
-      ),
+      api.get<{ data: AttendanceDTO[] }>(`/attendance/session/${attendanceSession?.id ?? ''}`),
     enabled: Boolean(attendanceSession),
   });
 
@@ -345,7 +337,12 @@ export const TeacherCoursesTab: React.FC = () => {
             data={roster}
             columns={rosterCols}
             rowKey={(r) => r.id}
-            emptyState={<EmptyState title="No approved learners yet" description="Approved students will appear here." />}
+            emptyState={
+              <EmptyState
+                title="No approved learners yet"
+                description="Approved students will appear here."
+              />
+            }
           />
         </div>
 
@@ -372,7 +369,9 @@ export const TeacherCoursesTab: React.FC = () => {
                   className="rounded-2xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-4 flex items-center justify-between gap-4"
                 >
                   <div>
-                    <p className="font-bold text-sm text-slate-950 dark:text-white">{s.title}</p>
+                    <p className="font-bold text-sm text-slate-950 dark:text-white">
+                      {s.title}
+                    </p>
                     <p className="text-xs text-slate-500 dark:text-emerald-200/70">
                       {formatDateTime(s.sessionDate)} · {s.durationMinutes} min
                     </p>
@@ -401,7 +400,11 @@ export const TeacherCoursesTab: React.FC = () => {
       >
         <div className="space-y-4">
           <FormField label="Batch" htmlFor="ss-batch">
-            <Select id="ss-batch" value={sBatchId} onChange={(e) => setSBatchId(e.target.value)}>
+            <Select
+              id="ss-batch"
+              value={sBatchId}
+              onChange={(e) => setSBatchId(e.target.value)}
+            >
               {batches.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.name}
@@ -460,7 +463,10 @@ export const TeacherCoursesTab: React.FC = () => {
             {roster.map((student) => {
               const status = attendanceMap[student.userId] ?? 'present';
               return (
-                <div key={student.userId} className="py-3 flex items-center justify-between gap-4">
+                <div
+                  key={student.userId}
+                  className="py-3 flex items-center justify-between gap-4"
+                >
                   <div>
                     <p className="text-sm font-bold text-slate-900 dark:text-white">
                       {student.studentName}
@@ -534,8 +540,15 @@ export const TeacherCoursesTab: React.FC = () => {
           <FormField label="Attach File (optional)" htmlFor="tm-file">
             <label className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 dark:border-emerald-800 p-4 text-xs font-bold cursor-pointer">
               <Upload className="w-4 h-4" />
-              <span>{uploading ? 'Uploading...' : mFileName || 'Choose file (PDF, ZIP, TXT)'}</span>
-              <input id="tm-file" type="file" className="sr-only" onChange={handleMaterialUpload} />
+              <span>
+                {uploading ? 'Uploading...' : mFileName || 'Choose file (PDF, ZIP, TXT)'}
+              </span>
+              <input
+                id="tm-file"
+                type="file"
+                className="sr-only"
+                onChange={handleMaterialUpload}
+              />
             </label>
           </FormField>
           <div className="flex justify-end gap-2">
@@ -566,7 +579,12 @@ export const TeacherCoursesTab: React.FC = () => {
             <Input id="ta-title" value={aTitle} onChange={(e) => setATitle(e.target.value)} />
           </FormField>
           <FormField label="Message" htmlFor="ta-body" required>
-            <Textarea id="ta-body" rows={4} value={aBody} onChange={(e) => setABody(e.target.value)} />
+            <Textarea
+              id="ta-body"
+              rows={4}
+              value={aBody}
+              onChange={(e) => setABody(e.target.value)}
+            />
           </FormField>
           <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={() => setAnnOpen(false)}>

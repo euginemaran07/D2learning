@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { CalendarClock, Download, FileText, Sparkles } from 'lucide-react';
 import type {
@@ -34,11 +34,15 @@ export const StudentCounselingTab: React.FC = () => {
     queryFn: () => api.get<PaginatedResponse<CounselingRequestDTO>>('/counseling?limit=50'),
   });
 
-  const slots = settingsData?.data.counselingSlots ?? [
-    'Weekday Morning (10 AM - 12 PM)',
-    'Weekday Evening (6 PM - 8 PM)',
-    'Saturday Slot (11 AM - 2 PM)',
-  ];
+  const slots = useMemo(
+    () =>
+      settingsData?.data.counselingSlots ?? [
+        'Weekday Morning (10 AM - 12 PM)',
+        'Weekday Evening (6 PM - 8 PM)',
+        'Saturday Slot (11 AM - 2 PM)',
+      ],
+    [settingsData]
+  );
 
   const [track, setTrack] = useState(user?.track || 'Full-Stack Web Engineering');
   const [topic, setTopic] = useState('');
@@ -246,7 +250,8 @@ export const StudentResourcesTab: React.FC = () => {
 
   const { data: requestsData } = useQuery({
     queryKey: ['student-resource-requests'],
-    queryFn: () => api.get<PaginatedResponse<ResourceRequestDTO>>('/resource-requests?limit=20'),
+    queryFn: () =>
+      api.get<PaginatedResponse<ResourceRequestDTO>>('/resource-requests?limit=20'),
   });
 
   const [topic, setTopic] = useState('');
@@ -291,7 +296,9 @@ export const StudentResourcesTab: React.FC = () => {
                   </Badge>
                   <span className="text-[11px] font-bold text-slate-500">{res.format}</span>
                 </div>
-                <h4 className="font-bold text-sm text-slate-950 dark:text-white">{res.title}</h4>
+                <h4 className="font-bold text-sm text-slate-950 dark:text-white">
+                  {res.title}
+                </h4>
                 <p className="text-xs text-slate-600 dark:text-emerald-200/80 line-clamp-2">
                   {res.summary}
                 </p>
@@ -334,7 +341,12 @@ export const StudentResourcesTab: React.FC = () => {
             </Select>
           </FormField>
           <FormField label="Notes" htmlFor="sr-notes">
-            <Textarea id="sr-notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
+            <Textarea
+              id="sr-notes"
+              rows={2}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
           </FormField>
           <Button
             variant="accent"
@@ -363,7 +375,9 @@ export const StudentResourcesTab: React.FC = () => {
                   className="rounded-2xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-4 flex items-center justify-between gap-3"
                 >
                   <div>
-                    <p className="font-bold text-sm text-slate-900 dark:text-white">{r.topic}</p>
+                    <p className="font-bold text-sm text-slate-900 dark:text-white">
+                      {r.topic}
+                    </p>
                     <p className="text-xs text-slate-500">{r.preferredFormat}</p>
                   </div>
                   <Badge tone={statusTone(r.status)}>{r.status}</Badge>
