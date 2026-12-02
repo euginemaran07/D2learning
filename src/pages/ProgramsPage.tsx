@@ -2,7 +2,18 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { domAnimation, LazyMotion, m, MotionConfig } from 'motion/react';
-import { ArrowRight, Award, Check, Clock, Code2, Home, Layers, Users, Video, Zap } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  Check,
+  Clock,
+  Code2,
+  Home,
+  Layers,
+  Users,
+  Video,
+  Zap,
+} from 'lucide-react';
 import type { PaginatedResponse, ProgramDTO } from '@shared/types/domain';
 import type { PublicOutletContext } from '../layouts/PublicLayout';
 import { api } from '../lib/api';
@@ -29,10 +40,16 @@ export const ProgramsPage: React.FC = () => {
   const programs = (data?.data ?? []).filter((prog) => {
     if (trackFilter === 'all') return true;
     if (trackFilter === 'tech') {
-      return prog.categoryFilter === 'Programming & Dev' || prog.categoryFilter === 'Data Science & AI';
+      return (
+        prog.categoryFilter === 'Programming & Dev' ||
+        prog.categoryFilter === 'Data Science & AI'
+      );
     }
     if (trackFilter === 'hardware-stem') {
-      return prog.categoryFilter === 'Electronics & IoT' || prog.categoryFilter === 'Academic Foundation';
+      return (
+        prog.categoryFilter === 'Electronics & IoT' ||
+        prog.categoryFilter === 'Academic Foundation'
+      );
     }
     return prog.categoryFilter === 'Skill & Career Dev';
   });
@@ -45,8 +62,14 @@ export const ProgramsPage: React.FC = () => {
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-4">
-        <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs font-semibold text-slate-500 dark:text-emerald-300 mb-4">
-          <Link to="/" className="flex items-center gap-1.5 hover:text-emerald-800 dark:hover:text-white">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center space-x-2 text-xs font-semibold text-slate-500 dark:text-emerald-300 mb-3 sm:mb-4"
+        >
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 hover:text-emerald-800 dark:hover:text-white"
+          >
             <Home className="w-3.5 h-3.5" />
             <span>Home</span>
           </Link>
@@ -60,16 +83,20 @@ export const ProgramsPage: React.FC = () => {
               Curated Learning Pathways
             </p>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Learning <span className="text-[#ea580c]">Programs</span>
+              Learning <span className="text-[#c2410c] dark:text-orange-400">Programs</span>
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-emerald-100/80 max-w-3xl leading-relaxed">
-              Structured pathways engineered to take you from foundational principles to production proficiency with weekly mentor feedback.
+              Structured pathways engineered to take you from foundational principles to
+              production proficiency with weekly mentor feedback.
             </p>
           </div>
 
-          <div className="hidden sm:flex items-center gap-3 bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 rounded-xl px-4 py-2.5 shadow-xs text-xs font-semibold text-slate-600 dark:text-emerald-200 whitespace-nowrap tabular-nums">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 rounded-xl px-4 py-2.5 shadow-xs text-xs font-semibold text-slate-600 dark:text-emerald-200 tabular-nums self-start md:self-auto">
             <span>
-              Next Cohort: <strong className="text-slate-900 dark:text-white">{settings?.nextCohortLabel ?? 'December 2026'}</strong>
+              Next Cohort:{' '}
+              <strong className="text-slate-900 dark:text-white">
+                {settings?.nextCohortLabel ?? 'December 2026'}
+              </strong>
             </span>
             <span className="text-slate-300 dark:text-emerald-800">|</span>
             <span className="text-emerald-700 dark:text-emerald-300 font-bold">
@@ -90,7 +117,8 @@ export const ProgramsPage: React.FC = () => {
                 Build Skills for What’s Next
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-emerald-100/80 leading-relaxed">
-                Every track blends conceptual clarity, production code reviews, and verified capstone deliverables.
+                Every track blends conceptual clarity, production code reviews, and verified
+                capstone deliverables.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
@@ -164,77 +192,77 @@ export const ProgramsPage: React.FC = () => {
                       program.wideCard && trackFilter === 'all' ? 'lg:col-span-2' : ''
                     }`}
                   >
-                <div className="relative h-52 overflow-hidden bg-slate-100 dark:bg-emerald-950">
-                  <ResilientImage
-                    src={program.imageUrl}
-                    alt={program.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 mb-1.5">
-                      <span>{program.badge}</span>
-                      <span className="mx-1.5">·</span>
-                      <span className="text-slate-500 dark:text-emerald-200/70">
-                        {program.levelTag}
-                      </span>
+                    <div className="relative h-52 overflow-hidden bg-slate-100 dark:bg-emerald-950">
+                      <ResilientImage
+                        src={program.imageUrl}
+                        alt={program.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
                     </div>
 
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                      {program.title}
-                    </h3>
+                    <div className="p-6 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 mb-1.5">
+                          <span>{program.badge}</span>
+                          <span className="mx-1.5">·</span>
+                          <span className="text-slate-500 dark:text-emerald-200/70">
+                            {program.levelTag}
+                          </span>
+                        </div>
 
-                    <p className="text-sm text-slate-600 dark:text-emerald-100/80 mt-2 leading-relaxed">
-                      {program.summary}
-                    </p>
+                        <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                          {program.title}
+                        </h3>
 
-                    <div className="mt-5 pt-4 border-t border-slate-100 dark:border-emerald-900 text-xs font-medium text-slate-600 dark:text-emerald-200 space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="flex items-center gap-1.5">
-                          <Clock className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-                          Duration
-                        </span>
-                        <span className="font-bold text-slate-900 dark:text-white tabular-nums">
-                          {program.duration}
-                        </span>
+                        <p className="text-sm text-slate-600 dark:text-emerald-100/80 mt-2 leading-relaxed">
+                          {program.summary}
+                        </p>
+
+                        <div className="mt-5 pt-4 border-t border-slate-100 dark:border-emerald-900 text-xs font-medium text-slate-600 dark:text-emerald-200 space-y-2">
+                          <div className="flex items-center justify-between">
+                            <span className="flex items-center gap-1.5">
+                              <Clock className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                              Duration
+                            </span>
+                            <span className="font-bold text-slate-900 dark:text-white tabular-nums">
+                              {program.duration}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="flex items-center gap-1.5">
+                              <Zap className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                              Level
+                            </span>
+                            <span className="font-bold text-slate-900 dark:text-white">
+                              {program.level}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="flex items-center gap-1.5">
+                              <Layers className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                              Curriculum
+                            </span>
+                            <span className="font-bold text-emerald-800 dark:text-emerald-300">
+                              {program.curriculumSummary}
+                            </span>
+                          </div>
+                        </div>
                       </div>
-                      <div className="flex items-center justify-between">
-                        <span className="flex items-center gap-1.5">
-                          <Zap className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-                          Level
+
+                      <div className="mt-6 pt-4 border-t border-slate-100 dark:border-emerald-900 flex flex-wrap items-center justify-between gap-3">
+                        <span className="text-xs font-semibold text-slate-500 dark:text-emerald-300/80">
+                          {program.footerNote}
                         </span>
-                        <span className="font-bold text-slate-900 dark:text-white">
-                          {program.level}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="flex items-center gap-1.5">
-                          <Layers className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-                          Curriculum
-                        </span>
-                        <span className="font-bold text-emerald-800 dark:text-emerald-300">
-                          {program.curriculumSummary}
-                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProgram(program)}
+                          className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-9 px-4 py-2 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-[#063a23] dark:text-emerald-200 font-bold text-xs hover:bg-[#063a23] dark:hover:bg-emerald-600 hover:text-white transition-colors"
+                        >
+                          <span>View Program</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
                       </div>
                     </div>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-emerald-900 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-500 dark:text-emerald-300/80">
-                      {program.footerNote}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProgram(program)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-[#063a23] dark:text-emerald-200 font-bold text-xs hover:bg-[#063a23] dark:hover:bg-emerald-600 hover:text-white transition-colors"
-                    >
-                      <span>View Program</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
                   </m.article>
                 ))}
               </div>
@@ -247,10 +275,26 @@ export const ProgramsPage: React.FC = () => {
         <div className="bg-white dark:bg-[#071e15] rounded-3xl border border-slate-200 dark:border-emerald-900 shadow-xs p-6 sm:p-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Video, title: 'Learning Format', desc: 'Hybrid live weekend sessions paired with on-demand modules and sandboxes.' },
-              { icon: Users, title: 'Mentor Support', desc: 'Weekly 1:1 mentor syncs, TA doubt clearance, and structured feedback.' },
-              { icon: Code2, title: 'Practical Projects', desc: '4+ portfolio capstones reviewed against production standards.' },
-              { icon: Award, title: 'Credentials', desc: 'QR-verifiable Root Academy certificates upon project completion.' },
+              {
+                icon: Video,
+                title: 'Learning Format',
+                desc: 'Hybrid live weekend sessions paired with on-demand modules and sandboxes.',
+              },
+              {
+                icon: Users,
+                title: 'Mentor Support',
+                desc: 'Weekly 1:1 mentor syncs, TA doubt clearance, and structured feedback.',
+              },
+              {
+                icon: Code2,
+                title: 'Practical Projects',
+                desc: '4+ portfolio capstones reviewed against production standards.',
+              },
+              {
+                icon: Award,
+                title: 'Credentials',
+                desc: 'QR-verifiable Root Academy certificates upon project completion.',
+              },
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -261,7 +305,7 @@ export const ProgramsPage: React.FC = () => {
                   <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-emerald-100/75 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-emerald-100/75 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
