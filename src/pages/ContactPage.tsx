@@ -19,8 +19,7 @@ import { useToast } from '../components/ui/Toast';
 type ContactForm = z.input<typeof contactCreateSchema>;
 
 export const ContactPage: React.FC = () => {
-  const { openCounseling, openDirections, settings } =
-    useOutletContext<PublicOutletContext>();
+  const { openCounseling, openDirections, settings } = useOutletContext<PublicOutletContext>();
   const { showToast } = useToast();
   const [submittedInfo, setSubmittedInfo] = useState<{
     name: string;
@@ -77,8 +76,14 @@ export const ContactPage: React.FC = () => {
 
       <section className="bg-white dark:bg-[#051a11] pt-8 pb-12 border-b border-slate-100 dark:border-emerald-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs font-medium text-slate-500 dark:text-emerald-300 mb-6">
-            <Link to="/" className="hover:text-emerald-700 inline-flex items-center gap-1.5">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center space-x-2 text-xs font-medium text-slate-500 dark:text-emerald-300 mb-6"
+          >
+            <Link
+              to="/"
+              className="hover:text-emerald-700 inline-flex items-center gap-1.5 min-h-11 sm:min-h-0"
+            >
               <Home className="w-3.5 h-3.5" />
               <span>Home</span>
             </Link>
@@ -94,7 +99,8 @@ export const ContactPage: React.FC = () => {
               Let’s Talk About Your <span className="text-[#ea580c]">Learning Goals</span>
             </h1>
             <p className="mt-4 text-base text-slate-600 dark:text-emerald-100/80 leading-relaxed">
-              Questions about course curriculums, corporate upskilling, or admissions? Send a message directly to our academic team.
+              Questions about course curriculums, corporate upskilling, or admissions? Send a
+              message directly to our academic team.
             </p>
           </div>
         </div>
@@ -121,7 +127,8 @@ export const ContactPage: React.FC = () => {
                   Thank you, {submittedInfo.name}!
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-emerald-100/80 max-w-md mx-auto">
-                  Your message regarding <strong>{submittedInfo.subject}</strong> has been logged. An advisor will reply to <strong>{submittedInfo.email}</strong>.
+                  Your message regarding <strong>{submittedInfo.subject}</strong> has been
+                  logged. An advisor will reply to <strong>{submittedInfo.email}</strong>.
                 </p>
                 <Button
                   size="sm"
@@ -143,6 +150,7 @@ export const ContactPage: React.FC = () => {
                 >
                   <Input
                     id="contact-name"
+                    autoComplete="name"
                     placeholder="e.g. Arun Kumar"
                     hasError={Boolean(errors.fullName)}
                     {...register('fullName')}
@@ -159,6 +167,8 @@ export const ContactPage: React.FC = () => {
                     <Input
                       id="contact-email"
                       type="email"
+                      inputMode="email"
+                      autoComplete="email"
                       placeholder="arun@example.com"
                       hasError={Boolean(errors.email)}
                       {...register('email')}
@@ -174,6 +184,8 @@ export const ContactPage: React.FC = () => {
                     <Input
                       id="contact-phone"
                       type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
                       placeholder="+91 98765 43210"
                       hasError={Boolean(errors.phone)}
                       {...register('phone')}
@@ -212,25 +224,33 @@ export const ContactPage: React.FC = () => {
                   />
                 </FormField>
 
-                <label className="flex items-start gap-3 text-xs text-slate-600 dark:text-emerald-200/80 cursor-pointer">
+                <label className="flex items-start gap-3 min-h-11 py-1 text-sm sm:text-xs text-slate-600 dark:text-emerald-200/80 cursor-pointer">
                   <input
                     type="checkbox"
-                    className="h-4 w-4 mt-0.5 accent-emerald-700 rounded"
+                    className="h-4 w-4 mt-1 accent-emerald-700 rounded shrink-0"
                     {...register('whatsappConsent')}
                   />
                   <span>
-                    Receive curriculum syllabi and batch schedule updates via WhatsApp and email.
+                    Receive curriculum syllabi and batch schedule updates via WhatsApp and
+                    email.
                   </span>
                 </label>
 
-                <Button type="submit" variant="accent" loading={isSubmitting} className="w-full">
+                <Button
+                  type="submit"
+                  variant="accent"
+                  loading={isSubmitting}
+                  className="w-full"
+                >
                   <span>Send Message</span>
                   <ArrowRight className="w-4 h-4" />
                 </Button>
 
-                <p className="text-[11px] text-slate-500 dark:text-emerald-300/70 flex items-center justify-center gap-1.5">
+                <p className="text-xs text-slate-500 dark:text-emerald-300/70 flex items-center justify-center gap-1.5">
                   <Lock className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
-                  <span>Your information is confidential and never shared with third parties.</span>
+                  <span>
+                    Your information is confidential and never shared with third parties.
+                  </span>
                 </p>
               </form>
             )}
@@ -251,7 +271,7 @@ export const ContactPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openCounseling()}
-                  className="mt-2 text-xs font-semibold text-emerald-800 dark:text-emerald-300 underline"
+                  className="mt-1 inline-flex items-center min-h-11 sm:min-h-0 text-sm sm:text-xs font-semibold text-emerald-800 dark:text-emerald-300 underline"
                 >
                   Schedule Free Mentor Callback
                 </button>
@@ -317,14 +337,14 @@ export const ContactPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={openDirections}
-                    className="inline-flex items-center gap-1 text-xs bg-white text-slate-900 font-bold px-3 py-1.5 rounded-lg"
+                    className="inline-flex items-center gap-1 min-h-11 sm:min-h-8 text-xs bg-white text-slate-900 font-bold px-3.5 py-2 sm:py-1.5 rounded-lg shrink-0"
                   >
-                    <MapPin className="w-3.5 h-3.5 text-[#ea580c]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#c2410c]" />
                     <span>Directions</span>
                   </button>
                 </div>
               </div>
-              <p className="p-4 text-xs text-slate-600 dark:text-emerald-100/80">
+              <p className="p-4 text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed">
                 {settings?.campusAddress ??
                   '#42, Knowledge Park, Tech Innovation Hub, Outer Ring Road, Bengaluru 560103'}
               </p>
@@ -333,7 +353,10 @@ export const ContactPage: React.FC = () => {
         </div>
       </section>
 
-      <section id="faq-section" className="py-16 bg-white dark:bg-[#051a11] border-t border-slate-100 dark:border-emerald-900">
+      <section
+        id="faq-section"
+        className="py-16 bg-white dark:bg-[#051a11] border-t border-slate-100 dark:border-emerald-900"
+      >
         <div className="max-w-4xl mx-auto px-4 sm:px-8">
           <div className="text-center mb-10">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
@@ -357,11 +380,15 @@ export const ContactPage: React.FC = () => {
                   >
                     <span>{faq.question}</span>
                     <span className="w-7 h-7 rounded-full bg-white dark:bg-emerald-950 flex items-center justify-center shrink-0">
-                      {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                      {isOpen ? (
+                        <Minus className="w-3.5 h-3.5" />
+                      ) : (
+                        <Plus className="w-3.5 h-3.5" />
+                      )}
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-5 text-xs sm:text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed border-t border-slate-200/70 dark:border-emerald-900 pt-3">
+                    <div className="px-6 pb-5 text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed border-t border-slate-200/70 dark:border-emerald-900 pt-3">
                       {faq.answer}
                     </div>
                   )}
