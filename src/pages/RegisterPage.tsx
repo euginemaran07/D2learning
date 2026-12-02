@@ -50,17 +50,17 @@ export const RegisterPage: React.FC = () => {
       />
 
       <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 shadow-xl overflow-hidden">
-        <div className="bg-[#063a23] text-white p-7">
+        <div className="bg-[#063a23] text-white p-5 sm:p-7">
           <p className="text-xs font-extrabold uppercase tracking-widest text-amber-300">
             Student Onboarding
           </p>
           <h1 className="font-display text-2xl font-bold mt-1">Create Learner Account</h1>
-          <p className="text-xs text-emerald-100/85 mt-1">
+          <p className="text-sm sm:text-xs text-emerald-100/85 mt-1">
             Enroll in courses, book 1-on-1 counseling, and access cohort labs.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="p-7 space-y-4" noValidate>
+        <form onSubmit={handleSubmit(onSubmit)} className="p-5 sm:p-7 space-y-4" noValidate>
           {errors.root?.message && (
             <div
               role="alert"
@@ -78,6 +78,7 @@ export const RegisterPage: React.FC = () => {
           >
             <Input
               id="reg-name"
+              autoComplete="name"
               placeholder="e.g. Meera Krishnan"
               hasError={Boolean(errors.name)}
               {...register('name')}
@@ -93,6 +94,8 @@ export const RegisterPage: React.FC = () => {
             <Input
               id="reg-email"
               type="email"
+              inputMode="email"
+              autoComplete="email"
               placeholder="meera@example.com"
               hasError={Boolean(errors.email)}
               {...register('email')}
@@ -109,14 +112,26 @@ export const RegisterPage: React.FC = () => {
             <Input
               id="reg-password"
               type="password"
+              autoComplete="new-password"
               placeholder="Create a strong password"
               hasError={Boolean(errors.password)}
               {...register('password')}
             />
           </FormField>
 
-          <FormField label="Phone (Optional)" htmlFor="reg-phone" error={errors.phone?.message}>
-            <Input id="reg-phone" type="tel" placeholder="+91 98765 43210" {...register('phone')} />
+          <FormField
+            label="Phone (Optional)"
+            htmlFor="reg-phone"
+            error={errors.phone?.message}
+          >
+            <Input
+              id="reg-phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="+91 98765 43210"
+              {...register('phone')}
+            />
           </FormField>
 
           <FormField label="Primary Track" htmlFor="reg-track" error={errors.track?.message}>
@@ -134,9 +149,12 @@ export const RegisterPage: React.FC = () => {
             <span>Create Account</span>
           </Button>
 
-          <p className="text-center text-xs text-slate-600 dark:text-emerald-200/80 pt-1">
+          <p className="text-center text-sm sm:text-xs text-slate-600 dark:text-emerald-200/80 pt-1">
             Already have an account?{' '}
-            <Link to="/login" className="font-bold text-[#063a23] dark:text-emerald-300 hover:underline">
+            <Link
+              to="/login"
+              className="inline-flex items-center min-h-11 sm:min-h-0 font-bold text-[#063a23] dark:text-emerald-300 hover:underline"
+            >
               Sign In
             </Link>
           </p>

@@ -68,17 +68,17 @@ export const LoginPage: React.FC = () => {
       />
 
       <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 shadow-xl overflow-hidden">
-        <div className="bg-[#063a23] text-white p-7">
+        <div className="bg-[#063a23] text-white p-5 sm:p-7">
           <p className="text-xs font-extrabold uppercase tracking-widest text-amber-300">
             Role Portals
           </p>
           <h1 className="font-display text-2xl font-bold mt-1">Sign in to D2 Learning</h1>
-          <p className="text-xs text-emerald-100/85 mt-1">
+          <p className="text-sm sm:text-xs text-emerald-100/85 mt-1">
             Access your courses, assignments, mentorship, or academy management tools.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="p-7 space-y-5" noValidate>
+        <form onSubmit={handleSubmit(onSubmit)} className="p-5 sm:p-7 space-y-5" noValidate>
           {errors.root?.message && (
             <div
               role="alert"
@@ -99,6 +99,7 @@ export const LoginPage: React.FC = () => {
               <Input
                 id="login-email"
                 type="email"
+                inputMode="email"
                 autoComplete="email"
                 placeholder="you@d2learning.in"
                 className="pl-10"
@@ -128,16 +129,16 @@ export const LoginPage: React.FC = () => {
             </div>
           </FormField>
 
-          <div className="flex items-center justify-between text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <Link
               to="/forgot-password"
-              className="font-semibold text-[#063a23] dark:text-emerald-300 hover:underline"
+              className="inline-flex items-center min-h-11 sm:min-h-0 font-semibold text-[#063a23] dark:text-emerald-300 hover:underline"
             >
               Forgot password?
             </Link>
             <Link
               to="/register"
-              className="font-semibold text-[#c2410c] dark:text-orange-300 hover:underline"
+              className="inline-flex items-center min-h-11 sm:min-h-0 font-semibold text-[#c2410c] dark:text-orange-300 hover:underline"
             >
               Create student account
             </Link>
@@ -150,28 +151,28 @@ export const LoginPage: React.FC = () => {
 
           {import.meta.env.DEV && (
             <div className="pt-4 border-t border-slate-100 dark:border-emerald-900 space-y-2">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-emerald-300">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-emerald-300">
                 Development Quick Fill
               </p>
-              <div className="grid grid-cols-3 gap-2 text-[11px]">
+              <div className="grid grid-cols-3 gap-2 text-xs">
                 <button
                   type="button"
                   onClick={() => fillDemo('admin@d2learning.in', 'ChangeMeAdmin123!')}
-                  className="px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-emerald-950 font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900"
+                  className="min-h-11 sm:min-h-9 px-2 py-2 rounded-lg bg-slate-100 dark:bg-emerald-950 font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900"
                 >
                   Admin
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemo('arun.teacher@d2learning.in', 'Teacher123!')}
-                  className="px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-emerald-950 font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900"
+                  className="min-h-11 sm:min-h-9 px-2 py-2 rounded-lg bg-slate-100 dark:bg-emerald-950 font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900"
                 >
                   Teacher
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemo('rohan.student@d2learning.in', 'Student123!')}
-                  className="px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-emerald-950 font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900"
+                  className="min-h-11 sm:min-h-9 px-2 py-2 rounded-lg bg-slate-100 dark:bg-emerald-950 font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900"
                 >
                   Student
                 </button>
