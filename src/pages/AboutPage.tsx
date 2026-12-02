@@ -52,7 +52,7 @@ export const AboutPage: React.FC = () => {
               <span>Home</span>
             </Link>
             <span>/</span>
-            <span className="text-[#ea580c] font-bold">About Us</span>
+            <span className="text-[#c2410c] dark:text-orange-300 font-bold">About Us</span>
           </nav>
 
           <div className="text-center max-w-3xl mx-auto">
@@ -127,7 +127,7 @@ export const AboutPage: React.FC = () => {
       <section className="py-16 bg-[#f8fdfa] dark:bg-[#051810] border-y border-emerald-100/60 dark:border-emerald-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-[#ea580c] font-bold text-xs uppercase tracking-widest mb-2">
+            <p className="text-[#c2410c] dark:text-orange-300 font-bold text-xs uppercase tracking-widest mb-2">
               Our Pillars
             </p>
             <h2 className="font-display text-3xl font-bold text-[#042f2e] dark:text-white">
@@ -168,7 +168,7 @@ export const AboutPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
-              <p className="text-[#ea580c] font-bold text-xs uppercase tracking-widest mb-2">
+              <p className="text-[#c2410c] dark:text-orange-300 font-bold text-xs uppercase tracking-widest mb-2">
                 Our Educators
               </p>
               <h2 className="font-display text-3xl font-bold text-[#042f2e] dark:text-white">
@@ -201,7 +201,7 @@ export const AboutPage: React.FC = () => {
                       <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                         {mentor.name}
                       </h3>
-                      <p className="text-xs font-semibold text-[#ea580c]">{mentor.role}</p>
+                      <p className="text-xs font-semibold text-[#c2410c] dark:text-orange-300">{mentor.role}</p>
                       <p className="text-[11px] text-slate-500 dark:text-emerald-300/80 mt-0.5">
                         {mentor.badge} · {mentor.studentsMentored}
                       </p>

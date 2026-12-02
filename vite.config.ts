@@ -1,15 +1,55 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
-import { defineConfig } from 'vite';
+import { visualizer } from 'rollup-plugin-visualizer';
+import { defineConfig, type PluginOption } from 'vite';
 
 export default defineConfig(() => {
+  const plugins: PluginOption[] = [react(), tailwindcss()];
+
+  if (process.env.ANALYZE === 'true') {
+    plugins.push(
+      visualizer({
+        filename: 'docs/bundle-stats.html',
+        gzipSize: true,
+        brotliSize: true,
+        template: 'treemap',
+      }) as PluginOption
+    );
+  }
+
   return {
-    plugins: [react(), tailwindcss()],
+    plugins,
     resolve: {
       alias: {
         '@': path.resolve(import.meta.dirname, 'src'),
         '@shared': path.resolve(import.meta.dirname, 'shared'),
+      },
+    },
+    build: {
+      modulePreload: {
+        resolveDependencies(_filename, deps) {
+          return deps.filter(
+            (dep) =>
+              !dep.includes('vendor-forms') &&
+              !dep.includes('AdminPortalPage') &&
+              !dep.includes('TeacherPortalPage') &&
+              !dep.includes('StudentPortalPage')
+          );
+        },
+      },
+      rolldownOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/react-router')) {
+              return 'vendor-react';
+            }
+            if (id.includes('node_modules/@tanstack/react-query')) {
+              return 'vendor-query';
+            }
+            return undefined;
+          },
+        },
       },
     },
     server: {

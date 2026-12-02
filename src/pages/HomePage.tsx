@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { motion } from 'motion/react';
 import {
   ArrowRight,
   BarChart3,
@@ -131,12 +130,7 @@ export const HomePage: React.FC = () => {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="lg:col-span-6"
-            >
+            <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 bg-emerald-50 dark:bg-emerald-950 text-[#0c462e] dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 px-3.5 py-1.5 rounded-full text-xs font-bold mb-5">
                 <GraduationCap className="w-4 h-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
                 <span>Next-Gen Root Academy</span>
@@ -191,14 +185,9 @@ export const HomePage: React.FC = () => {
                   Real Capstones
                 </span>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45, delay: 0.08 }}
-              className="lg:col-span-6 relative"
-            >
+            <div className="lg:col-span-6 relative">
               <div className="relative overflow-hidden rounded-3xl lg:rounded-l-[140px] lg:rounded-r-2xl border-4 lg:border-l-[6px] border-amber-400/90 shadow-2xl bg-white dark:bg-[#071e15] aspect-[16/9]">
                 <ResilientImage
                   src="/media/hero_academy_workspace"
@@ -208,7 +197,7 @@ export const HomePage: React.FC = () => {
                   className="w-full h-full object-cover object-center"
                 />
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* Key Stats Ribbon */}
@@ -301,7 +290,7 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4">
             <div>
-              <p className="text-xs font-extrabold text-[#ea580c] uppercase tracking-widest mb-1.5">
+              <p className="text-xs font-extrabold text-[#c2410c] dark:text-orange-300 uppercase tracking-widest mb-1.5">
                 Popular Cohorts
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">

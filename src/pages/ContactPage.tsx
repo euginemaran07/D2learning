@@ -83,7 +83,7 @@ export const ContactPage: React.FC = () => {
               <span>Home</span>
             </Link>
             <span>/</span>
-            <span className="text-[#ea580c] font-semibold">Contact</span>
+            <span className="text-[#c2410c] dark:text-orange-300 font-semibold">Contact</span>
           </nav>
 
           <div className="text-center max-w-3xl mx-auto">

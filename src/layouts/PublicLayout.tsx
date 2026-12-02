@@ -1,14 +1,23 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import type { SiteSettingsDTO } from '@shared/types/domain';
 import { api } from '../lib/api';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
-import { SearchDialog } from '../features/modals/SearchDialog';
-import { CounselingDialog } from '../features/modals/CounselingDialog';
-import { IntroDialog } from '../features/modals/IntroDialog';
-import { CampusMapDialog } from '../features/modals/CampusMapDialog';
+
+const SearchDialog = lazy(() =>
+  import('../features/modals/SearchDialog').then((m) => ({ default: m.SearchDialog }))
+);
+const CounselingDialog = lazy(() =>
+  import('../features/modals/CounselingDialog').then((m) => ({ default: m.CounselingDialog }))
+);
+const IntroDialog = lazy(() =>
+  import('../features/modals/IntroDialog').then((m) => ({ default: m.IntroDialog }))
+);
+const CampusMapDialog = lazy(() =>
+  import('../features/modals/CampusMapDialog').then((m) => ({ default: m.CampusMapDialog }))
+);
 
 export interface PublicOutletContext {
   openCounseling: (defaultTrack?: string) => void;
@@ -60,19 +69,29 @@ export const PublicLayout: React.FC = () => {
         supportEmail={settings?.supportEmail}
       />
 
-      <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
-      <CounselingDialog
-        open={counselingOpen}
-        defaultTrack={counselingTrack}
-        slots={settings?.counselingSlots}
-        onClose={() => setCounselingOpen(false)}
-      />
-      <IntroDialog open={introOpen} onClose={() => setIntroOpen(false)} />
-      <CampusMapDialog
-        open={directionsOpen}
-        settings={settings}
-        onClose={() => setDirectionsOpen(false)}
-      />
+      <Suspense fallback={null}>
+        {searchOpen && (
+          <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+        )}
+        {counselingOpen && (
+          <CounselingDialog
+            open={counselingOpen}
+            defaultTrack={counselingTrack}
+            slots={settings?.counselingSlots}
+            onClose={() => setCounselingOpen(false)}
+          />
+        )}
+        {introOpen && (
+          <IntroDialog open={introOpen} onClose={() => setIntroOpen(false)} />
+        )}
+        {directionsOpen && (
+          <CampusMapDialog
+            open={directionsOpen}
+            settings={settings}
+            onClose={() => setDirectionsOpen(false)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 };

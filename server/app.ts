@@ -146,7 +146,11 @@ export function createApp(container: AppContainer): express.Express {
         setHeaders(res, filePath) {
           if (filePath.endsWith('.html')) {
             res.setHeader('Cache-Control', 'no-cache, max-age=0, must-revalidate');
-          } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+          } else if (
+            filePath.includes(`${path.sep}assets${path.sep}`) ||
+            filePath.includes(`${path.sep}media${path.sep}`) ||
+            filePath.includes(`${path.sep}fonts${path.sep}`)
+          ) {
             res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
           } else {
             res.setHeader('Cache-Control', 'public, max-age=86400');

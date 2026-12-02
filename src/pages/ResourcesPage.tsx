@@ -121,6 +121,7 @@ export const ResourcesPage: React.FC = () => {
                 <ResilientImage
                   src="/media/resources_study_desk"
                   alt="Study guides, engineering notebooks, and reference cards"
+                  priority
                   className="w-full h-60 object-cover"
                 />
               </div>

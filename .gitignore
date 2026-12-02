@@ -5,6 +5,9 @@ dist-server/
 coverage/
 data/
 uploads/
+docs/bundle-stats.html
+playwright-report/
+test-results/
 .DS_Store
 *.log
 .env*

@@ -137,7 +137,7 @@ export const LoginPage: React.FC = () => {
             </Link>
             <Link
               to="/register"
-              className="font-semibold text-[#ea580c] hover:underline"
+              className="font-semibold text-[#c2410c] dark:text-orange-300 hover:underline"
             >
               Create student account
             </Link>

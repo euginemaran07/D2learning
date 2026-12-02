@@ -15,7 +15,7 @@ export const ForbiddenPage: React.FC = () => {
         <div className="w-14 h-14 rounded-2xl bg-orange-100 dark:bg-orange-950 text-[#ea580c] flex items-center justify-center mx-auto">
           <ShieldAlert className="w-7 h-7" />
         </div>
-        <p className="text-xs font-extrabold uppercase tracking-widest text-[#ea580c]">
+        <p className="text-xs font-extrabold uppercase tracking-widest text-[#c2410c] dark:text-orange-300">
           403 · Forbidden
         </p>
         <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">

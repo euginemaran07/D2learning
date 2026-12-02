@@ -142,6 +142,7 @@ export const CoursesPage: React.FC = () => {
               <ResilientImage
                 src="/media/course_fullstack_ai"
                 alt="D2 Learning Root Academy Course Universe"
+                priority
                 sizes="320px"
                 className="w-full h-40 object-cover rounded-xl"
               />
@@ -173,7 +174,7 @@ export const CoursesPage: React.FC = () => {
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="text-xs font-semibold text-[#ea580c] hover:underline"
+                className="text-xs font-semibold text-[#c2410c] dark:text-orange-300 hover:underline"
               >
                 Reset All
               </button>
@@ -456,7 +457,7 @@ export const CoursesPage: React.FC = () => {
                       <div className="mt-auto pt-2 flex items-center justify-between gap-2">
                         <div className="tabular-nums">
                           {course.originalPriceInr && (
-                            <span className="text-xs text-slate-400 line-through block">
+                            <span className="text-xs text-slate-600 dark:text-emerald-200/70 line-through block">
                               {formatInr(course.originalPriceInr)}
                             </span>
                           )}

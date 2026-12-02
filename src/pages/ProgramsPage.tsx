@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { domAnimation, LazyMotion, m, MotionConfig } from 'motion/react';
 import { ArrowRight, Award, Check, Clock, Code2, Home, Layers, Users, Video, Zap } from 'lucide-react';
 import type { PaginatedResponse, ProgramDTO } from '@shared/types/domain';
 import type { PublicOutletContext } from '../layouts/PublicLayout';
@@ -115,6 +116,7 @@ export const ProgramsPage: React.FC = () => {
                 <ResilientImage
                   src="/media/hero_academy_workspace"
                   alt="Student working on D2 Learning software and hardware labs"
+                  priority
                   className="w-full h-72 object-cover"
                 />
               </div>
@@ -149,14 +151,19 @@ export const ProgramsPage: React.FC = () => {
         {isLoading ? (
           <CardGridSkeleton count={5} />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {programs.map((program) => (
-              <article
-                key={program.id}
-                className={`bg-white dark:bg-[#071e15] rounded-2xl border border-slate-200 dark:border-emerald-900 overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col group ${
-                  program.wideCard && trackFilter === 'all' ? 'lg:col-span-2' : ''
-                }`}
-              >
+          <MotionConfig reducedMotion="user">
+            <LazyMotion features={domAnimation}>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {programs.map((program) => (
+                  <m.article
+                    key={program.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className={`bg-white dark:bg-[#071e15] rounded-2xl border border-slate-200 dark:border-emerald-900 overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col group ${
+                      program.wideCard && trackFilter === 'all' ? 'lg:col-span-2' : ''
+                    }`}
+                  >
                 <div className="relative h-52 overflow-hidden bg-slate-100 dark:bg-emerald-950">
                   <ResilientImage
                     src={program.imageUrl}
@@ -228,9 +235,11 @@ export const ProgramsPage: React.FC = () => {
                     </button>
                   </div>
                 </div>
-              </article>
-            ))}
-          </div>
+                  </m.article>
+                ))}
+              </div>
+            </LazyMotion>
+          </MotionConfig>
         )}
       </section>
 

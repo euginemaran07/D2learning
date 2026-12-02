@@ -1,7 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { MotionConfig } from 'motion/react';
 import { AuthProvider } from './app/AuthContext';
 import { ThemeProvider } from './app/ThemeContext';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
@@ -74,53 +73,51 @@ export function App() {
         <ThemeProvider>
           <AuthProvider>
             <ToastProvider>
-              <MotionConfig reducedMotion="user">
-                <BrowserRouter>
-                  <Suspense fallback={<PageLoadingFallback />}>
-                    <Routes>
-                      <Route element={<PublicLayout />}>
-                        <Route path="/" element={<HomePage />} />
-                        <Route path="/courses" element={<CoursesPage />} />
-                        <Route path="/courses/:slug" element={<CourseDetailPage />} />
-                        <Route path="/programs" element={<ProgramsPage />} />
-                        <Route path="/resources" element={<ResourcesPage />} />
-                        <Route path="/about" element={<AboutPage />} />
-                        <Route path="/contact" element={<ContactPage />} />
-                        <Route path="/login" element={<LoginPage />} />
-                        <Route path="/register" element={<RegisterPage />} />
-                        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-                        <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
-                        <Route path="*" element={<NotFoundPage />} />
-                      </Route>
+              <BrowserRouter>
+                <Suspense fallback={<PageLoadingFallback />}>
+                  <Routes>
+                    <Route element={<PublicLayout />}>
+                      <Route path="/" element={<HomePage />} />
+                      <Route path="/courses" element={<CoursesPage />} />
+                      <Route path="/courses/:slug" element={<CourseDetailPage />} />
+                      <Route path="/programs" element={<ProgramsPage />} />
+                      <Route path="/resources" element={<ResourcesPage />} />
+                      <Route path="/about" element={<AboutPage />} />
+                      <Route path="/contact" element={<ContactPage />} />
+                      <Route path="/login" element={<LoginPage />} />
+                      <Route path="/register" element={<RegisterPage />} />
+                      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                      <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
+                      <Route path="*" element={<NotFoundPage />} />
+                    </Route>
 
-                      <Route
-                        path="/admin/*"
-                        element={
-                          <ProtectedRoute allowedRoles={['admin']}>
-                            <AdminPortalPage />
-                          </ProtectedRoute>
-                        }
-                      />
-                      <Route
-                        path="/teacher/*"
-                        element={
-                          <ProtectedRoute allowedRoles={['teacher', 'admin']}>
-                            <TeacherPortalPage />
-                          </ProtectedRoute>
-                        }
-                      />
-                      <Route
-                        path="/student/*"
-                        element={
-                          <ProtectedRoute allowedRoles={['student']}>
-                            <StudentPortalPage />
-                          </ProtectedRoute>
-                        }
-                      />
-                    </Routes>
-                  </Suspense>
-                </BrowserRouter>
-              </MotionConfig>
+                    <Route
+                      path="/admin/*"
+                      element={
+                        <ProtectedRoute allowedRoles={['admin']}>
+                          <AdminPortalPage />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/teacher/*"
+                      element={
+                        <ProtectedRoute allowedRoles={['teacher', 'admin']}>
+                          <TeacherPortalPage />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/student/*"
+                      element={
+                        <ProtectedRoute allowedRoles={['student']}>
+                          <StudentPortalPage />
+                        </ProtectedRoute>
+                      }
+                    />
+                  </Routes>
+                </Suspense>
+              </BrowserRouter>
             </ToastProvider>
           </AuthProvider>
         </ThemeProvider>

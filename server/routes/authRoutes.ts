@@ -66,6 +66,37 @@ export function createAuthRouter(container: AppContainer): Router {
     res.json({ csrfToken: token });
   });
 
+  router.get('/session', async (req, res) => {
+    if (req.user) {
+      const user = container.repos.users.findById(req.user.sub);
+      if (user && user.isActive) {
+        const {
+          passwordHash: _p,
+          verificationToken: _v,
+          failedLoginAttempts: _f,
+          lockedUntil: _l,
+          ...dto
+        } = user;
+        res.json({ user: dto });
+        return;
+      }
+    }
+
+    const rawRefresh = req.cookies?.[REFRESH_COOKIE] as string | undefined;
+    if (rawRefresh) {
+      try {
+        const session = await authService.refresh(rawRefresh, req.ip);
+        setSessionCookies(res, session.accessToken, session.refreshToken);
+        res.json({ user: session.user });
+        return;
+      } catch {
+        clearSessionCookies(res);
+      }
+    }
+
+    res.json({ user: null });
+  });
+
   router.get('/me', authenticate(container), (req, res) => {
     const user = container.repos.users.findById(req.user!.sub);
     if (!user) {

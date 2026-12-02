@@ -1,7 +1,7 @@
-import React, { createContext, useCallback, useContext, useEffect } from 'react';
+import React, { createContext, useCallback, useContext } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { UserDTO, UserRole } from '@shared/types/domain';
-import { api, ApiError, ensureCsrfToken } from '../lib/api';
+import { api } from '../lib/api';
 
 interface AuthContextValue {
   user: UserDTO | null;
@@ -37,22 +37,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const queryClient = useQueryClient();
 
-  useEffect(() => {
-    void ensureCsrfToken();
-  }, []);
-
   const { data: user = null, isLoading } = useQuery<UserDTO | null>({
     queryKey: ['auth', 'me'],
     queryFn: async () => {
-      try {
-        const res = await api.get<{ user: UserDTO }>('/auth/me');
-        return res.user;
-      } catch (err) {
-        if (err instanceof ApiError && err.status === 401) {
-          return null;
-        }
-        throw err;
-      }
+      const res = await api.get<{ user: UserDTO | null }>('/auth/session');
+      return res.user;
     },
     retry: false,
     staleTime: 60_000,

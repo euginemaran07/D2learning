@@ -28,7 +28,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         }`}
       >
         <img
-          src="/media/d2_logo_icon-128.webp"
+          src="/media/d2_logo_icon-96.webp"
           alt="D2 Learning Root Academy Logo"
           width={44}
           height={44}
