@@ -52,9 +52,12 @@ export const CoursesPage: React.FC = () => {
   const [selectedLevels, setSelectedLevels] = useState<SkillLevel[]>(SKILL_LEVELS);
   const [duration, setDuration] = useState<string>('all');
   const [minRating, setMinRating] = useState<number>(4.0);
-  const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest' | 'price-asc'>('popular');
+  const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest' | 'price-asc'>(
+    'popular'
+  );
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [page, setPage] = useState(1);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const queryString = useMemo(() => {
     const params = new URLSearchParams();
@@ -119,9 +122,15 @@ export const CoursesPage: React.FC = () => {
       <section className="relative bg-gradient-to-r from-[#0a3826] via-[#0d4530] to-[#0a3826] text-white overflow-hidden py-9 border-b border-emerald-900/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-medium text-emerald-200/90 mb-2.5">
-              <Link to="/" className="hover:text-white inline-flex items-center gap-1.5">
-                <Home className="w-3 h-3" />
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-xs font-medium text-emerald-200/90 mb-2.5"
+            >
+              <Link
+                to="/"
+                className="hover:text-white inline-flex items-center gap-1.5 min-h-11 sm:min-h-0"
+              >
+                <Home className="w-3.5 h-3.5" />
                 <span>Home</span>
               </Link>
               <span>/</span>
@@ -133,7 +142,8 @@ export const CoursesPage: React.FC = () => {
             </h1>
 
             <p className="text-sm md:text-base text-emerald-100/90 leading-relaxed">
-              Practical, mentor-backed cohorts designed by senior engineers in software, AI, hardware, and core STEM.
+              Practical, mentor-backed cohorts designed by senior engineers in software, AI,
+              hardware, and core STEM.
             </p>
           </div>
 
@@ -160,10 +170,33 @@ export const CoursesPage: React.FC = () => {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 w-full flex-1">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 w-full flex-1">
+        <div className="mb-4 lg:hidden flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen((prev) => !prev)}
+            aria-expanded={mobileFiltersOpen}
+            className="inline-flex items-center gap-2 min-h-11 px-4 py-2.5 rounded-xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-800 text-sm font-bold text-slate-900 dark:text-white shadow-xs"
+          >
+            <SlidersHorizontal className="w-4 h-4 text-[#05623e] dark:text-emerald-400" />
+            <span>{mobileFiltersOpen ? 'Hide Filters' : 'Filters & Categories'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={resetAllFilters}
+            className="min-h-11 px-3 text-xs font-semibold text-[#c2410c] dark:text-orange-300 hover:underline"
+          >
+            Reset All
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8 items-start">
           {/* Sidebar Filters */}
-          <aside className="lg:col-span-1 bg-white dark:bg-[#071e15] rounded-2xl p-6 border border-slate-200/90 dark:border-emerald-900 shadow-xs lg:sticky lg:top-24">
+          <aside
+            className={`${
+              mobileFiltersOpen ? 'block' : 'hidden lg:block'
+            } lg:col-span-1 bg-white dark:bg-[#071e15] rounded-2xl p-5 sm:p-6 border border-slate-200/90 dark:border-emerald-900 shadow-xs lg:sticky lg:top-24`}
+          >
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-emerald-900 mb-5">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="w-4 h-4 text-[#05623e] dark:text-emerald-400" />
@@ -174,18 +207,21 @@ export const CoursesPage: React.FC = () => {
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="text-xs font-semibold text-[#c2410c] dark:text-orange-300 hover:underline"
+                className="min-h-11 sm:min-h-0 px-2 text-xs font-semibold text-[#c2410c] dark:text-orange-300 hover:underline"
               >
                 Reset All
               </button>
             </div>
 
             <div className="mb-6">
-              <label htmlFor="sidebar-course-search" className="block text-xs font-bold text-slate-700 dark:text-emerald-200 mb-2">
+              <label
+                htmlFor="sidebar-course-search"
+                className="block text-xs font-bold text-slate-700 dark:text-emerald-200 mb-2"
+              >
                 Search Keywords
               </label>
               <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   id="sidebar-course-search"
                   type="text"
@@ -195,26 +231,26 @@ export const CoursesPage: React.FC = () => {
                     setPage(1);
                   }}
                   placeholder="e.g. Python, Arduino..."
-                  className="w-full bg-slate-50 dark:bg-[#051a11] border border-slate-200 dark:border-emerald-800 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-800 dark:text-white focus:outline-none focus:border-[#05623e]"
+                  className="w-full min-h-11 bg-slate-50 dark:bg-[#051a11] border border-slate-200 dark:border-emerald-800 rounded-xl pl-10 pr-3 py-2 text-base md:text-sm text-slate-800 dark:text-white focus:outline-none focus:border-[#05623e]"
                 />
               </div>
             </div>
 
             <div className="mb-6">
-              <h3 className="text-xs font-bold text-slate-700 dark:text-emerald-200 mb-3">
+              <h3 className="text-xs font-bold text-slate-700 dark:text-emerald-200 mb-2">
                 Categories
               </h3>
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 {ALL_CATEGORIES.map((cat) => (
                   <label
                     key={cat}
-                    className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-emerald-50/70 dark:hover:bg-emerald-900/30 cursor-pointer text-xs font-medium text-slate-700 dark:text-emerald-100"
+                    className="flex items-center gap-2.5 min-h-11 sm:min-h-9 px-2 py-1.5 rounded-xl hover:bg-emerald-50/70 dark:hover:bg-emerald-900/30 cursor-pointer text-sm sm:text-xs font-medium text-slate-700 dark:text-emerald-100"
                   >
                     <input
                       type="checkbox"
                       checked={selectedCategories.includes(cat)}
                       onChange={() => toggleCategory(cat)}
-                      className="w-4 h-4 rounded accent-[#05623e]"
+                      className="w-4 h-4 rounded accent-[#05623e] shrink-0"
                     />
                     <span>{cat}</span>
                   </label>
@@ -223,20 +259,20 @@ export const CoursesPage: React.FC = () => {
             </div>
 
             <div className="mb-6 pt-5 border-t border-slate-100 dark:border-emerald-900">
-              <h3 className="text-xs font-bold text-slate-700 dark:text-emerald-200 mb-3">
+              <h3 className="text-xs font-bold text-slate-700 dark:text-emerald-200 mb-2">
                 Skill Level
               </h3>
-              <div className="space-y-2">
+              <div className="space-y-1">
                 {SKILL_LEVELS.map((lvl) => (
                   <label
                     key={lvl}
-                    className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-emerald-100 cursor-pointer"
+                    className="flex items-center gap-2.5 min-h-11 sm:min-h-8 px-1 text-sm sm:text-xs text-slate-700 dark:text-emerald-100 cursor-pointer"
                   >
                     <input
                       type="checkbox"
                       checked={selectedLevels.includes(lvl)}
                       onChange={() => toggleLevel(lvl)}
-                      className="w-4 h-4 rounded accent-[#05623e]"
+                      className="w-4 h-4 rounded accent-[#05623e] shrink-0"
                     />
                     <span>{lvl}</span>
                   </label>
@@ -262,7 +298,7 @@ export const CoursesPage: React.FC = () => {
                       setDuration(item.id);
                       setPage(1);
                     }}
-                    className={`py-2 px-2.5 rounded-xl border text-center transition-colors ${
+                    className={`min-h-11 sm:min-h-9 py-2 px-2.5 rounded-xl border text-center transition-colors ${
                       duration === item.id
                         ? 'border-[#05623e] bg-[#eaf5ee] dark:bg-emerald-900 text-[#0a3826] dark:text-white font-semibold'
                         : 'border-slate-200 dark:border-emerald-800 text-slate-600 dark:text-emerald-200'
@@ -275,12 +311,15 @@ export const CoursesPage: React.FC = () => {
             </div>
 
             <div className="pt-5 border-t border-slate-100 dark:border-emerald-900">
-              <h3 className="text-xs font-bold text-slate-700 dark:text-emerald-200 mb-3">
+              <h3 className="text-xs font-bold text-slate-700 dark:text-emerald-200 mb-2">
                 Minimum Rating
               </h3>
-              <div className="space-y-2">
+              <div className="space-y-1">
                 {[4.9, 4.5, 4.0].map((val) => (
-                  <label key={val} className="flex items-center gap-2.5 text-xs cursor-pointer">
+                  <label
+                    key={val}
+                    className="flex items-center gap-2.5 min-h-11 sm:min-h-8 text-sm sm:text-xs cursor-pointer"
+                  >
                     <input
                       type="radio"
                       name="rating_filter"
@@ -289,7 +328,7 @@ export const CoursesPage: React.FC = () => {
                         setMinRating(val);
                         setPage(1);
                       }}
-                      className="w-4 h-4 accent-[#ea580c]"
+                      className="w-4 h-4 accent-[#c2410c]"
                     />
                     <span className="flex items-center gap-1.5 font-semibold text-slate-800 dark:text-emerald-100 tabular-nums">
                       <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
@@ -304,16 +343,16 @@ export const CoursesPage: React.FC = () => {
               <div className="w-9 h-9 mx-auto rounded-full bg-[#063a23] text-white flex items-center justify-center mb-2">
                 <Headset className="w-4 h-4" />
               </div>
-              <h3 className="text-xs font-bold text-[#0a3826] dark:text-white">
+              <h3 className="text-sm font-bold text-[#0a3826] dark:text-white">
                 Unsure which course?
               </h3>
-              <p className="text-xs text-slate-600 dark:text-emerald-200/75 mt-1 mb-3">
+              <p className="text-sm text-slate-600 dark:text-emerald-200/75 mt-1 mb-3">
                 Speak with our academic counselors for a tailored roadmap.
               </p>
               <button
                 type="button"
                 onClick={() => openCounseling()}
-                className="w-full py-2 px-3 rounded-lg bg-[#0a3826] hover:bg-[#06261a] text-white text-xs font-bold transition-colors"
+                className="w-full min-h-11 py-2.5 px-3 rounded-lg bg-[#0a3826] hover:bg-[#06261a] text-white text-sm font-bold transition-colors"
               >
                 Book Free Counseling
               </button>
@@ -322,8 +361,8 @@ export const CoursesPage: React.FC = () => {
 
           {/* Main List */}
           <section className="lg:col-span-3 space-y-6">
-            <div className="bg-white dark:bg-[#071e15] rounded-2xl p-4 border border-slate-200/90 dark:border-emerald-900 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="relative flex-1 max-w-md">
+            <div className="bg-white dark:bg-[#071e15] rounded-2xl p-4 border border-slate-200/90 dark:border-emerald-900 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+              <div className="relative flex-1 md:max-w-md">
                 <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
@@ -334,16 +373,16 @@ export const CoursesPage: React.FC = () => {
                     setPage(1);
                   }}
                   placeholder="Search by topic, skill, or mentor..."
-                  className="w-full bg-slate-50 dark:bg-[#051a11] border border-slate-200 dark:border-emerald-800 rounded-xl pl-10 pr-4 py-2 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:border-[#05623e]"
+                  className="w-full min-h-11 bg-slate-50 dark:bg-[#051a11] border border-slate-200 dark:border-emerald-800 rounded-xl pl-10 pr-4 py-2 text-base md:text-sm text-slate-800 dark:text-white focus:outline-none focus:border-[#05623e]"
                 />
               </div>
 
-              <div className="flex items-center flex-wrap gap-3">
+              <div className="flex items-center justify-between md:justify-end flex-wrap gap-3">
                 <select
                   aria-label="Sort courses"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                  className="bg-slate-50 dark:bg-[#051a11] border border-slate-200 dark:border-emerald-800 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 dark:text-emerald-100"
+                  className="min-h-11 flex-1 sm:flex-initial bg-slate-50 dark:bg-[#051a11] border border-slate-200 dark:border-emerald-800 rounded-xl px-3 py-2 text-base md:text-sm font-semibold text-slate-700 dark:text-emerald-100"
                 >
                   <option value="popular">Most Popular</option>
                   <option value="rating">Highest Rated</option>
@@ -356,25 +395,25 @@ export const CoursesPage: React.FC = () => {
                     type="button"
                     onClick={() => setViewMode('grid')}
                     aria-label="Grid View"
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                    className={`w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center ${
                       viewMode === 'grid'
                         ? 'bg-white dark:bg-emerald-800 text-[#05623e] dark:text-white shadow-xs'
                         : 'text-slate-500 dark:text-emerald-300'
                     }`}
                   >
-                    <LayoutGrid className="w-3.5 h-3.5" />
+                    <LayoutGrid className="w-4 h-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setViewMode('list')}
                     aria-label="List View"
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                    className={`w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center ${
                       viewMode === 'list'
                         ? 'bg-white dark:bg-emerald-800 text-[#05623e] dark:text-white shadow-xs'
                         : 'text-slate-500 dark:text-emerald-300'
                     }`}
                   >
-                    <List className="w-3.5 h-3.5" />
+                    <List className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -439,7 +478,7 @@ export const CoursesPage: React.FC = () => {
                         </Link>
                       </h3>
 
-                      <p className="text-xs text-slate-600 dark:text-emerald-100/75 line-clamp-2 leading-relaxed mb-4">
+                      <p className="text-sm text-slate-600 dark:text-emerald-100/75 line-clamp-2 leading-relaxed mb-4">
                         {course.description}
                       </p>
 
@@ -468,7 +507,7 @@ export const CoursesPage: React.FC = () => {
 
                         <Link
                           to={`/courses/${course.slug}`}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950 hover:bg-[#063a23] dark:hover:bg-emerald-600 text-[#063a23] dark:text-emerald-200 hover:text-white font-bold text-xs transition-colors"
+                          className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-9 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950 hover:bg-[#063a23] dark:hover:bg-emerald-600 text-[#063a23] dark:text-emerald-200 hover:text-white font-bold text-xs transition-colors"
                         >
                           <span>View Course</span>
                           <ArrowRight className="w-3.5 h-3.5" />

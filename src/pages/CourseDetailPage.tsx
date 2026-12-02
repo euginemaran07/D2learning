@@ -1,14 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  ArrowLeft,
-  BookOpen,
-  Calendar,
-  Check,
-  Clock,
-  Star,
-} from 'lucide-react';
+import { ArrowLeft, BookOpen, Calendar, Check, Clock, Star } from 'lucide-react';
 import type {
   BatchDTO,
   CourseDTO,
@@ -40,7 +33,9 @@ export const CourseDetailPage: React.FC = () => {
   const { data, isLoading, error } = useQuery({
     queryKey: ['course', slug],
     queryFn: () =>
-      api.get<{ data: CourseDTO; batches: BatchDTO[] }>(`/courses/${encodeURIComponent(slug)}`),
+      api.get<{ data: CourseDTO; batches: BatchDTO[] }>(
+        `/courses/${encodeURIComponent(slug)}`
+      ),
     enabled: Boolean(slug),
   });
 
@@ -96,7 +91,7 @@ export const CourseDetailPage: React.FC = () => {
 
       <Link
         to="/courses"
-        className="inline-flex items-center gap-2 text-xs font-bold text-[#063a23] dark:text-emerald-300 hover:underline"
+        className="inline-flex items-center gap-2 min-h-11 sm:min-h-0 text-sm sm:text-xs font-bold text-[#063a23] dark:text-emerald-300 hover:underline"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Course Catalog</span>
@@ -165,7 +160,7 @@ export const CourseDetailPage: React.FC = () => {
           <div className="flex items-baseline justify-between">
             <div className="tabular-nums">
               {course.originalPriceInr && (
-                <span className="text-xs text-slate-400 line-through block">
+                <span className="text-xs text-slate-600 dark:text-emerald-200/70 line-through block">
                   {formatInr(course.originalPriceInr)}
                 </span>
               )}
@@ -179,7 +174,7 @@ export const CourseDetailPage: React.FC = () => {
             </span>
           </div>
 
-          <div className="space-y-2.5 text-xs text-slate-600 dark:text-emerald-100/80 border-y border-slate-100 dark:border-emerald-900 py-4">
+          <div className="space-y-2.5 text-sm sm:text-xs text-slate-600 dark:text-emerald-100/80 border-y border-slate-100 dark:border-emerald-900 py-4">
             <div className="flex items-center gap-3">
               <Avatar initials={course.instructorInitials} size="sm" />
               <div>
@@ -242,7 +237,8 @@ export const CourseDetailPage: React.FC = () => {
             </Button>
           ) : user ? (
             <p className="text-xs text-slate-500 dark:text-emerald-200/75 text-center">
-              Signed in as <strong>{user.role}</strong>. Use the admin portal to manage enrollments.
+              Signed in as <strong>{user.role}</strong>. Use the admin portal to manage
+              enrollments.
             </p>
           ) : (
             <Button
