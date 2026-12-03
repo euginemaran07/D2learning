@@ -1,7 +1,12 @@
 import 'dotenv/config';
 import { z } from 'zod';
 
-const DEFAULT_ADMIN_PASSWORDS = new Set(['ChangeMeAdmin123!', 'admin123', 'password', '12345678']);
+const DEFAULT_ADMIN_PASSWORDS = new Set([
+  'ChangeMeAdmin123!',
+  'admin123',
+  'password',
+  '12345678',
+]);
 const DEFAULT_DEV_SECRETS = new Set([
   'dev-access-secret-change-me-at-least-32-chars',
   'dev-refresh-secret-change-me-at-least-32-chars',
@@ -27,22 +32,48 @@ const envSchema = z.object({
 
 export type AppEnv = z.infer<typeof envSchema>;
 
+function normalizeOrigin(hostOrUrl: string | undefined): string | null {
+  if (!hostOrUrl) return null;
+  const trimmed = hostOrUrl.trim();
+  if (!trimmed) return null;
+  return trimmed.startsWith('http://') || trimmed.startsWith('https://')
+    ? trimmed
+    : `https://${trimmed}`;
+}
+
 export function loadEnv(raw: NodeJS.ProcessEnv = process.env): AppEnv {
+  const isVercel = raw.VERCEL === '1';
+  const vercelOrigins = isVercel
+    ? Array.from(
+        new Set(
+          [
+            normalizeOrigin(raw.VERCEL_PROJECT_PRODUCTION_URL),
+            normalizeOrigin(raw.VERCEL_BRANCH_URL),
+            normalizeOrigin(raw.VERCEL_URL),
+          ].filter((v): v is string => Boolean(v))
+        )
+      )
+    : [];
+  const defaultAppUrl = vercelOrigins[0] ?? 'http://localhost:3000';
+  const defaultCorsOrigin =
+    vercelOrigins.length > 0
+      ? vercelOrigins.join(',')
+      : (raw.APP_URL ?? 'http://localhost:3000');
+
   const parsed = envSchema.safeParse({
     NODE_ENV: raw.NODE_ENV ?? 'development',
     PORT: raw.PORT ?? '3001',
-    APP_URL: raw.APP_URL ?? 'http://localhost:3000',
-    CORS_ORIGIN: raw.CORS_ORIGIN ?? raw.APP_URL ?? 'http://localhost:3000',
-    DB_PATH: raw.DB_PATH ?? './data/academy.db',
-    UPLOAD_DIR: raw.UPLOAD_DIR ?? './uploads',
+    APP_URL: raw.APP_URL ?? defaultAppUrl,
+    CORS_ORIGIN: raw.CORS_ORIGIN ?? defaultCorsOrigin,
+    DB_PATH: raw.DB_PATH ?? (isVercel ? '/tmp/academy.db' : './data/academy.db'),
+    UPLOAD_DIR: raw.UPLOAD_DIR ?? (isVercel ? '/tmp/uploads' : './uploads'),
     JWT_ACCESS_SECRET:
       raw.JWT_ACCESS_SECRET ?? 'dev-access-secret-change-me-at-least-32-chars',
     JWT_REFRESH_SECRET:
       raw.JWT_REFRESH_SECRET ?? 'dev-refresh-secret-change-me-at-least-32-chars',
     JWT_ACCESS_EXPIRES_IN: raw.JWT_ACCESS_EXPIRES_IN ?? '15m',
     JWT_REFRESH_EXPIRES_DAYS: raw.JWT_REFRESH_EXPIRES_DAYS ?? '7',
-    COOKIE_SECRET:
-      raw.COOKIE_SECRET ?? 'dev-cookie-secret-change-me-at-least-32-chars',
+    COOKIE_SECRET: raw.COOKIE_SECRET ?? 'dev-cookie-secret-change-me-at-least-32-chars',
     ADMIN_NAME: raw.ADMIN_NAME ?? 'D2 Academy Admin',
     ADMIN_EMAIL: raw.ADMIN_EMAIL ?? 'admin@d2learning.in',
     ADMIN_PASSWORD: raw.ADMIN_PASSWORD ?? 'ChangeMeAdmin123!',

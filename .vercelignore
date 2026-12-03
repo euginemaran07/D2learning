@@ -1,0 +1,12 @@
+node_modules
+.git
+.env*
+data
+uploads
+dist
+dist-server
+coverage
+playwright-report
+test-results
+docs/bundle-stats.html
+tests
