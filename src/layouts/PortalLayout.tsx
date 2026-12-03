@@ -1,13 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import {
-  ArrowLeft,
-  Bell,
-  LogOut,
-  Menu,
-  Moon,
-  Sun,
-} from 'lucide-react';
+import { ArrowLeft, Bell, LogOut, Menu, Moon, Sun } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useAuth } from '../app/AuthContext';
 import { useTheme } from '../app/ThemeContext';
@@ -52,9 +45,9 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
   const navigate = useNavigate();
 
   const handleLogout = async () => {
-    await logout();
+    await logout('/login');
     showToast('Signed out.');
-    navigate('/login');
+    navigate('/login', { replace: true });
   };
 
   const renderSidebarContent = (onItemChosen?: () => void) => (
@@ -69,7 +62,10 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
         </div>
       </div>
 
-      <nav className="flex-1 p-3 space-y-1 overflow-y-auto" aria-label={`${portalTitle} navigation`}>
+      <nav
+        className="flex-1 p-3 space-y-1 overflow-y-auto"
+        aria-label={`${portalTitle} navigation`}
+      >
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.id;
@@ -94,7 +90,9 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
               {item.badgeCount !== undefined && item.badgeCount > 0 && (
                 <span
                   className={`px-2 py-0.5 rounded-full text-[11px] tabular-nums ${
-                    active ? 'bg-white/20 text-white' : 'bg-orange-100 text-orange-900 dark:bg-orange-950 dark:text-orange-200'
+                    active
+                      ? 'bg-white/20 text-white'
+                      : 'bg-orange-100 text-orange-900 dark:bg-orange-950 dark:text-orange-200'
                   }`}
                 >
                   {item.badgeCount}
@@ -153,7 +151,10 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
             >
               <Menu className="w-4 h-4" />
             </button>
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold truncate">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-xs font-semibold truncate"
+            >
               <NavLink to="/" className="text-slate-500 dark:text-emerald-300 hover:underline">
                 Academy
               </NavLink>
@@ -175,7 +176,10 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
             </button>
 
             <div className="relative">
-              <Bell className="w-4 h-4 text-slate-600 dark:text-emerald-200" aria-hidden="true" />
+              <Bell
+                className="w-4 h-4 text-slate-600 dark:text-emerald-200"
+                aria-hidden="true"
+              />
               {unreadNotifications > 0 && (
                 <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#ea580c] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
                   {unreadNotifications}
@@ -199,9 +203,7 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
-          {children}
-        </main>
+        <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">{children}</main>
       </div>
     </div>
   );

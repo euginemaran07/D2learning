@@ -28,6 +28,12 @@ const envSchema = z.object({
   ADMIN_NAME: z.string().min(2).default('D2 Academy Admin'),
   ADMIN_EMAIL: z.string().email().default('admin@d2learning.in'),
   ADMIN_PASSWORD: z.string().min(8).default('ChangeMeAdmin123!'),
+  MENTOR_NAME: z.string().min(2).default('Arun Kumar'),
+  MENTOR_EMAIL: z.string().email().default('arun.teacher@d2learning.in'),
+  MENTOR_PASSWORD: z.string().min(8).optional(),
+  STUDENT_NAME: z.string().min(2).default('Rohan Mehta'),
+  STUDENT_EMAIL: z.string().email().default('rohan.student@d2learning.in'),
+  STUDENT_PASSWORD: z.string().min(8).optional(),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
@@ -60,8 +66,11 @@ export function loadEnv(raw: NodeJS.ProcessEnv = process.env): AppEnv {
       ? vercelOrigins.join(',')
       : (raw.APP_URL ?? 'http://localhost:3000');
 
+  const nodeEnv = raw.NODE_ENV ?? 'development';
+  const defaultDemoPasswordFallback = nodeEnv === 'production' ? undefined : true;
+
   const parsed = envSchema.safeParse({
-    NODE_ENV: raw.NODE_ENV ?? 'development',
+    NODE_ENV: nodeEnv,
     PORT: raw.PORT ?? '3001',
     APP_URL: raw.APP_URL ?? defaultAppUrl,
     CORS_ORIGIN: raw.CORS_ORIGIN ?? defaultCorsOrigin,
@@ -77,6 +86,14 @@ export function loadEnv(raw: NodeJS.ProcessEnv = process.env): AppEnv {
     ADMIN_NAME: raw.ADMIN_NAME ?? 'D2 Academy Admin',
     ADMIN_EMAIL: raw.ADMIN_EMAIL ?? 'admin@d2learning.in',
     ADMIN_PASSWORD: raw.ADMIN_PASSWORD ?? 'ChangeMeAdmin123!',
+    MENTOR_NAME: raw.MENTOR_NAME ?? 'Arun Kumar',
+    MENTOR_EMAIL: raw.MENTOR_EMAIL ?? 'arun.teacher@d2learning.in',
+    MENTOR_PASSWORD:
+      raw.MENTOR_PASSWORD ?? (defaultDemoPasswordFallback ? 'Mentor@2026' : undefined),
+    STUDENT_NAME: raw.STUDENT_NAME ?? 'Rohan Mehta',
+    STUDENT_EMAIL: raw.STUDENT_EMAIL ?? 'rohan.student@d2learning.in',
+    STUDENT_PASSWORD:
+      raw.STUDENT_PASSWORD ?? (defaultDemoPasswordFallback ? 'Student@2026' : undefined),
   });
 
   if (!parsed.success) {

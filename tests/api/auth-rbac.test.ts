@@ -24,6 +24,12 @@ const testEnv: AppEnv = {
   ADMIN_NAME: 'Test Admin',
   ADMIN_EMAIL: 'admin@d2learning.in',
   ADMIN_PASSWORD: 'ChangeMeAdmin123!',
+  MENTOR_NAME: 'Arun Kumar',
+  MENTOR_EMAIL: 'arun.teacher@d2learning.in',
+  MENTOR_PASSWORD: 'Mentor@2026',
+  STUDENT_NAME: 'Rohan Mehta',
+  STUDENT_EMAIL: 'rohan.student@d2learning.in',
+  STUDENT_PASSWORD: 'Student@2026',
 };
 
 function extractCookieValue(setCookies: string | string[] | undefined, name: string): string {
@@ -102,7 +108,7 @@ describe('API Auth, CSRF, RBAC & Object Ownership Integration', () => {
     const { agent, csrfToken } = await loginAgent(
       app,
       'rohan.student@d2learning.in',
-      'Student123!'
+      'Student@2026'
     );
 
     // Grab initial refresh cookie before rotating
@@ -117,7 +123,7 @@ describe('API Auth, CSRF, RBAC & Object Ownership Integration', () => {
       .post('/api/v1/auth/login')
       .set('Cookie', [`d2_csrf=${csrfToken}`])
       .set('X-CSRF-Token', csrfToken)
-      .send({ email: 'ananya.student@d2learning.in', password: 'Student123!' });
+      .send({ email: 'ananya.student@d2learning.in', password: 'Student@2026' });
     expect(login2.status).toBe(200);
 
     const setCookies = login2.headers['set-cookie'] as unknown as string[];
@@ -152,9 +158,9 @@ describe('API Auth, CSRF, RBAC & Object Ownership Integration', () => {
 
   it('enforces RBAC and object-level isolation across admin, teacher, and student roles', async () => {
     const admin = await loginAgent(app, 'admin@d2learning.in', 'ChangeMeAdmin123!');
-    const teacher1 = await loginAgent(app, 'arun.teacher@d2learning.in', 'Teacher123!');
-    const teacher2 = await loginAgent(app, 'sharma.teacher@d2learning.in', 'Teacher123!');
-    const student = await loginAgent(app, 'rohan.student@d2learning.in', 'Student123!');
+    const teacher1 = await loginAgent(app, 'arun.teacher@d2learning.in', 'Mentor@2026');
+    const teacher2 = await loginAgent(app, 'sharma.teacher@d2learning.in', 'Mentor@2026');
+    const student = await loginAgent(app, 'rohan.student@d2learning.in', 'Student@2026');
 
     // Student blocked from admin endpoints
     const studentStatsRes = await student.agent.get('/api/v1/admin/stats');

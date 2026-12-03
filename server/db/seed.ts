@@ -14,12 +14,14 @@ import {
 } from './seedData';
 
 function getInitials(name: string): string {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase() ?? '')
-    .join('') || 'D2';
+  return (
+    name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((p) => p[0]?.toUpperCase() ?? '')
+      .join('') || 'D2'
+  );
 }
 
 export async function seedDatabase(
@@ -49,44 +51,70 @@ export async function seedDatabase(
     });
   }
 
-  // 2. Demo Teachers & Students ONLY in development / test
+  // 1b. Ensure configured Mentor and Student accounts exist (when passwords are provided by env or dev/test defaults)
+  const configuredUsers = [
+    appEnv.MENTOR_PASSWORD
+      ? {
+          id: 'user-teacher-arun',
+          name: appEnv.MENTOR_NAME,
+          email: appEnv.MENTOR_EMAIL,
+          password: appEnv.MENTOR_PASSWORD,
+          role: 'teacher' as const,
+          phone: '+91 98111 22334',
+          track: 'Full-Stack Software Engineering',
+          bio: 'Ex-Staff Engineer mentoring full-stack architecture and cloud deployments.',
+        }
+      : null,
+    appEnv.STUDENT_PASSWORD
+      ? {
+          id: 'user-student-rohan',
+          name: appEnv.STUDENT_NAME,
+          email: appEnv.STUDENT_EMAIL,
+          password: appEnv.STUDENT_PASSWORD,
+          role: 'student' as const,
+          phone: '+91 98333 44556',
+          track: 'Full-Stack Software Engineering',
+          bio: 'Final-year CS undergraduate preparing for full-stack product engineering roles.',
+        }
+      : null,
+  ].filter((u): u is NonNullable<typeof u> => Boolean(u));
+
+  for (const u of configuredUsers) {
+    if (!repos.users.findByEmail(u.email)) {
+      const hash = await argon2.hash(u.password, { type: argon2.argon2id });
+      repos.users.create({
+        id: u.id,
+        name: u.name,
+        email: u.email,
+        passwordHash: hash,
+        role: u.role,
+        phone: u.phone,
+        track: u.track,
+        bio: u.bio,
+        avatarInitials: getInitials(u.name),
+        emailVerified: true,
+      });
+    }
+  }
+
+  // 2. Additional Demo Teachers & Students ONLY in development / test
   if (appEnv.NODE_ENV === 'development' || appEnv.NODE_ENV === 'test') {
     const demoUsers = [
-      {
-        id: 'user-teacher-arun',
-        name: 'Arun Kumar',
-        email: 'arun.teacher@d2learning.in',
-        password: 'Teacher123!',
-        role: 'teacher' as const,
-        phone: '+91 98111 22334',
-        track: 'Full-Stack Software Engineering',
-        bio: 'Ex-Staff Engineer mentoring full-stack architecture and cloud deployments.',
-      },
       {
         id: 'user-teacher-sharma',
         name: 'Dr. R. Sharma',
         email: 'sharma.teacher@d2learning.in',
-        password: 'Teacher123!',
+        password: appEnv.MENTOR_PASSWORD ?? 'Mentor@2026',
         role: 'teacher' as const,
         phone: '+91 98222 33445',
         track: 'Applied AI & Data Intelligence',
         bio: 'AI Research Scientist teaching PyTorch, Transformers, and Analytical SQL.',
       },
       {
-        id: 'user-student-rohan',
-        name: 'Rohan Mehta',
-        email: 'rohan.student@d2learning.in',
-        password: 'Student123!',
-        role: 'student' as const,
-        phone: '+91 98333 44556',
-        track: 'Full-Stack Software Engineering',
-        bio: 'Final-year CS undergraduate preparing for full-stack product engineering roles.',
-      },
-      {
         id: 'user-student-ananya',
         name: 'Ananya Verma',
         email: 'ananya.student@d2learning.in',
-        password: 'Student123!',
+        password: appEnv.STUDENT_PASSWORD ?? 'Student@2026',
         role: 'student' as const,
         phone: '+91 98444 55667',
         track: 'Applied AI & Data Intelligence',
@@ -114,9 +142,7 @@ export async function seedDatabase(
   }
 
   // 3. Seed site settings & FAQs (idempotent)
-  const settingsRow = db
-    .prepare("SELECT key FROM site_settings WHERE key = 'site'")
-    .get();
+  const settingsRow = db.prepare("SELECT key FROM site_settings WHERE key = 'site'").get();
   if (!settingsRow) {
     repos.settings.updateSiteSettings(DEFAULT_SITE_SETTINGS);
   }
@@ -154,9 +180,7 @@ export async function seedDatabase(
 
   for (const resource of SEED_RESOURCES) {
     if (!repos.resources.findById(resource.id)) {
-      const existing = db
-        .prepare('SELECT id FROM resources WHERE id = ?')
-        .get(resource.id);
+      const existing = db.prepare('SELECT id FROM resources WHERE id = ?').get(resource.id);
       if (!existing) {
         db.prepare(
           `INSERT INTO resources (
@@ -252,7 +276,9 @@ export async function seedDatabase(
       });
     }
 
-    if (!repos.enrollments.findByUserAndCourse('user-student-rohan', 'fullstack-web-mastery')) {
+    if (
+      !repos.enrollments.findByUserAndCourse('user-student-rohan', 'fullstack-web-mastery')
+    ) {
       repos.enrollments.create({
         id: 'enr-rohan-fs',
         userId: 'user-student-rohan',
@@ -382,7 +408,10 @@ export async function seedDatabase(
       });
     }
 
-    if (repos.notifications.listForUser('user-student-rohan', { page: 1, limit: 1 }).meta.total === 0) {
+    if (
+      repos.notifications.listForUser('user-student-rohan', { page: 1, limit: 1 }).meta
+        .total === 0
+    ) {
       repos.notifications.create({
         id: 'notif-rohan-1',
         userId: 'user-student-rohan',

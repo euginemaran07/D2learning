@@ -6,6 +6,8 @@ import { api } from '../lib/api';
 interface AuthContextValue {
   user: UserDTO | null;
   isLoading: boolean;
+  postLogoutRedirect: string | null;
+  clearPostLogoutRedirect: () => void;
   login: (email: string, password: string) => Promise<UserDTO>;
   register: (input: {
     name: string;
@@ -14,7 +16,7 @@ interface AuthContextValue {
     phone?: string;
     track?: string;
   }) => Promise<UserDTO>;
-  logout: () => Promise<void>;
+  logout: (redirectTo?: string) => Promise<void>;
   refreshUser: () => Promise<void>;
 }
 
@@ -34,6 +36,11 @@ export function roleHomePath(role: UserRole): string {
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const queryClient = useQueryClient();
+  const [postLogoutRedirect, setPostLogoutRedirect] = React.useState<string | null>(null);
+
+  const clearPostLogoutRedirect = useCallback(() => {
+    setPostLogoutRedirect(null);
+  }, []);
 
   const { data: user = null, isLoading } = useQuery<UserDTO | null>({
     queryKey: ['auth', 'me'],
@@ -47,6 +54,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const login = useCallback(
     async (email: string, password: string) => {
+      setPostLogoutRedirect(null);
       const res = await api.post<{ user: UserDTO }>('/auth/login', {
         email,
         password,
@@ -65,6 +73,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       phone?: string;
       track?: string;
     }) => {
+      setPostLogoutRedirect(null);
       const res = await api.post<{ user: UserDTO }>('/auth/register', input);
       queryClient.setQueryData(['auth', 'me'], res.user);
       return res.user;
@@ -72,18 +81,35 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [queryClient]
   );
 
-  const logout = useCallback(async () => {
-    await api.post('/auth/logout');
-    queryClient.setQueryData(['auth', 'me'], null);
-    queryClient.clear();
-  }, [queryClient]);
+  const logout = useCallback(
+    async (redirectTo?: string) => {
+      await api.post('/auth/logout');
+      if (redirectTo) {
+        setPostLogoutRedirect(redirectTo);
+      }
+      queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'auth' });
+      queryClient.setQueryData(['auth', 'me'], null);
+    },
+    [queryClient]
+  );
 
   const refreshUser = useCallback(async () => {
     await queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
   }, [queryClient]);
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, register, logout, refreshUser }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        isLoading,
+        postLogoutRedirect,
+        clearPostLogoutRedirect,
+        login,
+        register,
+        logout,
+        refreshUser,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

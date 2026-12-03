@@ -19,7 +19,7 @@ function loginPathForDashboard(pathname: string): string {
 }
 
 export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles, children }) => {
-  const { user, isLoading } = useAuth();
+  const { user, isLoading, postLogoutRedirect } = useAuth();
   const location = useLocation();
 
   if (isLoading) {
@@ -37,6 +37,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles, ch
   }
 
   if (!user) {
+    if (postLogoutRedirect) {
+      return <Navigate to={postLogoutRedirect} replace />;
+    }
     const next = encodeURIComponent(location.pathname + location.search);
     const loginPath = loginPathForDashboard(location.pathname);
     return <Navigate to={`${loginPath}?next=${next}`} replace />;

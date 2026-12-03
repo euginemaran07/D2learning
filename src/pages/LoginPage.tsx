@@ -89,7 +89,7 @@ function isAllowedNextPath(nextPath: string | null, role: UserRole): boolean {
 }
 
 export const LoginPage: React.FC<LoginPageProps> = ({ role }) => {
-  const { user, isLoading, login, logout } = useAuth();
+  const { user, isLoading, login, logout, clearPostLogoutRedirect } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -113,6 +113,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ role }) => {
   React.useEffect(() => {
     clearErrors();
   }, [role, clearErrors]);
+
+  React.useEffect(() => {
+    clearPostLogoutRedirect();
+  }, [clearPostLogoutRedirect]);
 
   if (role && !isLoading && user && !isVerifyingRole && !isSubmitting) {
     return <Navigate to={roleHomePath(user.role)} replace />;
@@ -276,7 +280,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ role }) => {
                 {(!role || role === 'mentor') && (
                   <button
                     type="button"
-                    onClick={() => fillDemo('arun.teacher@d2learning.in', 'Teacher123!')}
+                    onClick={() => fillDemo('arun.teacher@d2learning.in', 'Mentor@2026')}
                     className="min-h-11 sm:min-h-9 px-2 py-2 rounded-lg bg-slate-100 dark:bg-emerald-950 font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900"
                   >
                     Mentor
@@ -285,7 +289,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ role }) => {
                 {(!role || role === 'student') && (
                   <button
                     type="button"
-                    onClick={() => fillDemo('rohan.student@d2learning.in', 'Student123!')}
+                    onClick={() => fillDemo('rohan.student@d2learning.in', 'Student@2026')}
                     className="min-h-11 sm:min-h-9 px-2 py-2 rounded-lg bg-slate-100 dark:bg-emerald-950 font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900"
                   >
                     Student
