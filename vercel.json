@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "vite build",
+  "buildCommand": "vite build && npx esbuild server/vercelHandler.ts --bundle --platform=node --packages=external --format=esm --outfile=dist-server/handler.mjs",
   "outputDirectory": "dist",
   "functions": {
     "api/index.ts": {
