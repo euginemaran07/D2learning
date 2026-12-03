@@ -34,7 +34,7 @@ export const RegisterPage: React.FC = () => {
     try {
       const user = await signup(values);
       showToast(`Welcome to Root Academy, ${user.name}!`);
-      navigate('/student', { replace: true });
+      navigate('/student/dashboard', { replace: true });
     } catch (err) {
       setError('root', {
         message: err instanceof Error ? err.message : 'Unable to register account',

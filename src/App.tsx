@@ -85,6 +85,9 @@ export function App() {
                       <Route path="/about" element={<AboutPage />} />
                       <Route path="/contact" element={<ContactPage />} />
                       <Route path="/login" element={<LoginPage />} />
+                      <Route path="/admin" element={<LoginPage role="admin" />} />
+                      <Route path="/student" element={<LoginPage role="student" />} />
+                      <Route path="/mentor" element={<LoginPage role="mentor" />} />
                       <Route path="/register" element={<RegisterPage />} />
                       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                       <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
@@ -92,7 +95,7 @@ export function App() {
                     </Route>
 
                     <Route
-                      path="/admin/*"
+                      path="/admin/dashboard/*"
                       element={
                         <ProtectedRoute allowedRoles={['admin']}>
                           <AdminPortalPage />
@@ -100,15 +103,23 @@ export function App() {
                       }
                     />
                     <Route
-                      path="/teacher/*"
+                      path="/mentor/dashboard/*"
                       element={
-                        <ProtectedRoute allowedRoles={['teacher', 'admin']}>
+                        <ProtectedRoute allowedRoles={['teacher']}>
                           <TeacherPortalPage />
                         </ProtectedRoute>
                       }
                     />
                     <Route
-                      path="/student/*"
+                      path="/teacher/*"
+                      element={
+                        <ProtectedRoute allowedRoles={['teacher']}>
+                          <TeacherPortalPage />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/student/dashboard/*"
                       element={
                         <ProtectedRoute allowedRoles={['student']}>
                           <StudentPortalPage />

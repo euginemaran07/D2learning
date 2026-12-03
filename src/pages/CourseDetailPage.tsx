@@ -220,7 +220,7 @@ export const CourseDetailPage: React.FC = () => {
                 <Check className="w-4 h-4" />
                 Enrollment status: {existingEnrollment.status.toUpperCase()}
               </p>
-              <Link to="/student" className="block">
+              <Link to="/student/dashboard" className="block">
                 <Button size="sm" className="w-full">
                   Open Student Portal
                 </Button>

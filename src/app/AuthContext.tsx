@@ -23,18 +23,16 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function roleHomePath(role: UserRole): string {
   switch (role) {
     case 'admin':
-      return '/admin';
+      return '/admin/dashboard';
     case 'teacher':
-      return '/teacher';
+      return '/mentor/dashboard';
     case 'student':
     default:
-      return '/student';
+      return '/student/dashboard';
   }
 }
 
-export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => {
+export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const queryClient = useQueryClient();
 
   const { data: user = null, isLoading } = useQuery<UserDTO | null>({
@@ -85,9 +83,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   }, [queryClient]);
 
   return (
-    <AuthContext.Provider
-      value={{ user, isLoading, login, register, logout, refreshUser }}
-    >
+    <AuthContext.Provider value={{ user, isLoading, login, register, logout, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );

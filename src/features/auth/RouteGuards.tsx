@@ -10,10 +10,15 @@ interface ProtectedRouteProps {
   children: React.ReactNode;
 }
 
-export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
-  allowedRoles,
-  children,
-}) => {
+function loginPathForDashboard(pathname: string): string {
+  if (pathname.startsWith('/admin/dashboard')) return '/admin';
+  if (pathname.startsWith('/mentor/dashboard') || pathname.startsWith('/teacher'))
+    return '/mentor';
+  if (pathname.startsWith('/student/dashboard')) return '/student';
+  return '/login';
+}
+
+export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles, children }) => {
   const { user, isLoading } = useAuth();
   const location = useLocation();
 
@@ -33,7 +38,8 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
   if (!user) {
     const next = encodeURIComponent(location.pathname + location.search);
-    return <Navigate to={`/login?next=${next}`} replace />;
+    const loginPath = loginPathForDashboard(location.pathname);
+    return <Navigate to={`${loginPath}?next=${next}`} replace />;
   }
 
   if (!allowedRoles.includes(user.role)) {

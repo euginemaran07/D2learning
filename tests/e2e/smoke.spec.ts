@@ -12,15 +12,16 @@ test.describe('D2 Learning Root Academy E2E Smoke', () => {
     await expect(page).toHaveURL(/\/courses/);
     await expect(page.getByRole('heading', { name: /Explore Our Courses/i })).toBeVisible();
 
-    // 2. Unauthenticated visit to /admin redirects to /login?next=...
-    await page.goto('/admin');
-    await expect(page).toHaveURL(/\/login\?next=%2Fadmin/);
+    // 2. Unauthenticated visit to /admin/dashboard redirects to /admin?next=...
+    await page.goto('/admin/dashboard');
+    await expect(page).toHaveURL(/\/admin\?next=%2Fadmin%2Fdashboard/);
+    await expect(page.getByRole('heading', { name: 'Admin Login' })).toBeVisible();
 
-    // 3. Sign in as Admin -> redirects to /admin
+    // 3. Sign in as Admin -> redirects to /admin/dashboard
     await page.getByLabel(/Email Address/i).fill('admin@d2learning.in');
     await page.getByLabel(/Password/i).fill('ChangeMeAdmin123!');
     await page.getByRole('button', { name: /Sign In/i }).click();
-    await expect(page).toHaveURL(/\/admin/);
+    await expect(page).toHaveURL(/\/admin\/dashboard/);
     await expect(page.getByText('Admin Console')).toBeVisible();
 
     await page.getByRole('button', { name: /Courses & Mentors/i }).click();
@@ -29,21 +30,21 @@ test.describe('D2 Learning Root Academy E2E Smoke', () => {
     await page.getByRole('button', { name: /Sign Out/i }).click();
     await expect(page).toHaveURL(/\/login/);
 
-    // 4. Sign in as Teacher -> redirects to /teacher
+    // 4. Sign in as Teacher/Mentor -> redirects to /mentor/dashboard
     await page.getByLabel(/Email Address/i).fill('arun.teacher@d2learning.in');
     await page.getByLabel(/Password/i).fill('Teacher123!');
     await page.getByRole('button', { name: /Sign In/i }).click();
-    await expect(page).toHaveURL(/\/teacher/);
+    await expect(page).toHaveURL(/\/mentor\/dashboard/);
     await expect(page.getByText('Faculty Workspace')).toBeVisible();
 
     await page.getByRole('button', { name: /Sign Out/i }).click();
     await expect(page).toHaveURL(/\/login/);
 
-    // 5. Sign in as Student -> redirects to /student & books counseling call
+    // 5. Sign in as Student -> redirects to /student/dashboard & books counseling call
     await page.getByLabel(/Email Address/i).fill('rohan.student@d2learning.in');
     await page.getByLabel(/Password/i).fill('Student123!');
     await page.getByRole('button', { name: /Sign In/i }).click();
-    await expect(page).toHaveURL(/\/student/);
+    await expect(page).toHaveURL(/\/student\/dashboard/);
     await expect(page.getByText('Learner Portal')).toBeVisible();
 
     await page.getByRole('button', { name: /Book Counseling/i }).click();
@@ -55,5 +56,71 @@ test.describe('D2 Learning Root Academy E2E Smoke', () => {
     // Reload and confirm SQLite DB persistence
     await page.reload();
     await expect(page.getByText('E2E Verification Roadmap Check')).toBeVisible();
+  });
+
+  test('role-specific login routes enforce roles, noindex, signup link, and dashboard guards', async ({
+    page,
+  }) => {
+    // 1. Public navbar does not link /admin or /mentor
+    await page.goto('/');
+    const navLinks = await page
+      .locator('header a')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+    expect(navLinks).not.toContain('/admin');
+    expect(navLinks).not.toContain('/mentor');
+
+    // 2. /admin shows Admin Login, noindex meta, and hides "Create student account"
+    await page.goto('/admin');
+    await expect(page.getByRole('heading', { name: 'Admin Login' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Create student account/i })).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+
+    // 3. /mentor shows Mentor Login, noindex meta, and hides "Create student account"
+    await page.goto('/mentor');
+    await expect(page.getByRole('heading', { name: 'Mentor Login' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Create student account/i })).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+
+    // 4. /student shows Student Login, shows "Create student account", and removes noindex
+    await page.goto('/student');
+    await expect(page.getByRole('heading', { name: 'Student Login' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Create student account/i })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+
+    // 5. Role mismatch on /admin signs student back out and displays exact error
+    await page.goto('/admin');
+    await page.getByLabel(/Email Address/i).fill('rohan.student@d2learning.in');
+    await page.getByLabel(/Password/i).fill('Student123!');
+    await page.getByRole('button', { name: /Sign In/i }).click();
+    await expect(page.getByRole('alert')).toHaveText(
+      'This account is not authorised for the admin portal.'
+    );
+    await expect(page).toHaveURL(/\/admin$/);
+
+    // Confirm student was signed out by verifying /student/dashboard bounces to /student
+    await page.goto('/student/dashboard');
+    await expect(page).toHaveURL(/\/student\?next=%2Fstudent%2Fdashboard/);
+
+    // 6. Matching student login at /student opens /student/dashboard
+    await page.getByLabel(/Email Address/i).fill('rohan.student@d2learning.in');
+    await page.getByLabel(/Password/i).fill('Student123!');
+    await page.getByRole('button', { name: /Sign In/i }).click();
+    await expect(page).toHaveURL(/\/student\/dashboard/);
+
+    // 7. Signed-in user visiting /admin, /student, /mentor is redirected to own dashboard
+    for (const loginPath of ['/admin', '/student', '/mentor']) {
+      await page.goto(loginPath);
+      await expect(page).toHaveURL(/\/student\/dashboard/);
+    }
+
+    // 8. Signed-in student typing another role's dashboard URL sees 403 Forbidden
+    await page.goto('/admin/dashboard');
+    await expect(
+      page.getByRole('heading', { name: 'Portal Access Restricted' })
+    ).toBeVisible();
+    await page.goto('/mentor/dashboard');
+    await expect(
+      page.getByRole('heading', { name: 'Portal Access Restricted' })
+    ).toBeVisible();
   });
 });
