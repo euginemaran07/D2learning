@@ -9,7 +9,7 @@ import { z } from 'zod';
 import { roleHomePath, useAuth } from '../app/AuthContext';
 import { PageMeta } from '../components/PageMeta';
 import { Button } from '../components/ui/Button';
-import { FormField, Input } from '../components/ui/FormControls';
+import { FormField, Input, PasswordInput } from '../components/ui/FormControls';
 import { useToast } from '../components/ui/Toast';
 
 export type LoginRole = 'admin' | 'student' | 'mentor';
@@ -222,18 +222,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ role }) => {
             required
             error={errors.password?.message}
           >
-            <div className="relative">
-              <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <Input
-                id="login-password"
-                type="password"
-                autoComplete="current-password"
-                placeholder="Enter your password"
-                className="pl-10"
-                hasError={Boolean(errors.password)}
-                {...register('password')}
-              />
-            </div>
+            <PasswordInput
+              id="login-password"
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              leftIcon={<Lock className="w-4 h-4" />}
+              hasError={Boolean(errors.password)}
+              {...register('password')}
+            />
           </FormField>
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">

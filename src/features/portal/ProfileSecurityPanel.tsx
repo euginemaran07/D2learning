@@ -8,7 +8,7 @@ import { useAuth } from '../../app/AuthContext';
 import { Avatar } from '../../components/ui/Avatar';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
-import { FormField, Input, Textarea } from '../../components/ui/FormControls';
+import { FormField, Input, PasswordInput, Textarea } from '../../components/ui/FormControls';
 import { useToast } from '../../components/ui/Toast';
 import { api, getErrorMessage } from '../../lib/api';
 
@@ -136,10 +136,7 @@ export const ProfileSecurityPanel: React.FC = () => {
             />
           </FormField>
 
-          <Button
-            type="submit"
-            loading={profileForm.formState.isSubmitting}
-          >
+          <Button type="submit" loading={profileForm.formState.isSubmitting}>
             <Save className="w-4 h-4" />
             <span>Save Profile</span>
           </Button>
@@ -170,9 +167,8 @@ export const ProfileSecurityPanel: React.FC = () => {
             required
             error={passwordForm.formState.errors.currentPassword?.message}
           >
-            <Input
+            <PasswordInput
               id="pw-current"
-              type="password"
               autoComplete="current-password"
               hasError={Boolean(passwordForm.formState.errors.currentPassword)}
               {...passwordForm.register('currentPassword')}
@@ -185,20 +181,15 @@ export const ProfileSecurityPanel: React.FC = () => {
             required
             error={passwordForm.formState.errors.newPassword?.message}
           >
-            <Input
+            <PasswordInput
               id="pw-new"
-              type="password"
               autoComplete="new-password"
               hasError={Boolean(passwordForm.formState.errors.newPassword)}
               {...passwordForm.register('newPassword')}
             />
           </FormField>
 
-          <Button
-            type="submit"
-            variant="accent"
-            loading={passwordForm.formState.isSubmitting}
-          >
+          <Button type="submit" variant="accent" loading={passwordForm.formState.isSubmitting}>
             <KeyRound className="w-4 h-4" />
             <span>Update Password</span>
           </Button>

@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { useAuth } from '../app/AuthContext';
 import { PageMeta } from '../components/PageMeta';
 import { Button } from '../components/ui/Button';
-import { FormField, Input, Select } from '../components/ui/FormControls';
+import { FormField, Input, PasswordInput, Select } from '../components/ui/FormControls';
 import { useToast } from '../components/ui/Toast';
 
 type RegisterForm = z.infer<typeof registerSchema>;
@@ -109,9 +109,8 @@ export const RegisterPage: React.FC = () => {
             hint="At least 8 characters with 1 uppercase letter and 1 number"
             error={errors.password?.message}
           >
-            <Input
+            <PasswordInput
               id="reg-password"
-              type="password"
               autoComplete="new-password"
               placeholder="Create a strong password"
               hasError={Boolean(errors.password)}

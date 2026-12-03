@@ -19,7 +19,7 @@ test.describe('D2 Learning Root Academy E2E Smoke', () => {
 
     // 3. Sign in as Admin -> redirects to /admin/dashboard
     await page.getByLabel(/Email Address/i).fill('admin@d2learning.in');
-    await page.getByLabel(/Password/i).fill('ChangeMeAdmin123!');
+    await page.getByLabel(/^Password/i).fill('ChangeMeAdmin123!');
     await page.getByRole('button', { name: /Sign In/i }).click();
     await expect(page).toHaveURL(/\/admin\/dashboard/);
     await expect(page.getByText('Admin Console')).toBeVisible();
@@ -32,7 +32,7 @@ test.describe('D2 Learning Root Academy E2E Smoke', () => {
 
     // 4. Sign in as Teacher/Mentor -> redirects to /mentor/dashboard
     await page.getByLabel(/Email Address/i).fill('arun.teacher@d2learning.in');
-    await page.getByLabel(/Password/i).fill('Teacher123!');
+    await page.getByLabel(/^Password/i).fill('Teacher123!');
     await page.getByRole('button', { name: /Sign In/i }).click();
     await expect(page).toHaveURL(/\/mentor\/dashboard/);
     await expect(page.getByText('Faculty Workspace')).toBeVisible();
@@ -42,7 +42,7 @@ test.describe('D2 Learning Root Academy E2E Smoke', () => {
 
     // 5. Sign in as Student -> redirects to /student/dashboard & books counseling call
     await page.getByLabel(/Email Address/i).fill('rohan.student@d2learning.in');
-    await page.getByLabel(/Password/i).fill('Student123!');
+    await page.getByLabel(/^Password/i).fill('Student123!');
     await page.getByRole('button', { name: /Sign In/i }).click();
     await expect(page).toHaveURL(/\/student\/dashboard/);
     await expect(page.getByText('Learner Portal')).toBeVisible();
@@ -69,11 +69,20 @@ test.describe('D2 Learning Root Academy E2E Smoke', () => {
     expect(navLinks).not.toContain('/admin');
     expect(navLinks).not.toContain('/mentor');
 
-    // 2. /admin shows Admin Login, noindex meta, and hides "Create student account"
+    // 2. /admin shows Admin Login, noindex meta, hides "Create student account", and password toggle works
     await page.goto('/admin');
     await expect(page.getByRole('heading', { name: 'Admin Login' })).toBeVisible();
     await expect(page.getByRole('link', { name: /Create student account/i })).toHaveCount(0);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+
+    const adminPasswordInput = page.locator('#login-password');
+    await expect(adminPasswordInput).toHaveAttribute('type', 'password');
+    await adminPasswordInput.fill('Secret123!');
+    await page.getByRole('button', { name: 'Show password' }).click();
+    await expect(adminPasswordInput).toHaveAttribute('type', 'text');
+    await page.getByRole('button', { name: 'Hide password' }).click();
+    await expect(adminPasswordInput).toHaveAttribute('type', 'password');
+    await expect(page).toHaveURL(/\/admin$/);
 
     // 3. /mentor shows Mentor Login, noindex meta, and hides "Create student account"
     await page.goto('/mentor');
@@ -87,10 +96,21 @@ test.describe('D2 Learning Root Academy E2E Smoke', () => {
     await expect(page.getByRole('link', { name: /Create student account/i })).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 
+    // Confirm signup & reset password fields also support show/hide toggle
+    await page.goto('/register');
+    await expect(page.locator('#reg-password')).toHaveAttribute('type', 'password');
+    await page.getByRole('button', { name: 'Show password' }).click();
+    await expect(page.locator('#reg-password')).toHaveAttribute('type', 'text');
+
+    await page.goto('/reset-password/test-token');
+    await expect(page.locator('#rp-password')).toHaveAttribute('type', 'password');
+    await page.getByRole('button', { name: 'Show password' }).click();
+    await expect(page.locator('#rp-password')).toHaveAttribute('type', 'text');
+
     // 5. Role mismatch on /admin signs student back out and displays exact error
     await page.goto('/admin');
     await page.getByLabel(/Email Address/i).fill('rohan.student@d2learning.in');
-    await page.getByLabel(/Password/i).fill('Student123!');
+    await page.getByLabel(/^Password/i).fill('Student123!');
     await page.getByRole('button', { name: /Sign In/i }).click();
     await expect(page.getByRole('alert')).toHaveText(
       'This account is not authorised for the admin portal.'
@@ -103,7 +123,7 @@ test.describe('D2 Learning Root Academy E2E Smoke', () => {
 
     // 6. Matching student login at /student opens /student/dashboard
     await page.getByLabel(/Email Address/i).fill('rohan.student@d2learning.in');
-    await page.getByLabel(/Password/i).fill('Student123!');
+    await page.getByLabel(/^Password/i).fill('Student123!');
     await page.getByRole('button', { name: /Sign In/i }).click();
     await expect(page).toHaveURL(/\/student\/dashboard/);
 

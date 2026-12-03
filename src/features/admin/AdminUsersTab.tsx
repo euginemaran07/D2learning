@@ -2,28 +2,22 @@ import React, { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  Download,
-  KeyRound,
-  Plus,
-  Search,
-  Shield,
-  UserCog,
-} from 'lucide-react';
+import { Download, KeyRound, Plus, Search, Shield, UserCog } from 'lucide-react';
 import { adminCreateUserSchema } from '@shared/schemas';
-import type {
-  AuditLogDTO,
-  PaginatedResponse,
-  UserDTO,
-  UserRole,
-} from '@shared/types/domain';
+import type { AuditLogDTO, PaginatedResponse, UserDTO, UserRole } from '@shared/types/domain';
 import { z } from 'zod';
 import { Avatar } from '../../components/ui/Avatar';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Dialog } from '../../components/ui/Dialog';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { FormField, Input, Select, Textarea } from '../../components/ui/FormControls';
+import {
+  FormField,
+  Input,
+  PasswordInput,
+  Select,
+  Textarea,
+} from '../../components/ui/FormControls';
 import { Table, type ColumnDef } from '../../components/ui/Table';
 import { Tabs } from '../../components/ui/Tabs';
 import { useToast } from '../../components/ui/Toast';
@@ -155,9 +149,7 @@ export const AdminUsersTab: React.FC = () => {
       sortValue: (u) => u.role,
       render: (u) => (
         <Badge
-          tone={
-            u.role === 'admin' ? 'orange' : u.role === 'teacher' ? 'teal' : 'emerald'
-          }
+          tone={u.role === 'admin' ? 'orange' : u.role === 'teacher' ? 'teal' : 'emerald'}
         >
           {u.role}
         </Badge>
@@ -367,7 +359,7 @@ export const AdminUsersTab: React.FC = () => {
               required
               error={createForm.formState.errors.password?.message}
             >
-              <Input id="cu-pw" type="password" {...createForm.register('password')} />
+              <PasswordInput id="cu-pw" {...createForm.register('password')} />
             </FormField>
             <FormField
               label="Role"
@@ -474,9 +466,8 @@ export const AdminUsersTab: React.FC = () => {
       >
         <div className="space-y-4">
           <FormField label="New Password (min 8 characters)" htmlFor="rp-pw">
-            <Input
+            <PasswordInput
               id="rp-pw"
-              type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
             />
