@@ -94,14 +94,14 @@ export const SendDocumentModal: React.FC<SendDocumentModalProps> = ({ document, 
           <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
             Select Students
           </p>
-          <div className="max-h-56 overflow-y-auto rounded-2xl border border-[#E8EDF3] dark:border-slate-700 divide-y divide-[#E8EDF3] dark:divide-slate-800">
+          <div className="max-h-56 overflow-y-auto rounded-2xl border border-slate-200 dark:border-emerald-900 divide-y divide-slate-200 dark:divide-emerald-900">
             {(studentsRes?.data ?? []).map((st) => (
               <label
                 key={st.userId}
-                className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50 cursor-pointer text-xs"
+                className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-[#f0faf5] dark:hover:bg-[#082419] cursor-pointer text-xs"
               >
                 <div>
-                  <p className="font-bold text-[#172347] dark:text-white">{st.studentName}</p>
+                  <p className="font-bold text-slate-900 dark:text-white">{st.studentName}</p>
                   <p className="text-[11px] text-slate-500">
                     {st.rollNo || 'Unassigned'} · {st.studentEmail}
                   </p>

@@ -1,253 +1,384 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useOutletContext } from 'react-router-dom';
+import React from 'react';
+import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
-import type { CourseDTO, HeroSlideDTO, PaginatedResponse } from '@shared/types/domain';
+import {
+  ArrowRight,
+  BarChart3,
+  BookOpenCheck,
+  Check,
+  Cpu,
+  GraduationCap,
+  Star,
+  UserCheck,
+  Users,
+} from 'lucide-react';
+import type { CourseDTO, PaginatedResponse } from '@shared/types/domain';
+import type { PublicOutletContext } from '../layouts/PublicLayout';
 import { api } from '../lib/api';
-import { CONTENT_CONFIG } from '../config/content';
+import { formatInr } from '../lib/format';
+import { AdvisoryBanner } from '../components/AdvisoryBanner';
 import { PageMeta } from '../components/PageMeta';
-import { ReferenceCourseCard } from '../components/ReferenceCourseCard';
 import { ResilientImage } from '../components/ResilientImage';
 import { CardGridSkeleton } from '../components/ui/Skeleton';
-import type { PublicOutletContext } from '../layouts/PublicLayout';
 
-const FALLBACK_SLIDES: HeroSlideDTO[] = [
+const PROGRAM_CARDS = [
   {
-    id: 'default-slide-1',
-    pill: 'D2 LEARNING ROOT ACADEMY',
-    title: 'Build Real Engineering Foundations with Live Mentors',
-    subtitle:
-      'Structured conceptual roots, live 1-on-1 & cohort sessions, guided projects, and secure study notes for students and working engineers.',
-    imageUrl: '/media/hero_academy_workspace-1024w.webp',
-    primaryLabel: 'Find a Course',
-    primaryLink: '/courses/students',
-    secondaryLabel: 'Portal Login',
-    secondaryLink: '/login',
-    sortOrder: 0,
-    isActive: true,
-    createdAt: '',
+    id: 'prog-dev',
+    category: 'Programming & Dev',
+    title: 'Programming & Development',
+    description: 'Build real-world software, TypeScript APIs, and production cloud systems.',
+    cardBg: 'bg-[#f0faf5] dark:bg-[#082419] border-emerald-100 dark:border-emerald-900',
+    iconColor: 'text-emerald-700 dark:text-emerald-300',
+    btnBg: 'bg-[#063a23] dark:bg-emerald-600',
+    iconType: 'code' as const,
+  },
+  {
+    id: 'prog-ai',
+    category: 'Data Science & AI',
+    title: 'Data Science & AI',
+    description: 'Learn neural networks, analytical SQL, and applied LLM engineering.',
+    cardBg: 'bg-[#fff7ee] dark:bg-[#1e150c] border-amber-100 dark:border-amber-900/50',
+    iconColor: 'text-amber-600 dark:text-amber-300',
+    btnBg: 'bg-[#ea580c]',
+    iconType: 'chart' as const,
+  },
+  {
+    id: 'prog-iot',
+    category: 'Electronics & IoT',
+    title: 'Electronics & IoT',
+    description: 'Explore microcontrollers, FreeRTOS firmware, PCB layout, and telemetry.',
+    cardBg: 'bg-[#f0f9f9] dark:bg-[#082022] border-cyan-100 dark:border-teal-900/60',
+    iconColor: 'text-teal-700 dark:text-teal-300',
+    btnBg: 'bg-teal-700',
+    iconType: 'chip' as const,
+  },
+  {
+    id: 'prog-stem',
+    category: 'Academic Foundation',
+    title: 'Academic Foundation',
+    description: 'Strengthen core calculus, linear algebra, and mechanics intuition.',
+    cardBg: 'bg-[#f2faf3] dark:bg-[#082419] border-emerald-100 dark:border-emerald-900',
+    iconColor: 'text-emerald-700 dark:text-emerald-300',
+    btnBg: 'bg-[#063a23] dark:bg-emerald-600',
+    iconType: 'cap' as const,
+  },
+  {
+    id: 'prog-career',
+    category: 'Skill & Career Dev',
+    title: 'Skill & Career Development',
+    description: 'Sharpen system design interviews, communication, and placement readiness.',
+    cardBg: 'bg-[#fef8f0] dark:bg-[#1e150c] border-amber-100 dark:border-amber-900/50',
+    iconColor: 'text-orange-600 dark:text-orange-300',
+    btnBg: 'bg-[#ea580c]',
+    iconType: 'career' as const,
   },
 ];
 
 export const HomePage: React.FC = () => {
-  const outlet = useOutletContext<PublicOutletContext>();
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const { openCounseling, settings } = useOutletContext<PublicOutletContext>();
+  const navigate = useNavigate();
 
-  const { data: slidesRes } = useQuery({
-    queryKey: ['hero-slides', 'public'],
-    queryFn: () => api.get<{ data: HeroSlideDTO[] }>('/hero-slides'),
+  const { data: coursesRes, isLoading } = useQuery({
+    queryKey: ['courses', 'featured'],
+    queryFn: () => api.get<PaginatedResponse<CourseDTO>>('/courses?limit=3&sort=popular'),
   });
 
-  const { data: coursesRes, isLoading: coursesLoading } = useQuery({
-    queryKey: ['courses', 'home'],
-    queryFn: () => api.get<PaginatedResponse<CourseDTO>>('/courses?limit=6&status=published'),
-  });
-
-  const slides =
-    slidesRes?.data && slidesRes.data.length > 0 ? slidesRes.data : FALLBACK_SLIDES;
-  const currentIndex = activeSlide % slides.length;
-  const currentSlide = slides[currentIndex]!;
   const featuredCourses = coursesRes?.data ?? [];
+  const highlights = settings?.highlights ?? [
+    { label: 'Active Learners', value: '5,000+' },
+    { label: 'Expert Mentors', value: '50+' },
+    { label: 'Structured Courses', value: '100+' },
+    { label: 'Learner Satisfaction', value: '95%' },
+  ];
 
-  useEffect(() => {
-    if (paused || slides.length <= 1) return undefined;
-    const timer = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length);
-    }, 6000);
-    return () => window.clearInterval(timer);
-  }, [paused, slides.length]);
-
-  const goPrev = () => setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
-  const goNext = () => setActiveSlide((prev) => (prev + 1) % slides.length);
+  const renderProgramIcon = (
+    iconType: 'code' | 'chart' | 'chip' | 'cap' | 'career',
+    iconColor: string
+  ) => {
+    switch (iconType) {
+      case 'code':
+        return <span className={`font-mono font-bold text-base ${iconColor}`}>&lt;/&gt;</span>;
+      case 'chart':
+        return <BarChart3 className={`w-5 h-5 ${iconColor}`} />;
+      case 'chip':
+        return <Cpu className={`w-5 h-5 ${iconColor}`} />;
+      case 'cap':
+        return <GraduationCap className={`w-5 h-5 ${iconColor}`} />;
+      case 'career':
+        return <UserCheck className={`w-5 h-5 ${iconColor}`} />;
+    }
+  };
 
   return (
-    <div className="bg-[#F8FAFC] dark:bg-[#0B1226]">
+    <div className="relative overflow-x-clip">
       <PageMeta
-        title={CONTENT_CONFIG.brandName}
-        description="Structured courses, live mentor classrooms, secure study notes, and role portals for students, parents, teachers, and administrators."
+        title="D2 Learning — Root Academy | Learn, Practice, Grow"
+        description="Build strong technical roots with D2 Learning Root Academy through structured courses, mentor-led programs, and hands-on engineering labs."
       />
 
-      {/* Screenshot 5: Full-width Hero Carousel with rounded bottom corners & floating white left card */}
-      <section
-        aria-label="Academy Highlights Carousel"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowLeft') goPrev();
-          if (e.key === 'ArrowRight') goNext();
-        }}
-        tabIndex={0}
-        className="relative w-full overflow-hidden rounded-b-[2rem] sm:rounded-b-[3rem] bg-white dark:bg-[#0F1B3D] shadow-sm focus:outline-none"
-      >
-        <div className="relative min-h-[460px] sm:min-h-[540px] flex items-center">
-          <ResilientImage
-            src={currentSlide.imageUrl}
-            alt={currentSlide.title}
-            priority
-            sizes="100vw"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-white/25 dark:from-[#0F1B3D]/95 dark:via-[#0F1B3D]/80 dark:to-[#0F1B3D]/35"
-          />
+      {/* Hero Section */}
+      <section className="relative pt-8 pb-12 sm:pt-12">
+        <div
+          className="absolute -left-14 top-12 pointer-events-none opacity-40 select-none hidden md:block"
+          aria-hidden="true"
+        >
+          <div className="w-24 h-40 bg-emerald-400/25 leaf-shape rotate-45" />
+          <div className="w-16 h-28 bg-emerald-300/35 leaf-shape -rotate-12 -mt-10 ml-8" />
+        </div>
 
-          <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-            <div className="max-w-xl rounded-3xl bg-white/95 dark:bg-[#111c3a]/95 backdrop-blur-md border border-[#E8EDF3] dark:border-slate-700 p-6 sm:p-8 shadow-xl space-y-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F98B69]/15 text-[#F26B3A] text-[11px] font-bold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{currentSlide.pill}</span>
-              </span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 bg-emerald-50 dark:bg-emerald-950 text-[#0c462e] dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 px-3.5 py-1.5 rounded-full text-xs font-bold mb-5">
+                <GraduationCap
+                  className="w-4 h-4 text-emerald-700 dark:text-emerald-400"
+                  aria-hidden="true"
+                />
+                <span>Next-Gen Root Academy</span>
+              </div>
 
-              <h1 className="text-2xl sm:text-4xl font-bold text-[#172347] dark:text-white leading-tight">
-                {currentSlide.title}
+              <h1 className="font-display text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[56px] leading-[1.1] font-bold text-slate-900 dark:text-white tracking-tight mb-5">
+                Learn <span className="text-[#063a23] dark:text-emerald-400">·</span> Practice{' '}
+                <span className="text-[#063a23] dark:text-emerald-400">·</span>{' '}
+                <span className="text-[#c2410c] dark:text-orange-400">Grow</span>
+                <br />
+                with D2 Learning
               </h1>
 
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                {currentSlide.subtitle}
+              <p className="text-slate-600 dark:text-emerald-100/80 text-sm sm:text-base leading-relaxed max-w-xl mb-7">
+                Build strong conceptual roots, gain practical engineering skills, and prepare
+                for a future-ready career with mentor-led cohorts and real-world labs.
               </p>
 
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="flex flex-wrap items-center gap-4 mb-7">
                 <Link
-                  to={currentSlide.primaryLink}
-                  className="min-h-11 px-6 py-3 rounded-xl bg-[#F26B3A] hover:bg-[#e15928] text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-sm transition-colors"
+                  to="/courses"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 bg-[#063a23] hover:bg-emerald-900 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white px-7 py-3.5 rounded-xl text-sm font-bold shadow-md transition-colors"
                 >
-                  <span>{currentSlide.primaryLabel}</span>
+                  <span>Explore Courses</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link
-                  to={currentSlide.secondaryLink}
-                  className="min-h-11 px-6 py-3 rounded-xl border-2 border-[#172347] dark:border-slate-500 text-[#172347] dark:text-white hover:bg-[#172347] hover:text-white text-sm font-bold inline-flex items-center justify-center transition-colors"
+              </div>
+
+              <div className="flex flex-wrap items-center gap-y-2 gap-x-5 text-xs sm:text-sm font-semibold text-slate-700 dark:text-emerald-200">
+                <span className="flex items-center gap-1.5">
+                  <Check className="w-4 h-4 text-[#ea580c] stroke-[3]" aria-hidden="true" />
+                  Expert Mentors
+                </span>
+                <span
+                  className="text-slate-300 dark:text-emerald-800 hidden sm:inline"
+                  aria-hidden="true"
                 >
-                  {currentSlide.secondaryLabel}
-                </Link>
+                  |
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Check className="w-4 h-4 text-[#ea580c] stroke-[3]" aria-hidden="true" />
+                  Hands-on Labs
+                </span>
+                <span
+                  className="text-slate-300 dark:text-emerald-800 hidden sm:inline"
+                  aria-hidden="true"
+                >
+                  |
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Check className="w-4 h-4 text-[#ea580c] stroke-[3]" aria-hidden="true" />
+                  Real Capstones
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 relative">
+              <div className="relative overflow-hidden rounded-3xl lg:rounded-l-[140px] lg:rounded-r-2xl border-4 lg:border-l-[6px] border-amber-400/90 shadow-2xl bg-white dark:bg-[#071e15] aspect-[16/9]">
+                <ResilientImage
+                  src="/media/hero_academy_workspace"
+                  alt="D2 Learning Root Academy Engineering Desk Workspace"
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="w-full h-full object-cover object-center"
+                />
               </div>
             </div>
           </div>
 
-          {slides.length > 1 && (
-            <div className="absolute bottom-5 left-4 right-4 sm:left-8 sm:right-8 z-20 max-w-7xl mx-auto flex items-center justify-between">
-              <div
-                className="flex items-center gap-2"
-                role="tablist"
-                aria-label="Slide selector"
-              >
-                {slides.map((s, idx) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    aria-label={`Go to slide ${idx + 1}: ${s.title}`}
-                    aria-selected={idx === currentIndex}
-                    onClick={() => setActiveSlide(idx)}
-                    className={`h-2.5 rounded-full transition-all ${
-                      idx === currentIndex
-                        ? 'w-7 bg-[#F26B3A]'
-                        : 'w-2.5 bg-[#172347]/25 dark:bg-white/30 hover:bg-[#172347]/50'
-                    }`}
-                  />
-                ))}
-              </div>
+          {/* Key Stats Ribbon */}
+          <div className="mt-10 sm:mt-12 bg-[#063a23] text-white rounded-2xl lg:rounded-full py-5 px-5 sm:px-8 lg:px-10 shadow-xl border border-emerald-800">
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-4 lg:divide-x divide-emerald-800/80">
+              {highlights.slice(0, 4).map((item, idx) => {
+                const Icons = [Users, GraduationCap, BookOpenCheck, BarChart3];
+                const Icon = Icons[idx] ?? Users;
+                return (
+                  <div
+                    key={item.label}
+                    className="flex items-center gap-3.5 lg:px-5 lg:first:pl-0"
+                  >
+                    <div className="w-11 h-11 rounded-full bg-emerald-800/70 flex items-center justify-center shrink-0 text-amber-300">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <div className="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-none tabular-nums">
+                        {item.value}
+                      </div>
+                      <div className="text-xs text-emerald-200/90 font-medium mt-1">
+                        {item.label}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  aria-label="Previous slide"
-                  className="w-10 h-10 rounded-full bg-white/95 dark:bg-[#111c3a] border border-[#E8EDF3] dark:border-slate-700 text-[#172347] dark:text-white shadow-md flex items-center justify-center hover:bg-[#FCD264] hover:text-[#172347] transition-colors"
+      {/* Our Learning Programs 5-Column Grid */}
+      <section className="py-12 border-t border-slate-100 dark:border-emerald-900/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-7 h-1.5 bg-[#ea580c] rounded-full" aria-hidden="true" />
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+                Our Learning Programs
+              </h2>
+            </div>
+
+            <Link
+              to="/programs"
+              className="inline-flex items-center gap-1.5 min-h-11 md:min-h-0 text-sm font-bold text-[#063a23] dark:text-emerald-300 hover:text-[#c2410c] transition-colors"
+            >
+              <span>View All Programs</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+            {PROGRAM_CARDS.map((prog) => (
+              <Link
+                key={prog.id}
+                to={`/courses?category=${encodeURIComponent(prog.category)}`}
+                className={`${prog.cardBg} rounded-2xl p-5 flex flex-col justify-between border shadow-xs hover:shadow-md transition-all group focus-visible:outline-2 focus-visible:outline-orange-500`}
+              >
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#051a11] flex items-center justify-center shadow-xs border border-white/80 dark:border-emerald-900 shrink-0">
+                      {renderProgramIcon(prog.iconType, prog.iconColor)}
+                    </div>
+                    <h3 className="font-bold text-slate-900 dark:text-white text-sm leading-snug">
+                      {prog.title}
+                    </h3>
+                  </div>
+                  <p className="text-sm text-slate-600 dark:text-emerald-100/75 leading-relaxed mb-5">
+                    {prog.description}
+                  </p>
+                </div>
+
+                <div className="flex justify-end">
+                  <span
+                    aria-hidden="true"
+                    className={`w-8 h-8 rounded-full ${prog.btnBg} text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5`}
+                  >
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Courses */}
+      <section className="py-12 border-t border-slate-100 dark:border-emerald-900/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4">
+            <div>
+              <p className="text-xs font-extrabold text-[#c2410c] dark:text-orange-300 uppercase tracking-widest mb-1.5">
+                Popular Cohorts
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+                Featured Practical Courses
+              </h2>
+            </div>
+            <Link
+              to="/courses"
+              className="inline-flex items-center gap-1.5 min-h-11 md:min-h-0 text-sm font-bold text-[#063a23] dark:text-emerald-300 hover:text-[#c2410c] transition-colors"
+            >
+              <span>Explore Full Catalog</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {isLoading ? (
+            <CardGridSkeleton count={3} />
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {featuredCourses.map((course) => (
+                <article
+                  key={course.id}
+                  className="bg-white dark:bg-[#071e15] rounded-2xl border border-slate-200/90 dark:border-emerald-900 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col group"
                 >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  aria-label="Next slide"
-                  className="w-10 h-10 rounded-full bg-white/95 dark:bg-[#111c3a] border border-[#E8EDF3] dark:border-slate-700 text-[#172347] dark:text-white shadow-md flex items-center justify-center hover:bg-[#FCD264] hover:text-[#172347] transition-colors"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
+                  <div className="relative h-44 w-full overflow-hidden bg-slate-100 dark:bg-emerald-950">
+                    <ResilientImage
+                      src={course.imageUrl}
+                      alt={course.title}
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+
+                  <div className="p-5 flex-1 flex flex-col">
+                    <div className="text-xs font-medium text-slate-500 dark:text-emerald-300/80 mb-1.5">
+                      <span>{course.category}</span>
+                      <span className="mx-1.5" aria-hidden="true">
+                        ·
+                      </span>
+                      <span>{course.level}</span>
+                      <span className="mx-1.5" aria-hidden="true">
+                        ·
+                      </span>
+                      <span>{course.durationLabel}</span>
+                    </div>
+
+                    <h3 className="font-extrabold text-slate-900 dark:text-white text-base group-hover:text-[#063a23] dark:group-hover:text-emerald-300 transition-colors leading-snug mb-2">
+                      <Link to={`/courses/${course.slug}`} className="hover:underline">
+                        {course.title}
+                      </Link>
+                    </h3>
+
+                    <p className="text-sm text-slate-600 dark:text-emerald-100/75 line-clamp-2 leading-relaxed mb-4">
+                      {course.description}
+                    </p>
+
+                    <div className="mt-auto pt-3 border-t border-slate-100 dark:border-emerald-900 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs text-slate-700 dark:text-emerald-100">
+                        <span className="font-semibold">{course.instructorName}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="inline-flex items-center gap-1 font-bold text-amber-700 dark:text-amber-300 tabular-nums">
+                          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                          {course.rating}
+                        </span>
+                      </div>
+
+                      <Link
+                        to={`/courses/${course.slug}`}
+                        className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-9 px-3.5 py-2 rounded-lg bg-emerald-50 dark:bg-emerald-950 hover:bg-[#063a23] dark:hover:bg-emerald-600 text-[#063a23] dark:text-emerald-200 hover:text-white text-xs font-bold transition-colors"
+                      >
+                        <span>{formatInr(course.priceInr, course.isFree)}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           )}
         </div>
       </section>
 
-      {/* Screenshot 6: 3-column Colored-Border Course Cards Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#F26B3A]">
-              Structured Programs
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#172347] dark:text-white mt-1">
-              Courses Designed for Lasting Foundations
-            </h2>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              to="/courses/students"
-              className="px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#111c3a] border border-[#E8EDF3] dark:border-slate-700 text-[#172347] dark:text-slate-200 hover:border-[#F26B3A]"
-            >
-              {CONTENT_CONFIG.audienceStudentsLabel}
-            </Link>
-            <Link
-              to="/courses/professionals"
-              className="px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#111c3a] border border-[#E8EDF3] dark:border-slate-700 text-[#172347] dark:text-slate-200 hover:border-[#F26B3A]"
-            >
-              {CONTENT_CONFIG.audienceProfessionalsLabel}
-            </Link>
-          </div>
-        </div>
-
-        {coursesLoading ? (
-          <CardGridSkeleton count={3} />
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredCourses.map((course, idx) => (
-              <ReferenceCourseCard
-                key={course.id}
-                course={course}
-                index={idx}
-                onRegisterClick={(c) => outlet.openRegistration(c.id, c.levelCode)}
-              />
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Screenshot 7 Top: Full-width Coral CTA Band */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="rounded-3xl bg-gradient-to-r from-[#F98B69] to-[#F26B3A] p-7 sm:p-10 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="max-w-xl space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-bold">Ready to start learning?</h2>
-            <p className="text-sm sm:text-base text-white/90">
-              Explore structured tracks for students and working professionals, book a free
-              demo, or sign in to your dedicated portal.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-            <Link
-              to="/courses/students"
-              className="min-h-11 px-6 py-3 rounded-xl bg-white text-[#F26B3A] hover:bg-slate-50 text-sm font-bold inline-flex items-center justify-center transition-colors shadow-sm"
-            >
-              Explore Curriculum
-            </Link>
-            <button
-              type="button"
-              onClick={() => outlet.openCounseling()}
-              className="min-h-11 px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/40 text-white text-sm font-bold inline-flex items-center justify-center transition-colors"
-            >
-              Book Free Demo
-            </button>
-            <Link
-              to="/login"
-              className="min-h-11 px-6 py-3 rounded-xl bg-[#172347] hover:bg-[#0F1B3D] text-white text-sm font-bold inline-flex items-center justify-center transition-colors shadow-sm"
-            >
-              Portal Login
-            </Link>
-          </div>
-        </div>
-      </section>
+      <AdvisoryBanner
+        onScheduleCall={() => openCounseling()}
+        onSecondaryAction={() => navigate('/programs')}
+        secondaryLabel="Compare Programs"
+      />
     </div>
   );
 };

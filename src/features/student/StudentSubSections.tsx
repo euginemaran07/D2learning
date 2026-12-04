@@ -59,10 +59,10 @@ export const StudentDocumentsSection: React.FC<{
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-bold text-[#172347] dark:text-white">
+            <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
               Study Worksheets &amp; Documents
             </h3>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 text-[#F26B3A] border border-orange-200 text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 text-[#ea580c] border border-orange-200 text-[11px] font-bold">
               <Lock className="w-3 h-3" />
               <span>Web View Only · Downloads Disabled</span>
             </span>
@@ -92,7 +92,7 @@ export const StudentDocumentsSection: React.FC<{
           {docs.map((doc) => (
             <div
               key={doc.id}
-              className="p-4 rounded-2xl border border-[#E8EDF3] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/50 flex flex-col justify-between gap-3"
+              className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] flex flex-col justify-between gap-3"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
@@ -101,7 +101,7 @@ export const StudentDocumentsSection: React.FC<{
                     {formatDateShort(doc.createdAt)}
                   </span>
                 </div>
-                <p className="text-sm font-bold text-[#172347] dark:text-white">{doc.title}</p>
+                <p className="text-sm font-bold text-[#063a23] dark:text-white">{doc.title}</p>
                 <p className="text-xs text-slate-500 line-clamp-2">
                   {doc.description || doc.courseTitle || 'Protected course material'}
                 </p>
@@ -138,13 +138,13 @@ export const StudentScheduleSection: React.FC<{ title?: string }> = ({
     <Card className="p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-[#172347] dark:text-white">{title}</h3>
+          <h3 className="text-lg font-bold text-[#063a23] dark:text-white">{title}</h3>
           <p className="text-xs text-slate-500">
             Join links activate automatically 30 minutes before your live classroom starts.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#EEF2F7] dark:bg-slate-800 text-xs font-bold text-[#172347] dark:text-slate-200">
-          <Clock className="w-3.5 h-3.5 text-[#1A8CB0]" />
+        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#f0faf5] dark:bg-[#082419] text-xs font-bold text-[#063a23] dark:text-emerald-100">
+          <Clock className="w-3.5 h-3.5 text-[#0f766e]" />
           <span>{tz}</span>
         </span>
       </div>
@@ -164,11 +164,11 @@ export const StudentScheduleSection: React.FC<{ title?: string }> = ({
             return (
               <div
                 key={cls.id}
-                className="p-4 rounded-2xl border border-[#E8EDF3] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="text-sm font-bold text-[#172347] dark:text-white">
+                    <p className="text-sm font-bold text-[#063a23] dark:text-white">
                       {cls.title}
                     </p>
                     <Badge tone="teal">{cls.courseTitle}</Badge>
@@ -177,7 +177,9 @@ export const StudentScheduleSection: React.FC<{ title?: string }> = ({
                     {formatDateTime(cls.sessionDate)} · {cls.durationMinutes} minutes
                   </p>
                   {cls.notes && (
-                    <p className="text-xs text-slate-600 dark:text-slate-300">{cls.notes}</p>
+                    <p className="text-xs text-slate-600 dark:text-emerald-100/80">
+                      {cls.notes}
+                    </p>
                   )}
                 </div>
                 <div className="shrink-0">
@@ -187,13 +189,13 @@ export const StudentScheduleSection: React.FC<{ title?: string }> = ({
                         href={cls.meetingUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="min-h-10 px-4 rounded-xl bg-[#1E9E6A] hover:bg-[#178256] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                        className="min-h-10 px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold inline-flex items-center gap-1.5"
                       >
                         <Video className="w-3.5 h-3.5" />
                         <span>Join Live Classroom</span>
                       </a>
                     ) : (
-                      <span className="inline-block px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-500 text-xs font-bold">
+                      <span className="inline-block px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-[#082419] text-slate-500 text-xs font-bold">
                         Opens 30m prior
                       </span>
                     )
@@ -274,7 +276,7 @@ export const StudentAssignmentsSection: React.FC = () => {
   return (
     <Card className="p-6 space-y-5">
       <div>
-        <h3 className="text-lg font-bold text-[#172347] dark:text-white">
+        <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
           Assignments &amp; Practice Tasks
         </h3>
         <p className="text-xs text-slate-500">
@@ -297,19 +299,21 @@ export const StudentAssignmentsSection: React.FC = () => {
             return (
               <div
                 key={a.id}
-                className="p-4 rounded-2xl border border-[#E8EDF3] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="text-sm font-bold text-[#172347] dark:text-white">
+                    <p className="text-sm font-bold text-[#063a23] dark:text-white">
                       {a.title}
                     </p>
                     <Badge tone="amber">Due {formatDateShort(a.dueDate)}</Badge>
                     {sub && <Badge tone={statusTone(sub.status)}>{sub.status}</Badge>}
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300">{a.description}</p>
+                  <p className="text-xs text-slate-600 dark:text-emerald-100/80">
+                    {a.description}
+                  </p>
                   {sub?.status === 'graded' && (
-                    <p className="text-xs font-bold text-[#1E9E6A]">
+                    <p className="text-xs font-bold text-[#059669]">
                       Score: {sub.score}/{a.maxPoints}
                       {sub.feedback ? ` · "${sub.feedback}"` : ''}
                     </p>
@@ -366,8 +370,8 @@ export const StudentAssignmentsSection: React.FC = () => {
             />
           </FormField>
           <div>
-            <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#E8EDF3] bg-[#F8FAFC] text-xs font-bold cursor-pointer hover:bg-slate-100">
-              <FileUp className="w-4 h-4 text-[#1A8CB0]" />
+            <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#e2e8f0] bg-[#f0faf5] text-xs font-bold cursor-pointer hover:bg-slate-100">
+              <FileUp className="w-4 h-4 text-[#0f766e]" />
               <span>{uploading ? 'Uploading...' : fileName || 'Attach File (Optional)'}</span>
               <input type="file" className="sr-only" onChange={handleUpload} />
             </label>
@@ -416,7 +420,7 @@ export const StudentAttendanceSection: React.FC = () => {
   return (
     <Card className="p-6 space-y-4">
       <div>
-        <h3 className="text-lg font-bold text-[#172347] dark:text-white">My Attendance Log</h3>
+        <h3 className="text-lg font-bold text-[#063a23] dark:text-white">My Attendance Log</h3>
         <p className="text-xs text-slate-500">
           Attendance marked by your faculty for each class session.
         </p>
@@ -453,8 +457,8 @@ export const StudentNoticesSection: React.FC = () => {
   return (
     <Card className="p-6 space-y-4">
       <div className="flex items-center gap-2">
-        <Megaphone className="w-5 h-5 text-[#F26B3A]" />
-        <h3 className="text-lg font-bold text-[#172347] dark:text-white">Notice Board</h3>
+        <Megaphone className="w-5 h-5 text-[#ea580c]" />
+        <h3 className="text-lg font-bold text-[#063a23] dark:text-white">Notice Board</h3>
       </div>
       {isLoading ? (
         <p className="text-sm text-slate-500">Loading notices...</p>
@@ -469,15 +473,15 @@ export const StudentNoticesSection: React.FC = () => {
           {notices.map((n) => (
             <div
               key={n.id}
-              className="p-4 rounded-2xl border border-[#E8EDF3] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/50 space-y-1"
+              className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] space-y-1"
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-bold text-[#172347] dark:text-white">{n.title}</p>
+                <p className="text-sm font-bold text-[#063a23] dark:text-white">{n.title}</p>
                 <span className="text-[11px] text-slate-400">
                   {formatDateShort(n.createdAt)}
                 </span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300">{n.body}</p>
+              <p className="text-xs text-slate-600 dark:text-emerald-100/80">{n.body}</p>
             </div>
           ))}
         </div>

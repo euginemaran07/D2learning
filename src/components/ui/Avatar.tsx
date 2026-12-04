@@ -13,12 +13,12 @@ const SIZE_MAP = {
 };
 
 const TONE_MAP = {
-  navy: 'bg-[#172347] text-white dark:bg-[#233568]',
-  amber: 'bg-[#FCD264] text-[#172347]',
-  teal: 'bg-[#1A8CB0] text-white',
-  coral: 'bg-[#F98B69] text-white',
-  emerald: 'bg-[#EEF2F7] text-[#172347] dark:bg-slate-800 dark:text-slate-100',
-  orange: 'bg-[#FCD264] text-[#172347]',
+  navy: 'bg-[#063a23] text-white dark:bg-emerald-700',
+  amber: 'bg-amber-400 text-[#063a23]',
+  teal: 'bg-teal-700 text-white',
+  coral: 'bg-[#ea580c] text-white',
+  emerald: 'bg-[#f0faf5] text-[#0c462e] dark:bg-[#082419] dark:text-emerald-100',
+  orange: 'bg-amber-400 text-[#063a23]',
 };
 
 export const Avatar: React.FC<AvatarProps> = ({ initials, size = 'md', tone = 'navy' }) => (

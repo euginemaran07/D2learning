@@ -139,16 +139,16 @@ export const ParentPortalPage: React.FC = () => {
         sidebarHeaderExtra={
           <div className="space-y-3">
             {activeStudent ? (
-              <div className="p-3.5 rounded-2xl bg-[#FFF9EB] dark:bg-slate-800/80 border border-[#FDE8B0] dark:border-slate-700 space-y-1">
+              <div className="p-3.5 rounded-2xl bg-[#fff7ee] dark:bg-[#082419] border border-[#fed7aa] dark:border-emerald-800 space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#9B6B00] dark:text-[#FCD264]">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#c2410c] dark:text-amber-300">
                     {CONTENT_CONFIG.studentPrefixLabel}
                   </span>
-                  <span className="font-mono text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                  <span className="font-mono text-[10px] font-bold text-slate-600 dark:text-emerald-100/80">
                     {activeStudent.rollNo}
                   </span>
                 </div>
-                <p className="text-sm font-bold text-[#172347] dark:text-white truncate">
+                <p className="text-sm font-bold text-[#063a23] dark:text-white truncate">
                   {activeStudent.studentName}
                 </p>
                 <p className="text-[11px] font-medium text-slate-500 truncate">
@@ -162,7 +162,7 @@ export const ParentPortalPage: React.FC = () => {
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="w-full min-h-10 px-3 rounded-xl border border-[#1E9E6A] text-[#1E9E6A] hover:bg-[#E7F6EF] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full min-h-10 px-3 rounded-xl border border-[#059669] text-[#059669] hover:bg-[#f0faf5] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>Contact support</span>
@@ -171,11 +171,11 @@ export const ParentPortalPage: React.FC = () => {
         }
         topbarLeft={
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <h1 className="text-lg sm:text-xl font-bold text-[#172347] dark:text-white">
+            <h1 className="text-lg sm:text-xl font-bold text-[#063a23] dark:text-white">
               Parent Portal
             </h1>
             {activeStudent && (
-              <span className="px-3 py-1 rounded-full bg-[#FFF9EB] dark:bg-slate-800 border border-[#FDE8B0] dark:border-slate-700 text-xs font-bold text-[#172347] dark:text-[#FCD264]">
+              <span className="px-3 py-1 rounded-full bg-[#fff7ee] dark:bg-[#082419] border border-[#fed7aa] dark:border-emerald-800 text-xs font-bold text-[#063a23] dark:text-amber-300">
                 Accompanying: {activeStudent.studentName} ({activeStudent.rollNo})
               </span>
             )}
@@ -200,7 +200,7 @@ export const ParentPortalPage: React.FC = () => {
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 min-h-10 px-3.5 rounded-xl bg-[#1E9E6A] hover:bg-[#178256] text-white text-xs font-bold transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 min-h-10 px-3.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold transition-colors"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             <span>Support</span>

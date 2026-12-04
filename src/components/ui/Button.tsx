@@ -19,17 +19,18 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_CLASSES: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary:
-    'bg-[#172347] hover:bg-[#0F1B3D] text-white shadow-sm dark:bg-[#233568] dark:hover:bg-[#2c427f]',
-  navy: 'bg-[#172347] hover:bg-[#0F1B3D] text-white shadow-sm dark:bg-[#233568] dark:hover:bg-[#2c427f]',
-  amber: 'bg-[#FCD264] hover:bg-[#f6c443] text-[#172347] shadow-xs',
-  coral: 'bg-[#F26B3A] hover:bg-[#e15928] text-white shadow-sm',
-  green: 'bg-[#1E9E6A] hover:bg-[#178558] text-white shadow-sm',
-  accent: 'bg-[#F26B3A] hover:bg-[#e15928] text-white shadow-sm',
+    'bg-[#063a23] hover:bg-emerald-900 text-white shadow-sm dark:bg-emerald-600 dark:hover:bg-emerald-500',
+  navy: 'bg-[#063a23] hover:bg-emerald-900 text-white shadow-sm dark:bg-emerald-600 dark:hover:bg-emerald-500',
+  amber: 'bg-amber-400 hover:bg-amber-300 text-[#063a23] shadow-xs',
+  coral: 'bg-[#ea580c] hover:bg-[#c2410c] text-white shadow-sm',
+  green: 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm',
+  accent: 'bg-[#ea580c] hover:bg-[#c2410c] text-white shadow-sm',
   secondary:
-    'bg-[#EEF2F7] hover:bg-[#E2E8F0] text-[#172347] dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700',
+    'bg-[#f0faf5] hover:bg-emerald-100 text-[#0c462e] dark:bg-[#082419] dark:text-emerald-100 dark:hover:bg-emerald-950',
   outline:
-    'border border-[#E8EDF3] bg-white hover:bg-slate-50 text-[#172347] dark:border-slate-700 dark:bg-[#111c3a] dark:text-slate-100 dark:hover:bg-slate-800',
-  ghost: 'text-[#172347] hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800/70',
+    'border border-slate-200 bg-white hover:bg-[#f0faf5] text-[#0c462e] dark:border-emerald-800 dark:bg-[#071e15] dark:text-emerald-100 dark:hover:bg-emerald-950',
+  ghost:
+    'text-[#0c462e] hover:bg-[#f0faf5] dark:text-emerald-100 dark:hover:bg-emerald-950/70',
   danger: 'bg-red-600 hover:bg-red-700 text-white shadow-sm',
 };
 
@@ -54,7 +55,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F26B3A] disabled:opacity-50 disabled:cursor-not-allowed sm:whitespace-nowrap ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ea580c] disabled:opacity-50 disabled:cursor-not-allowed sm:whitespace-nowrap ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...props}
     >
       {loading && <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />}

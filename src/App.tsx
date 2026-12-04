@@ -81,101 +81,116 @@ export function App() {
           <AuthProvider>
             <ToastProvider>
               <BrowserRouter>
-                <Suspense fallback={<PageLoadingFallback />}>
-                  <Routes>
-                    <Route element={<PublicLayout />}>
-                      <Route path="/" element={<HomePage />} />
-                      <Route path="/notes" element={<NotesPage />} />
+                {/* Global subtle logo watermark across all pages */}
+                <div
+                  className="fixed inset-0 z-0 flex items-center justify-center pointer-events-none select-none overflow-hidden"
+                  aria-hidden="true"
+                >
+                  <img
+                    src="/media/d2_logo_icon-256.webp"
+                    alt=""
+                    width={256}
+                    height={256}
+                    className="w-60 sm:w-80 lg:w-[26rem] h-auto object-contain opacity-[0.06] dark:opacity-[0.05]"
+                  />
+                </div>
+                <div className="relative z-10 min-h-screen flex flex-col">
+                  <Suspense fallback={<PageLoadingFallback />}>
+                    <Routes>
+                      <Route element={<PublicLayout />}>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/notes" element={<NotesPage />} />
+                        <Route
+                          path="/courses/students"
+                          element={<AudienceCoursesPage audience="students" />}
+                        />
+                        <Route
+                          path="/courses/professionals"
+                          element={<AudienceCoursesPage audience="professionals" />}
+                        />
+                        <Route path="/courses" element={<CoursesPage />} />
+                        <Route path="/courses/:slug" element={<CourseDetailPage />} />
+                        <Route path="/programs" element={<ProgramsPage />} />
+                        <Route path="/resources" element={<ResourcesPage />} />
+                        <Route path="/about" element={<AboutPage />} />
+                        <Route path="/contact" element={<ContactPage />} />
+                        <Route path="/login" element={<LoginPage />} />
+                        <Route path="/register" element={<RegisterPage />} />
+                        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                        <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
+                        <Route path="*" element={<NotFoundPage />} />
+                      </Route>
+
                       <Route
-                        path="/courses/students"
-                        element={<AudienceCoursesPage audience="students" />}
+                        path="/admin"
+                        element={
+                          <ProtectedRoute allowedRoles={['admin']}>
+                            <Navigate to="/admin/dashboard" replace />
+                          </ProtectedRoute>
+                        }
                       />
                       <Route
-                        path="/courses/professionals"
-                        element={<AudienceCoursesPage audience="professionals" />}
+                        path="/admin/*"
+                        element={
+                          <ProtectedRoute allowedRoles={['admin']}>
+                            <AdminPortalPage />
+                          </ProtectedRoute>
+                        }
                       />
-                      <Route path="/courses" element={<CoursesPage />} />
-                      <Route path="/courses/:slug" element={<CourseDetailPage />} />
-                      <Route path="/programs" element={<ProgramsPage />} />
-                      <Route path="/resources" element={<ResourcesPage />} />
-                      <Route path="/about" element={<AboutPage />} />
-                      <Route path="/contact" element={<ContactPage />} />
-                      <Route path="/login" element={<LoginPage />} />
-                      <Route path="/register" element={<RegisterPage />} />
-                      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-                      <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
-                      <Route path="*" element={<NotFoundPage />} />
-                    </Route>
 
-                    <Route
-                      path="/admin"
-                      element={
-                        <ProtectedRoute allowedRoles={['admin']}>
-                          <Navigate to="/admin/dashboard" replace />
-                        </ProtectedRoute>
-                      }
-                    />
-                    <Route
-                      path="/admin/*"
-                      element={
-                        <ProtectedRoute allowedRoles={['admin']}>
-                          <AdminPortalPage />
-                        </ProtectedRoute>
-                      }
-                    />
+                      <Route
+                        path="/teacher"
+                        element={
+                          <ProtectedRoute allowedRoles={['teacher']}>
+                            <Navigate to="/teacher/dashboard" replace />
+                          </ProtectedRoute>
+                        }
+                      />
+                      <Route
+                        path="/teacher/*"
+                        element={
+                          <ProtectedRoute allowedRoles={['teacher']}>
+                            <TeacherPortalPage />
+                          </ProtectedRoute>
+                        }
+                      />
 
-                    <Route
-                      path="/teacher"
-                      element={
-                        <ProtectedRoute allowedRoles={['teacher']}>
-                          <Navigate to="/teacher/dashboard" replace />
-                        </ProtectedRoute>
-                      }
-                    />
-                    <Route
-                      path="/teacher/*"
-                      element={
-                        <ProtectedRoute allowedRoles={['teacher']}>
-                          <TeacherPortalPage />
-                        </ProtectedRoute>
-                      }
-                    />
+                      <Route
+                        path="/student"
+                        element={
+                          <ProtectedRoute allowedRoles={['student']}>
+                            <Navigate to="/student/dashboard" replace />
+                          </ProtectedRoute>
+                        }
+                      />
+                      <Route
+                        path="/student/*"
+                        element={
+                          <ProtectedRoute allowedRoles={['student']}>
+                            <StudentPortalPage />
+                          </ProtectedRoute>
+                        }
+                      />
 
-                    <Route
-                      path="/student"
-                      element={
-                        <ProtectedRoute allowedRoles={['student']}>
-                          <Navigate to="/student/dashboard" replace />
-                        </ProtectedRoute>
-                      }
-                    />
-                    <Route
-                      path="/student/*"
-                      element={
-                        <ProtectedRoute allowedRoles={['student']}>
-                          <StudentPortalPage />
-                        </ProtectedRoute>
-                      }
-                    />
-
-                    <Route
-                      path="/parent"
-                      element={
-                        <ProtectedRoute allowedRoles={['parent']}>
-                          <Navigate to="/parent/dashboard" replace />
-                        </ProtectedRoute>
-                      }
-                    />
-                    <Route
-                      path="/parent/*"
-                      element={
-                        <ProtectedRoute allowedRoles={['parent']}>
-                          <ParentPortalPage />
-                        </ProtectedRoute>
-                      }
-                    />
-                  </Routes>
-                </Suspense>
+                      <Route
+                        path="/parent"
+                        element={
+                          <ProtectedRoute allowedRoles={['parent']}>
+                            <Navigate to="/parent/dashboard" replace />
+                          </ProtectedRoute>
+                        }
+                      />
+                      <Route
+                        path="/parent/*"
+                        element={
+                          <ProtectedRoute allowedRoles={['parent']}>
+                            <ParentPortalPage />
+                          </ProtectedRoute>
+                        }
+                      />
+                    </Routes>
+                  </Suspense>
+                </div>
               </BrowserRouter>
             </ToastProvider>
           </AuthProvider>

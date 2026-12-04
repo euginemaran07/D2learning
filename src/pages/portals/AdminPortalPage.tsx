@@ -168,7 +168,7 @@ export const AdminPortalPage: React.FC = () => {
         variant="admin"
         groups={SIDEBAR_GROUPS}
         topbarLeft={
-          <div className="flex items-center gap-2 text-sm font-bold text-[#172347] dark:text-white">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#063a23] dark:text-white">
             <span className="text-slate-400 font-semibold">Admin Portal</span>
             <span className="text-slate-300">/</span>
             <span className="truncate">{pageTitle}</span>

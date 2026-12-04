@@ -107,10 +107,10 @@ export const StudentPortalPage: React.FC = () => {
         groups={STUDENT_GROUPS}
         sidebarHeaderExtra={
           user ? (
-            <div className="p-3 rounded-2xl bg-[#FFF9EB] dark:bg-slate-800/80 border border-[#FDE8B0] dark:border-slate-700 flex items-center gap-3">
+            <div className="p-3 rounded-2xl bg-[#fff7ee] dark:bg-[#082419] border border-[#fed7aa] dark:border-emerald-800 flex items-center gap-3">
               <Avatar initials={user.avatarInitials} size="sm" tone="amber" />
               <div className="min-w-0">
-                <p className="text-xs font-bold text-[#172347] dark:text-white truncate">
+                <p className="text-xs font-bold text-[#063a23] dark:text-white truncate">
                   {user.name}
                 </p>
                 <p className="text-[11px] font-semibold text-slate-500">Student Learner</p>
@@ -120,7 +120,7 @@ export const StudentPortalPage: React.FC = () => {
         }
         topbarLeft={
           <div>
-            <h1 className="text-lg sm:text-xl font-bold text-[#172347] dark:text-white truncate">
+            <h1 className="text-lg sm:text-xl font-bold text-[#063a23] dark:text-white truncate">
               Welcome, {firstName}! 👋
             </h1>
             <p className="text-xs font-medium text-slate-500">{subTitle}</p>

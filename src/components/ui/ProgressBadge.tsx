@@ -45,7 +45,7 @@ export const ProgressBadge: React.FC<ProgressBadgeProps> = ({
           strokeDashoffset={offset}
         />
       </svg>
-      <span className="absolute text-xs font-bold text-[#172347] dark:text-amber-300 tabular-nums">
+      <span className="absolute text-xs font-bold text-[#0c462e] dark:text-amber-300 tabular-nums">
         {completed}/{total}
       </span>
     </div>

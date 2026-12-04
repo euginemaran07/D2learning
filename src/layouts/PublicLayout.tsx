@@ -21,7 +21,6 @@ const CourseRegistrationDialog = lazy(() =>
 export interface PublicOutletContext {
   openCounseling: (defaultTrack?: string) => void;
   openRegistration: (defaultCourseId?: string, defaultLevel?: string) => void;
-  openIntro: () => void;
   openDirections: () => void;
   settings?: SiteSettingsDTO;
 }
@@ -52,13 +51,12 @@ export const PublicLayout: React.FC = () => {
       setRegLevel(level);
       setRegOpen(true);
     },
-    openIntro: () => setCounselingOpen(true),
     openDirections: () => setCounselingOpen(true),
     settings,
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1226] text-[#172347] dark:text-slate-100">
+    <div className="min-h-screen flex flex-col bg-transparent text-slate-900 dark:text-emerald-50">
       <Navbar
         onOpenSearch={() => setSearchOpen(true)}
         supportPhone={settings?.supportPhone}

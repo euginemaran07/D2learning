@@ -57,10 +57,10 @@ export const AudienceCoursesPage: React.FC<AudienceCoursesPageProps> = ({ audien
           <Badge tone={isStudents ? 'teal' : 'purple'}>
             {isStudents ? 'Foundations & Guided Tracks' : 'Career & System Architecture'}
           </Badge>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#172347] dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
             {title}
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm text-slate-600 dark:text-emerald-100/80">
             {isStudents
               ? 'Structured mentor-led cohorts and 1-on-1 foundation paths designed for school and college learners.'
               : 'Deep production systems, cloud architecture, and applied AI cohorts tailored for working engineers.'}
@@ -88,8 +88,8 @@ export const AudienceCoursesPage: React.FC<AudienceCoursesPageProps> = ({ audien
             onClick={() => setLevelFilter(lvl)}
             className={`px-4 py-2 rounded-full text-xs font-bold transition-colors ${
               levelFilter === lvl
-                ? 'bg-[#172347] text-white'
-                : 'bg-white dark:bg-[#111c3a] border border-[#E8EDF3] dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                ? 'bg-[#063a23] text-white dark:bg-emerald-600'
+                : 'bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 text-slate-600 dark:text-emerald-100 hover:border-[#063a23]'
             }`}
           >
             {lvl === 'ALL' ? 'All Levels' : lvl}

@@ -50,13 +50,13 @@ export const Dialog: React.FC<DialogProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`w-full ${maxWidthClass} max-h-[92dvh] sm:max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#111c3a] border border-[#E8EDF3] dark:border-slate-700 shadow-2xl overflow-hidden`}
+        className={`w-full ${maxWidthClass} max-h-[92dvh] sm:max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 shadow-2xl overflow-hidden`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#172347] text-white px-5 sm:px-6 py-4 flex items-start justify-between gap-3 shrink-0">
+        <div className="bg-[#063a23] text-white px-5 sm:px-6 py-4 flex items-start justify-between gap-3 shrink-0">
           <div className="min-w-0">
             {subtitle && (
-              <p className="text-xs font-semibold text-[#FCD264] mb-0.5">{subtitle}</p>
+              <p className="text-xs font-semibold text-amber-300 mb-0.5">{subtitle}</p>
             )}
             <h2 id={titleId} className="text-lg font-extrabold leading-snug">
               {title}
@@ -81,7 +81,7 @@ export const Dialog: React.FC<DialogProps> = ({
         </div>
 
         {footer && (
-          <div className="px-5 sm:px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[#F8FAFC] dark:bg-[#0F1B3D] border-t border-[#E8EDF3] dark:border-slate-700 shrink-0">
+          <div className="px-5 sm:px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[#f0faf5] dark:bg-[#04120c] border-t border-slate-200 dark:border-emerald-900 shrink-0">
             {footer}
           </div>
         )}

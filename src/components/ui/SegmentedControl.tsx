@@ -20,7 +20,7 @@ export function SegmentedControl<T extends string>({
 }: SegmentedControlProps<T>) {
   return (
     <div
-      className={`inline-flex items-center gap-1 p-1 rounded-full bg-[#F1F5F9] dark:bg-slate-800 border border-[#E8EDF3] dark:border-slate-700 ${className}`}
+      className={`inline-flex items-center gap-1 p-1 rounded-full bg-[#f0faf5] dark:bg-[#082419] border border-slate-200 dark:border-emerald-900 ${className}`}
     >
       {options.map((opt) => {
         const active = opt.value === value;
@@ -31,8 +31,8 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(opt.value)}
             className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors whitespace-nowrap ${
               active
-                ? 'bg-[#172347] text-white shadow-xs dark:bg-[#233568]'
-                : 'text-slate-600 dark:text-slate-300 hover:text-[#172347] dark:hover:text-white'
+                ? 'bg-[#063a23] text-white shadow-xs dark:bg-emerald-600'
+                : 'text-slate-600 dark:text-emerald-200 hover:text-[#0c462e] dark:hover:text-white'
             }`}
           >
             {opt.label}

@@ -26,15 +26,15 @@ export const AdminTrendsChart: React.FC<AdminTrendsChartProps> = ({ data }) => {
         <AreaChart data={data} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
           <defs>
             <linearGradient id="d2EnrGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#172347" stopOpacity={0.18} />
-              <stop offset="95%" stopColor="#172347" stopOpacity={0} />
+              <stop offset="5%" stopColor="#063a23" stopOpacity={0.18} />
+              <stop offset="95%" stopColor="#063a23" stopOpacity={0} />
             </linearGradient>
             <linearGradient id="d2RevGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#1E9E6A" stopOpacity={0.22} />
-              <stop offset="95%" stopColor="#1E9E6A" stopOpacity={0} />
+              <stop offset="5%" stopColor="#ea580c" stopOpacity={0.22} />
+              <stop offset="95%" stopColor="#ea580c" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#E8EDF3" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
           <XAxis
             dataKey="month"
             tick={{ fontSize: 11, fill: '#64748B', fontWeight: 600 }}
@@ -50,7 +50,7 @@ export const AdminTrendsChart: React.FC<AdminTrendsChartProps> = ({ data }) => {
           <YAxis
             yAxisId="right"
             orientation="right"
-            tick={{ fontSize: 11, fill: '#1E9E6A' }}
+            tick={{ fontSize: 11, fill: '#ea580c' }}
             axisLine={false}
             tickLine={false}
             tickFormatter={(v: number) => `₹${v >= 1000 ? `${Math.round(v / 1000)}k` : v}`}
@@ -58,8 +58,8 @@ export const AdminTrendsChart: React.FC<AdminTrendsChartProps> = ({ data }) => {
           <Tooltip
             contentStyle={{
               borderRadius: '14px',
-              border: '1px solid #E8EDF3',
-              boxShadow: '0 8px 24px rgba(23,35,71,0.08)',
+              border: '1px solid #e2e8f0',
+              boxShadow: '0 8px 24px rgba(6,58,35,0.08)',
               fontSize: '12px',
             }}
           />
@@ -68,7 +68,7 @@ export const AdminTrendsChart: React.FC<AdminTrendsChartProps> = ({ data }) => {
             type="monotone"
             dataKey="enrollments"
             name="Enrollments"
-            stroke="#172347"
+            stroke="#063a23"
             strokeWidth={2.5}
             fill="url(#d2EnrGrad)"
           />
@@ -77,7 +77,7 @@ export const AdminTrendsChart: React.FC<AdminTrendsChartProps> = ({ data }) => {
             type="monotone"
             dataKey="revenueInr"
             name="Revenue (₹)"
-            stroke="#1E9E6A"
+            stroke="#ea580c"
             strokeWidth={2.5}
             fill="url(#d2RevGrad)"
           />

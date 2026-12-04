@@ -95,7 +95,7 @@ export const TeacherStudentsSection: React.FC = () => {
       header: 'Student',
       render: (s) => (
         <div>
-          <p className="font-bold text-[#172347] dark:text-white">{s.studentName}</p>
+          <p className="font-bold text-[#063a23] dark:text-white">{s.studentName}</p>
           <p className="text-xs font-mono text-slate-500">{s.rollNo}</p>
         </div>
       ),
@@ -134,7 +134,7 @@ export const TeacherStudentsSection: React.FC = () => {
     <Card className="p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-[#172347] dark:text-white">
+          <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
             Assigned Students
           </h3>
           <p className="text-xs text-slate-500">
@@ -266,7 +266,7 @@ export const TeacherParentsSection: React.FC = () => {
   return (
     <Card className="p-6 space-y-4">
       <div>
-        <h3 className="text-lg font-bold text-[#172347] dark:text-white">
+        <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
           Guardians &amp; Linked Students
         </h3>
         <p className="text-xs text-slate-500">
@@ -287,15 +287,15 @@ export const TeacherParentsSection: React.FC = () => {
           {students.map((s) => (
             <div
               key={s.userId}
-              className="p-4 rounded-2xl border border-[#E8EDF3] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/50 space-y-1.5"
+              className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] space-y-1.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-bold text-[#172347] dark:text-white">
+                <p className="text-sm font-bold text-[#063a23] dark:text-white">
                   {s.studentName}
                 </p>
                 <Badge tone="slate">{s.rollNo}</Badge>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300">
+              <p className="text-xs text-slate-600 dark:text-emerald-100/80">
                 Course: <span className="font-semibold">{s.courseTitle || s.levelLabel}</span>
               </p>
               <p className="text-xs text-slate-500">
@@ -345,8 +345,8 @@ export const TeacherNoticesSection: React.FC = () => {
     <div className="space-y-6">
       <Card className="p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Megaphone className="w-4 h-4 text-[#F26B3A]" />
-          <h3 className="text-lg font-bold text-[#172347] dark:text-white">
+          <Megaphone className="w-4 h-4 text-[#ea580c]" />
+          <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
             Post Class Notice
           </h3>
         </div>
@@ -386,7 +386,7 @@ export const TeacherNoticesSection: React.FC = () => {
       </Card>
 
       <Card className="p-6 space-y-4">
-        <h3 className="text-base font-bold text-[#172347] dark:text-white">
+        <h3 className="text-base font-bold text-[#063a23] dark:text-white">
           Published Notices
         </h3>
         {isLoading ? (
@@ -402,15 +402,15 @@ export const TeacherNoticesSection: React.FC = () => {
             {notices.map((n) => (
               <div
                 key={n.id}
-                className="p-4 rounded-2xl border border-[#E8EDF3] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/50 space-y-1"
+                className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] space-y-1"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-bold text-[#172347] dark:text-white">{n.title}</p>
+                  <p className="text-sm font-bold text-[#063a23] dark:text-white">{n.title}</p>
                   <Badge tone={n.targetRole === 'all' ? 'amber' : 'slate'}>
                     {n.targetRole}
                   </Badge>
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300">{n.body}</p>
+                <p className="text-xs text-slate-600 dark:text-emerald-100/80">{n.body}</p>
                 <p className="text-[11px] text-slate-400">{formatDateShort(n.createdAt)}</p>
               </div>
             ))}
@@ -443,7 +443,7 @@ export const TeacherFeesReadOnlySection: React.FC = () => {
       header: 'Student',
       render: (i) => (
         <div>
-          <p className="font-bold text-[#172347] dark:text-white">{i.studentName}</p>
+          <p className="font-bold text-[#063a23] dark:text-white">{i.studentName}</p>
           <p className="text-xs text-slate-500">{i.courseTitle || i.description}</p>
         </div>
       ),
@@ -480,7 +480,7 @@ export const TeacherFeesReadOnlySection: React.FC = () => {
   return (
     <Card className="p-6 space-y-4">
       <div>
-        <h3 className="text-lg font-bold text-[#172347] dark:text-white">
+        <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
           Tuition &amp; Fee Status (Read-Only)
         </h3>
         <p className="text-xs text-slate-500">

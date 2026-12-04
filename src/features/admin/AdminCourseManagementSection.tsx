@@ -321,8 +321,8 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       header: 'PARENT & STUDENT / LEARNER',
       render: (r) => (
         <div>
-          <p className="font-bold text-[#172347] dark:text-white">{r.parentName}</p>
-          <p className="text-xs text-slate-600 dark:text-slate-300">
+          <p className="font-bold text-[#063a23] dark:text-white">{r.parentName}</p>
+          <p className="text-xs text-slate-600 dark:text-emerald-100/80">
             {CONTENT_CONFIG.studentPrefixLabel}: {r.studentName}
           </p>
           <p className="text-[11px] text-slate-400">
@@ -430,7 +430,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       header: 'CONTACT / LEARNER',
       render: (d) => (
         <div>
-          <p className="font-bold text-[#172347] dark:text-white">{d.fullName}</p>
+          <p className="font-bold text-[#063a23] dark:text-white">{d.fullName}</p>
           <p className="text-xs text-slate-500">
             {CONTENT_CONFIG.studentPrefixLabel}: {d.studentName ?? d.fullName} · {d.phone}
           </p>
@@ -499,7 +499,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       <Card className="p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <Badge tone="coral">Academy Content &amp; Leads Hub</Badge>
-          <h1 className="text-2xl font-bold text-[#172347] dark:text-white">
+          <h1 className="text-2xl font-bold text-[#063a23] dark:text-white">
             {CONTENT_CONFIG.courseManagementTitle}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
@@ -546,7 +546,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       {activeTab === 'DEMO_BOOKINGS' && (
         <Card className="p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-bold text-[#172347] dark:text-white">
+            <h2 className="text-lg font-bold text-[#063a23] dark:text-white">
               Demo Bookings &amp; Counseling Inquiries
             </h2>
             <a href="/api/v1/counseling/export">
@@ -633,7 +633,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       {activeTab === 'COURSES' && (
         <Card className="p-6 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h2 className="text-lg font-bold text-[#172347] dark:text-white">
+            <h2 className="text-lg font-bold text-[#063a23] dark:text-white">
               Active Course Curriculum
             </h2>
             <Button variant="navy" size="sm" onClick={() => openCourseForm()}>
@@ -665,8 +665,8 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                 onClick={() => setAudienceFilter(f.id)}
                 className={`px-4 py-1.5 rounded-full text-xs font-bold transition-colors ${
                   audienceFilter === f.id
-                    ? 'bg-[#172347] text-white'
-                    : 'bg-[#EEF2F7] dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                    ? 'bg-[#063a23] text-white'
+                    : 'bg-[#f0faf5] dark:bg-[#082419] text-slate-600 dark:text-emerald-100/80'
                 }`}
               >
                 {f.label}
@@ -678,7 +678,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
             {filteredCourses.map((c) => (
               <div
                 key={c.id}
-                className="rounded-3xl border border-[#E8EDF3] dark:border-slate-700 bg-white dark:bg-[#0F1B3D] p-5 sm:p-6 space-y-4 shadow-xs"
+                className="rounded-3xl border border-[#e2e8f0] dark:border-emerald-800 bg-white dark:bg-[#04120c] p-5 sm:p-6 space-y-4 shadow-xs"
               >
                 <div className="flex items-start justify-between gap-3 flex-wrap">
                   <div className="space-y-1.5 min-w-0">
@@ -688,13 +688,13 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                         {c.audience === 'professionals' ? 'Professionals' : 'Students'}
                       </Badge>
                     </div>
-                    <h3 className="text-lg font-bold text-[#172347] dark:text-white leading-snug">
+                    <h3 className="text-lg font-bold text-[#063a23] dark:text-white leading-snug">
                       {c.title}
                     </h3>
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="px-3 py-1 rounded-full bg-[#1E9E6A]/12 text-[#14744D] text-xs font-bold tabular-nums">
+                    <span className="px-3 py-1 rounded-full bg-[#059669]/12 text-[#065f46] text-xs font-bold tabular-nums">
                       {c.isFree
                         ? 'Free'
                         : `From ${formatCurrencyInr(c.priceInr)} ${c.priceUnit ?? '/ mo'}`}
@@ -703,7 +703,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                       type="button"
                       onClick={() => openCourseForm(c)}
                       aria-label={`Edit ${c.title}`}
-                      className="p-2 rounded-xl border border-[#E8EDF3] dark:border-slate-700 text-[#172347] dark:text-slate-200 hover:bg-[#F8FAFC]"
+                      className="p-2 rounded-xl border border-[#e2e8f0] dark:border-emerald-800 text-[#063a23] dark:text-emerald-100 hover:bg-[#f0faf5]"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                     </button>
@@ -711,7 +711,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                       type="button"
                       onClick={() => deleteCourseMutation.mutate(c.id)}
                       aria-label={`Delete ${c.title}`}
-                      className="p-2 rounded-xl border border-[#E8EDF3] dark:border-slate-700 text-red-600 hover:bg-red-50"
+                      className="p-2 rounded-xl border border-[#e2e8f0] dark:border-emerald-800 text-red-600 hover:bg-red-50"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -719,30 +719,30 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                 </div>
 
                 {/* Tinted Metadata Box */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#E8EDF3] dark:border-slate-700 p-3.5 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-2xl bg-[#f0faf5] dark:bg-[#082419]/60 border border-[#e2e8f0] dark:border-emerald-800 p-3.5 text-xs">
                   <div>
                     <p className="text-[10px] font-bold uppercase text-slate-400">
                       {CONTENT_CONFIG.targetAudienceLabel}
                     </p>
-                    <p className="font-bold text-[#172347] dark:text-white mt-0.5 truncate">
+                    <p className="font-bold text-[#063a23] dark:text-white mt-0.5 truncate">
                       {c.targetAudience ?? c.level}
                     </p>
                   </div>
                   <div>
                     <p className="text-[10px] font-bold uppercase text-slate-400">Duration</p>
-                    <p className="font-bold text-[#172347] dark:text-white mt-0.5">
+                    <p className="font-bold text-[#063a23] dark:text-white mt-0.5">
                       {c.durationLabel}
                     </p>
                   </div>
                   <div>
                     <p className="text-[10px] font-bold uppercase text-slate-400">Weekly</p>
-                    <p className="font-bold text-[#172347] dark:text-white mt-0.5 truncate">
+                    <p className="font-bold text-[#063a23] dark:text-white mt-0.5 truncate">
                       {c.weeklySchedule ?? '3 Sessions / Week'}
                     </p>
                   </div>
                   <div>
                     <p className="text-[10px] font-bold uppercase text-slate-400">Format</p>
-                    <p className="font-bold text-[#172347] dark:text-white mt-0.5 truncate">
+                    <p className="font-bold text-[#063a23] dark:text-white mt-0.5 truncate">
                       {c.formatLabel ?? '1-on-1 & Cohort'}
                     </p>
                   </div>
@@ -753,7 +753,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                       CURRICULUM TOPICS ({c.syllabus.length})
                     </p>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1E9E6A]">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#059669]">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {c.status === 'published' ? 'ACTIVE IN CATALOG' : 'DRAFT'}
                     </span>
@@ -762,7 +762,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                     {c.syllabus.map((t, i) => (
                       <span
                         key={`${c.id}-topic-${i}`}
-                        className="px-2.5 py-1 rounded-full bg-[#EEF2F7] dark:bg-slate-800 text-[11px] font-semibold text-[#172347] dark:text-slate-200"
+                        className="px-2.5 py-1 rounded-full bg-[#f0faf5] dark:bg-[#082419] text-[11px] font-semibold text-[#063a23] dark:text-emerald-100"
                       >
                         {t}
                       </span>
@@ -778,7 +778,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       {activeTab === 'DOCUMENTS' && (
         <Card className="p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-bold text-[#172347] dark:text-white">
+            <h2 className="text-lg font-bold text-[#063a23] dark:text-white">
               Documents &amp; Notes Hub
             </h2>
             <Button variant="amber" size="sm" onClick={onOpenUpload}>
@@ -797,7 +797,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
               {docs.map((doc) => (
                 <div
                   key={doc.id}
-                  className="rounded-2xl border border-[#E8EDF3] dark:border-slate-700 p-4 flex flex-col justify-between gap-3 bg-[#F8FAFC] dark:bg-slate-800/40"
+                  className="rounded-2xl border border-[#e2e8f0] dark:border-emerald-800 p-4 flex flex-col justify-between gap-3 bg-[#f0faf5] dark:bg-[#082419]/40"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -808,12 +808,12 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                         </Badge>
                       </div>
                       {doc.webViewOnly && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#F26B3A]">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#ea580c]">
                           <Lock className="w-3 h-3" /> Web View Only
                         </span>
                       )}
                     </div>
-                    <h3 className="text-sm font-bold text-[#172347] dark:text-white">
+                    <h3 className="text-sm font-bold text-[#063a23] dark:text-white">
                       {doc.title}
                     </h3>
                     <p className="text-xs text-slate-500">
@@ -822,7 +822,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E8EDF3] dark:border-slate-700">
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#e2e8f0] dark:border-emerald-800">
                     <Button size="sm" variant="outline" onClick={() => setViewDoc(doc)}>
                       <Eye className="w-3.5 h-3.5 text-[#9333EA]" />
                       <span>View in Web</span>
@@ -850,7 +850,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       {activeTab === 'TIMINGS' && (
         <Card className="p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-bold text-[#172347] dark:text-white">
+            <h2 className="text-lg font-bold text-[#063a23] dark:text-white">
               Class Timings &amp; Weekly Slots
             </h2>
             <Button variant="navy" size="sm" onClick={() => setTimingModalOpen(true)}>
@@ -867,7 +867,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                 header: 'DAY & TIME',
                 render: (t) => (
                   <div>
-                    <p className="font-bold text-[#172347] dark:text-white">{t.dayOfWeek}</p>
+                    <p className="font-bold text-[#063a23] dark:text-white">{t.dayOfWeek}</p>
                     <p className="text-xs text-slate-500">
                       {t.startTime} – {t.endTime}
                     </p>

@@ -74,19 +74,19 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 bg-[#F8FAFC] dark:bg-[#0B1226]">
+    <div className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 bg-transparent">
       <PageMeta
         title="Portal Login"
         description={`Sign in to your ${CONTENT_CONFIG.brandName} Admin, Teacher, Student, or Parent portal.`}
       />
 
-      <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#111c3a] border border-[#E8EDF3] dark:border-slate-700 shadow-xl overflow-hidden">
-        <div className="bg-[#172347] text-white p-6 sm:p-7 border-b-4 border-[#FCD264]">
-          <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-[#FCD264]/20 text-[#FCD264]">
+      <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 shadow-xl overflow-hidden">
+        <div className="bg-[#063a23] text-white p-6 sm:p-7 border-b-4 border-amber-400">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-amber-400/20 text-amber-300">
             {CONTENT_CONFIG.brandShort} Portals
           </span>
           <h1 className="text-2xl font-bold mt-2">Sign in to Your Account</h1>
-          <p className="text-xs text-slate-200/85 mt-1">
+          <p className="text-xs text-emerald-100/85 mt-1">
             Access your Admin, Educator, Student, or Parent portal dashboard.
           </p>
         </div>
@@ -141,13 +141,13 @@ export const LoginPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <Link
               to="/forgot-password"
-              className="inline-flex items-center min-h-10 sm:min-h-0 font-semibold text-[#172347] dark:text-[#FCD264] hover:underline"
+              className="inline-flex items-center min-h-10 sm:min-h-0 font-semibold text-[#0c462e] dark:text-amber-300 hover:underline"
             >
               Forgot password?
             </Link>
             <Link
               to="/register"
-              className="inline-flex items-center min-h-10 sm:min-h-0 font-bold text-[#F26B3A] hover:underline"
+              className="inline-flex items-center min-h-10 sm:min-h-0 font-bold text-[#c2410c] dark:text-orange-400 hover:underline"
             >
               Create student account
             </Link>
@@ -159,7 +159,7 @@ export const LoginPage: React.FC = () => {
           </Button>
 
           {import.meta.env.DEV && (
-            <div className="pt-4 border-t border-[#E8EDF3] dark:border-slate-700 space-y-2">
+            <div className="pt-4 border-t border-slate-200 dark:border-emerald-900 space-y-2">
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Development Quick Fill
               </p>
@@ -167,28 +167,28 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => fillDemo('admin@d2learning.in', 'ChangeMeAdmin123!')}
-                  className="min-h-10 px-2 py-1.5 rounded-xl bg-[#EEF2F7] dark:bg-slate-800 font-bold text-[#172347] dark:text-slate-100 hover:bg-[#FCD264]/40"
+                  className="min-h-10 px-2 py-1.5 rounded-xl bg-[#f0faf5] dark:bg-[#082419] font-bold text-[#0c462e] dark:text-emerald-100 hover:bg-amber-400/30"
                 >
                   Admin
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemo('arun.teacher@d2learning.in', 'Mentor@2026')}
-                  className="min-h-10 px-2 py-1.5 rounded-xl bg-[#EEF2F7] dark:bg-slate-800 font-bold text-[#172347] dark:text-slate-100 hover:bg-[#FCD264]/40"
+                  className="min-h-10 px-2 py-1.5 rounded-xl bg-[#f0faf5] dark:bg-[#082419] font-bold text-[#0c462e] dark:text-emerald-100 hover:bg-amber-400/30"
                 >
                   Teacher
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemo('rohan.student@d2learning.in', 'Student@2026')}
-                  className="min-h-10 px-2 py-1.5 rounded-xl bg-[#EEF2F7] dark:bg-slate-800 font-bold text-[#172347] dark:text-slate-100 hover:bg-[#FCD264]/40"
+                  className="min-h-10 px-2 py-1.5 rounded-xl bg-[#f0faf5] dark:bg-[#082419] font-bold text-[#0c462e] dark:text-emerald-100 hover:bg-amber-400/30"
                 >
                   Student
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemo('parent@d2learning.in', 'Parent@2026')}
-                  className="min-h-10 px-2 py-1.5 rounded-xl bg-[#EEF2F7] dark:bg-slate-800 font-bold text-[#172347] dark:text-slate-100 hover:bg-[#FCD264]/40"
+                  className="min-h-10 px-2 py-1.5 rounded-xl bg-[#f0faf5] dark:bg-[#082419] font-bold text-[#0c462e] dark:text-emerald-100 hover:bg-amber-400/30"
                 >
                   Parent
                 </button>

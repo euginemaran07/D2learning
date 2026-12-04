@@ -16,7 +16,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles, ch
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] p-6 sm:p-10 max-w-6xl mx-auto space-y-6">
+      <div className="min-h-screen bg-transparent p-6 sm:p-10 max-w-6xl mx-auto space-y-6">
         <Skeleton className="h-14 w-72" />
         <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
           <Skeleton className="h-32" />

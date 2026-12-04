@@ -163,10 +163,10 @@ export const TeacherPortalPage: React.FC = () => {
         groups={TEACHER_GROUPS}
         topbarLeft={
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#F26B3A]">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-[#ea580c]">
               ACADEMIC LEAD &amp; FACULTY
             </p>
-            <h1 className="text-lg sm:text-xl font-bold text-[#172347] dark:text-white truncate">
+            <h1 className="text-lg sm:text-xl font-bold text-[#063a23] dark:text-white truncate">
               {pageSubtitle}
             </h1>
           </div>

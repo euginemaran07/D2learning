@@ -105,7 +105,7 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
         className={`p-5 ${
           isDarkSidebar
             ? 'border-b border-white/10'
-            : 'border-b border-[#E8EDF3] dark:border-slate-800'
+            : 'border-b border-slate-200 dark:border-emerald-900'
         }`}
       >
         {isDarkSidebar ? (
@@ -117,12 +117,12 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
         )}
 
         {variant === 'teacher' && (
-          <p className="mt-3 text-[11px] font-bold uppercase tracking-widest text-[#FCD264]">
+          <p className="mt-3 text-[11px] font-bold uppercase tracking-widest text-amber-300">
             EDUCATOR PORTAL
           </p>
         )}
         {variant === 'parent' && (
-          <p className="mt-3 text-[11px] font-bold uppercase tracking-widest text-[#172347] dark:text-[#FCD264]">
+          <p className="mt-3 text-[11px] font-bold uppercase tracking-widest text-[#0c462e] dark:text-amber-300">
             PARENT PORTAL
           </p>
         )}
@@ -164,21 +164,21 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
                     if (variant === 'admin') {
                       return `w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all border-l-4 ${
                         active
-                          ? 'bg-[#223262] text-white border-[#FCD264] font-bold'
-                          : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
+                          ? 'bg-[#0c462e] text-white border-amber-400 font-bold'
+                          : 'border-transparent text-emerald-100/80 hover:bg-white/5 hover:text-white'
                       }`;
                     }
                     if (variant === 'teacher') {
                       return `w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                         active
-                          ? 'bg-[#FCD264] text-[#172347] shadow-xs'
-                          : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                          ? 'bg-amber-400 text-[#063a23] shadow-xs'
+                          : 'text-emerald-100/80 hover:bg-white/5 hover:text-white'
                       }`;
                     }
                     return `w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                       active
-                        ? 'bg-[#172347] text-white shadow-xs'
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-[#F8FAFC] dark:hover:bg-slate-800 hover:text-[#172347]'
+                        ? 'bg-[#063a23] text-white shadow-xs dark:bg-emerald-600'
+                        : 'text-slate-600 dark:text-emerald-100/80 hover:bg-[#f0faf5] dark:hover:bg-[#082419] hover:text-[#0c462e]'
                     }`;
                   }}
                 >
@@ -195,9 +195,9 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
                         <span
                           className={`shrink-0 ${
                             variant === 'admin' && active
-                              ? 'text-[#FCD264]'
+                              ? 'text-amber-300'
                               : variant === 'teacher' && active
-                                ? 'text-[#172347]'
+                                ? 'text-[#063a23]'
                                 : ''
                           }`}
                         >
@@ -217,8 +217,8 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
       <div
         className={`p-4 pb-[max(1rem,env(safe-area-inset-bottom))] ${
           isDarkSidebar
-            ? 'border-t border-white/10 text-slate-400'
-            : 'border-t border-[#E8EDF3] dark:border-slate-800'
+            ? 'border-t border-white/10 text-emerald-200/70'
+            : 'border-t border-slate-200 dark:border-emerald-900'
         }`}
       >
         {variant === 'student' || variant === 'parent' ? (
@@ -238,13 +238,13 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F8FAFC] dark:bg-[#0B1226] text-[#172347] dark:text-slate-100">
+    <div className="min-h-screen flex bg-transparent text-slate-900 dark:text-emerald-50">
       {/* Desktop Sidebar */}
       <aside
         className={`hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 sticky top-0 h-screen ${
           isDarkSidebar
-            ? 'bg-[#172347] text-white'
-            : 'bg-white dark:bg-[#111c3a] border-r border-[#E8EDF3] dark:border-slate-800'
+            ? 'bg-[#063a23] dark:bg-[#04120c] text-white'
+            : 'bg-white/95 dark:bg-[#071e15]/95 border-r border-slate-200 dark:border-emerald-900'
         }`}
       >
         {renderNavContent()}
@@ -253,15 +253,15 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-50 flex bg-[#0F1B3D]/55 backdrop-blur-xs"
+          className="lg:hidden fixed inset-0 z-50 flex bg-[#04120c]/60 backdrop-blur-xs"
           onClick={() => setMobileOpen(false)}
           role="presentation"
         >
           <aside
             className={`w-72 max-w-[85vw] h-[100dvh] shadow-2xl flex flex-col ${
               isDarkSidebar
-                ? 'bg-[#172347] text-white'
-                : 'bg-white dark:bg-[#111c3a] text-[#172347] dark:text-white'
+                ? 'bg-[#063a23] dark:bg-[#04120c] text-white'
+                : 'bg-white dark:bg-[#071e15] text-slate-900 dark:text-white'
             }`}
             onClick={(e) => e.stopPropagation()}
           >
@@ -282,14 +282,14 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#111c3a]/95 backdrop-blur-md border-b border-[#E8EDF3] dark:border-slate-800 px-4 sm:px-6 lg:px-8 py-3.5">
+        <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#071e15]/95 backdrop-blur-md border-b border-slate-200 dark:border-emerald-900 px-4 sm:px-6 lg:px-8 py-3.5">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open portal navigation"
-                className="lg:hidden w-10 h-10 rounded-xl border border-[#E8EDF3] dark:border-slate-700 flex items-center justify-center text-[#172347] dark:text-white shrink-0"
+                className="lg:hidden w-10 h-10 rounded-xl border border-slate-200 dark:border-emerald-800 flex items-center justify-center text-[#0c462e] dark:text-white shrink-0"
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -303,7 +303,7 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
                 type="button"
                 onClick={toggleTheme}
                 aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                className="w-10 h-10 rounded-xl border border-[#E8EDF3] dark:border-slate-700 flex items-center justify-center text-[#172347] dark:text-slate-200 hover:bg-[#F8FAFC] dark:hover:bg-slate-800"
+                className="w-10 h-10 rounded-xl border border-slate-200 dark:border-emerald-800 flex items-center justify-center text-[#0c462e] dark:text-emerald-200 hover:bg-[#f0faf5] dark:hover:bg-[#082419]"
               >
                 {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
@@ -314,25 +314,25 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
                   type="button"
                   onClick={() => setBellOpen((o) => !o)}
                   aria-label="Toggle notifications"
-                  className="relative w-10 h-10 rounded-xl border border-[#E8EDF3] dark:border-slate-700 flex items-center justify-center text-[#172347] dark:text-slate-200 hover:bg-[#F8FAFC] dark:hover:bg-slate-800"
+                  className="relative w-10 h-10 rounded-xl border border-slate-200 dark:border-emerald-800 flex items-center justify-center text-[#0c462e] dark:text-emerald-200 hover:bg-[#f0faf5] dark:hover:bg-[#082419]"
                 >
                   <Bell className="w-4 h-4" />
                   {unread > 0 && (
-                    <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#F26B3A]" />
+                    <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#ea580c]" />
                   )}
                 </button>
 
                 {bellOpen && (
-                  <div className="absolute right-0 mt-2 w-80 max-w-[90vw] rounded-2xl border border-[#E8EDF3] dark:border-slate-700 bg-white dark:bg-[#111c3a] shadow-xl p-3 space-y-2 z-50">
+                  <div className="absolute right-0 mt-2 w-80 max-w-[90vw] rounded-2xl border border-slate-200 dark:border-emerald-800 bg-white dark:bg-[#071e15] shadow-xl p-3 space-y-2 z-50">
                     <div className="flex items-center justify-between px-1">
-                      <span className="text-xs font-bold text-[#172347] dark:text-white">
+                      <span className="text-xs font-bold text-[#0c462e] dark:text-white">
                         Notifications ({unread} unread)
                       </span>
                       {unread > 0 && (
                         <button
                           type="button"
                           onClick={() => markAllMutation.mutate()}
-                          className="text-[11px] font-bold text-[#F26B3A] hover:underline"
+                          className="text-[11px] font-bold text-[#c2410c] dark:text-orange-400 hover:underline"
                         >
                           Mark all read
                         </button>
@@ -355,8 +355,8 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
                             }}
                             className={`w-full text-left p-2.5 rounded-xl text-xs transition-colors ${
                               n.isRead
-                                ? 'bg-[#F8FAFC] dark:bg-slate-800/40 text-slate-600'
-                                : 'bg-[#EEF2F7] dark:bg-slate-800 text-[#172347] dark:text-white font-semibold'
+                                ? 'bg-slate-50 dark:bg-[#082419]/50 text-slate-600 dark:text-emerald-200/70'
+                                : 'bg-[#f0faf5] dark:bg-[#082419] text-[#0c462e] dark:text-white font-semibold'
                             }`}
                           >
                             <p className="font-bold">{n.title}</p>
@@ -374,7 +374,7 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
               {(variant === 'admin' || variant === 'teacher') && user && (
                 <div className="flex items-center gap-2.5 pl-1">
                   <div className="hidden sm:block text-right">
-                    <p className="text-xs font-bold text-[#172347] dark:text-white leading-tight">
+                    <p className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
                       {user.name}
                     </p>
                     {variant === 'admin' ? (
@@ -382,7 +382,7 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
                         SUPER_ADMIN
                       </p>
                     ) : (
-                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#1E9E6A]/15 text-[#14744D] text-[10px] font-bold">
+                      <span className="inline-block px-2 py-0.5 rounded-full bg-emerald-100 text-[#065f46] dark:bg-emerald-900/60 dark:text-emerald-200 text-[10px] font-bold">
                         Lead Trainer
                       </span>
                     )}
@@ -396,7 +396,7 @@ export const ReferencePortalShell: React.FC<ReferencePortalShellProps> = ({
                     type="button"
                     onClick={handleLogout}
                     aria-label="Logout"
-                    className="min-h-10 px-3 py-1.5 rounded-xl border border-[#E8EDF3] dark:border-slate-700 text-xs font-bold text-[#172347] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5"
+                    className="min-h-10 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-emerald-800 text-xs font-bold text-[#0c462e] dark:text-emerald-100 hover:bg-[#f0faf5] dark:hover:bg-[#082419] inline-flex items-center gap-1.5"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Logout</span>

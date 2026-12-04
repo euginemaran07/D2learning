@@ -244,7 +244,7 @@ export const AdminRosterSection: React.FC<AdminRosterSectionProps> = ({ roleView
     <div className="space-y-6">
       <Card className="p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#172347] dark:text-white">
+          <h1 className="text-2xl font-bold text-[#063a23] dark:text-white">
             {titleMap[roleView]}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -290,10 +290,10 @@ export const AdminRosterSection: React.FC<AdminRosterSectionProps> = ({ roleView
                   <div className="flex items-center gap-3">
                     <Avatar initials={u.avatarInitials} size="sm" tone="navy" />
                     <div>
-                      <p className="font-bold text-[#172347] dark:text-white">{u.name}</p>
+                      <p className="font-bold text-[#063a23] dark:text-white">{u.name}</p>
                       <p className="text-xs text-slate-500">{u.email}</p>
                       {roleView === 'student' && prof?.rollNo && (
-                        <p className="text-[11px] font-mono text-[#1A8CB0]">{prof.rollNo}</p>
+                        <p className="text-[11px] font-mono text-[#0f766e]">{prof.rollNo}</p>
                       )}
                     </div>
                   </div>
@@ -308,7 +308,7 @@ export const AdminRosterSection: React.FC<AdminRosterSectionProps> = ({ roleView
                   const prof = profilesMap.get(u.id);
                   return (
                     <div className="text-xs">
-                      <p className="font-semibold text-[#172347] dark:text-slate-200">
+                      <p className="font-semibold text-[#063a23] dark:text-emerald-100">
                         {prof?.levelLabel ?? 'Level 1'} · {prof?.teacherName ?? 'Unassigned'}
                       </p>
                       <p className="text-slate-500">
@@ -376,7 +376,7 @@ export const AdminRosterSection: React.FC<AdminRosterSectionProps> = ({ roleView
       {roleView === 'parent' && (
         <Card className="p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-lg font-bold text-[#172347] dark:text-white">
+            <h2 className="text-lg font-bold text-[#063a23] dark:text-white">
               Parent–Student Links
             </h2>
             <Button size="sm" variant="navy" onClick={() => setLinkOpen(true)}>
@@ -393,7 +393,7 @@ export const AdminRosterSection: React.FC<AdminRosterSectionProps> = ({ roleView
                 header: 'PARENT',
                 render: (l) => (
                   <div>
-                    <p className="font-bold text-[#172347] dark:text-white">{l.parentName}</p>
+                    <p className="font-bold text-[#063a23] dark:text-white">{l.parentName}</p>
                     <p className="text-xs text-slate-500">{l.parentEmail}</p>
                   </div>
                 ),
@@ -403,8 +403,8 @@ export const AdminRosterSection: React.FC<AdminRosterSectionProps> = ({ roleView
                 header: 'LINKED STUDENT',
                 render: (l) => (
                   <div>
-                    <p className="font-bold text-[#172347] dark:text-white">{l.studentName}</p>
-                    <p className="text-xs font-mono text-[#1A8CB0]">
+                    <p className="font-bold text-[#063a23] dark:text-white">{l.studentName}</p>
+                    <p className="text-xs font-mono text-[#0f766e]">
                       {l.rollNo ?? l.studentEmail}
                     </p>
                   </div>

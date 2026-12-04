@@ -51,7 +51,7 @@ export const TeacherOverviewSection: React.FC<TeacherOverviewSectionProps> = ({
       {/* Header Banner Card (Screenshot 8) */}
       <Card className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-[#172347] dark:text-white">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#063a23] dark:text-white">
             Teacher Workspace &amp; Schedule
           </h2>
           <p className="text-sm font-medium text-slate-500 mt-1">
@@ -79,61 +79,61 @@ export const TeacherOverviewSection: React.FC<TeacherOverviewSectionProps> = ({
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div className="rounded-3xl bg-white dark:bg-[#111c3a] border border-[#E8EDF3] dark:border-slate-800 border-l-4 border-l-[#1A8CB0] p-5 shadow-xs">
+          <div className="rounded-3xl bg-white dark:bg-[#071e15] border border-[#e2e8f0] dark:border-emerald-900 border-l-4 border-l-[#0f766e] p-5 shadow-xs">
             <div className="flex items-start justify-between">
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Active Students
               </p>
-              <span className="w-9 h-9 rounded-xl bg-[#EEF2F7] dark:bg-slate-800 flex items-center justify-center text-[#1A8CB0]">
+              <span className="w-9 h-9 rounded-xl bg-[#f0faf5] dark:bg-[#082419] flex items-center justify-center text-[#0f766e]">
                 <Users className="w-4 h-4" />
               </span>
             </div>
-            <p className="text-3xl font-bold text-[#172347] dark:text-white mt-2">
+            <p className="text-3xl font-bold text-[#063a23] dark:text-white mt-2">
               {overview.kpis.activeStudents}
             </p>
             <p className="text-xs text-slate-500 mt-1">Assigned roster learners</p>
           </div>
 
-          <div className="rounded-3xl bg-white dark:bg-[#111c3a] border border-[#E8EDF3] dark:border-slate-800 border-l-4 border-l-[#172347] p-5 shadow-xs">
+          <div className="rounded-3xl bg-white dark:bg-[#071e15] border border-[#e2e8f0] dark:border-emerald-900 border-l-4 border-l-[#063a23] p-5 shadow-xs">
             <div className="flex items-start justify-between">
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Live Batches
               </p>
-              <span className="w-9 h-9 rounded-xl bg-[#EEF2F7] dark:bg-slate-800 flex items-center justify-center text-[#172347] dark:text-white">
+              <span className="w-9 h-9 rounded-xl bg-[#f0faf5] dark:bg-[#082419] flex items-center justify-center text-[#063a23] dark:text-white">
                 <CalendarClock className="w-4 h-4" />
               </span>
             </div>
-            <p className="text-3xl font-bold text-[#172347] dark:text-white mt-2">
+            <p className="text-3xl font-bold text-[#063a23] dark:text-white mt-2">
               {overview.kpis.liveBatches}
             </p>
             <p className="text-xs text-slate-500 mt-1">Scheduled upcoming sessions</p>
           </div>
 
-          <div className="rounded-3xl bg-white dark:bg-[#111c3a] border border-[#E8EDF3] dark:border-slate-800 border-l-4 border-l-[#FCD264] p-5 shadow-xs">
+          <div className="rounded-3xl bg-white dark:bg-[#071e15] border border-[#e2e8f0] dark:border-emerald-900 border-l-4 border-l-[#fbbf24] p-5 shadow-xs">
             <div className="flex items-start justify-between">
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 {CONTENT_CONFIG.teacherModulesKpiLabel}
               </p>
-              <span className="w-9 h-9 rounded-xl bg-[#FFF6DF] dark:bg-amber-950/50 flex items-center justify-center text-[#9B6B00]">
+              <span className="w-9 h-9 rounded-xl bg-[#fff7ee] dark:bg-amber-950/50 flex items-center justify-center text-[#c2410c]">
                 <BookOpen className="w-4 h-4" />
               </span>
             </div>
-            <p className="text-3xl font-bold text-[#172347] dark:text-white mt-2">
+            <p className="text-3xl font-bold text-[#063a23] dark:text-white mt-2">
               {overview.kpis.courseModules}
             </p>
             <p className="text-xs text-slate-500 mt-1">Active curriculum units</p>
           </div>
 
-          <div className="rounded-3xl bg-white dark:bg-[#111c3a] border border-[#E8EDF3] dark:border-slate-800 border-l-4 border-l-[#1E9E6A] p-5 shadow-xs">
+          <div className="rounded-3xl bg-white dark:bg-[#071e15] border border-[#e2e8f0] dark:border-emerald-900 border-l-4 border-l-[#059669] p-5 shadow-xs">
             <div className="flex items-start justify-between">
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Attendance Rate
               </p>
-              <span className="w-9 h-9 rounded-xl bg-[#E7F6EF] dark:bg-emerald-950/50 flex items-center justify-center text-[#1E9E6A]">
+              <span className="w-9 h-9 rounded-xl bg-[#f0faf5] dark:bg-emerald-950/50 flex items-center justify-center text-[#059669]">
                 <CheckCircle2 className="w-4 h-4" />
               </span>
             </div>
-            <p className="text-3xl font-bold text-[#172347] dark:text-white mt-2">
+            <p className="text-3xl font-bold text-[#063a23] dark:text-white mt-2">
               {overview.kpis.attendanceRatePercent}%
             </p>
             <p className="text-xs text-slate-500 mt-1">Across marked sessions</p>
@@ -145,14 +145,14 @@ export const TeacherOverviewSection: React.FC<TeacherOverviewSectionProps> = ({
       <Card className="p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h3 className="text-lg font-bold text-[#172347] dark:text-white">
+            <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
               Today&apos;s Live Classrooms
             </h3>
             <Badge tone="green">Live Interactive</Badge>
           </div>
           <Link
             to="/teacher/classes"
-            className="text-xs font-bold text-[#172347] dark:text-[#FCD264] hover:underline inline-flex items-center gap-1"
+            className="text-xs font-bold text-[#063a23] dark:text-amber-300 hover:underline inline-flex items-center gap-1"
           >
             <span>Manage Classes</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -176,11 +176,11 @@ export const TeacherOverviewSection: React.FC<TeacherOverviewSectionProps> = ({
             {overview.todaysClasses.map((cls) => (
               <div
                 key={cls.id}
-                className="p-4 rounded-2xl border border-[#E8EDF3] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="min-w-0 space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="text-sm font-bold text-[#172347] dark:text-white">
+                    <p className="text-sm font-bold text-[#063a23] dark:text-white">
                       {cls.title}
                     </p>
                     <Badge tone="teal">{cls.courseTitle}</Badge>
@@ -196,7 +196,7 @@ export const TeacherOverviewSection: React.FC<TeacherOverviewSectionProps> = ({
                       href={cls.meetingUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="min-h-10 px-4 rounded-xl bg-[#172347] text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-[#0F1B3D]"
+                      className="min-h-10 px-4 rounded-xl bg-[#063a23] text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-[#04120c]"
                     >
                       <Video className="w-3.5 h-3.5" />
                       <span>Open Classroom</span>
@@ -215,14 +215,14 @@ export const TeacherOverviewSection: React.FC<TeacherOverviewSectionProps> = ({
         <Card className="p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Megaphone className="w-4 h-4 text-[#F26B3A]" />
-              <h3 className="text-base font-bold text-[#172347] dark:text-white">
+              <Megaphone className="w-4 h-4 text-[#ea580c]" />
+              <h3 className="text-base font-bold text-[#063a23] dark:text-white">
                 Academy &amp; Student Notices
               </h3>
             </div>
             <Link
               to="/teacher/notices"
-              className="text-xs font-bold text-[#172347] dark:text-[#FCD264] hover:underline inline-flex items-center gap-1"
+              className="text-xs font-bold text-[#063a23] dark:text-amber-300 hover:underline inline-flex items-center gap-1"
             >
               <span>Manage Notices</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -240,17 +240,17 @@ export const TeacherOverviewSection: React.FC<TeacherOverviewSectionProps> = ({
               {overview.notices.slice(0, 4).map((n) => (
                 <div
                   key={n.id}
-                  className="p-3.5 rounded-2xl border border-[#E8EDF3] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/50 space-y-1"
+                  className="p-3.5 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-[#172347] dark:text-white truncate">
+                    <p className="text-sm font-bold text-[#063a23] dark:text-white truncate">
                       {n.title}
                     </p>
                     <Badge tone={n.targetRole === 'all' ? 'amber' : 'slate'}>
                       {n.targetRole}
                     </Badge>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
+                  <p className="text-xs text-slate-600 dark:text-emerald-100/80 line-clamp-2">
                     {n.body}
                   </p>
                   <p className="text-[11px] text-slate-400">{formatDateShort(n.createdAt)}</p>
@@ -265,13 +265,13 @@ export const TeacherOverviewSection: React.FC<TeacherOverviewSectionProps> = ({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <FileText className="w-4 h-4 text-[#9333EA]" />
-              <h3 className="text-base font-bold text-[#172347] dark:text-white">
+              <h3 className="text-base font-bold text-[#063a23] dark:text-white">
                 Teaching Documents
               </h3>
             </div>
             <Link
               to="/teacher/documents"
-              className="text-xs font-bold text-[#172347] dark:text-[#FCD264] hover:underline inline-flex items-center gap-1"
+              className="text-xs font-bold text-[#063a23] dark:text-amber-300 hover:underline inline-flex items-center gap-1"
             >
               <span>Documents Hub</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -294,17 +294,17 @@ export const TeacherOverviewSection: React.FC<TeacherOverviewSectionProps> = ({
               {overview.documents.slice(0, 4).map((doc) => (
                 <div
                   key={doc.id}
-                  className="p-3.5 rounded-2xl border border-[#E8EDF3] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/50 space-y-2.5"
+                  className="p-3.5 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] space-y-2.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-[#172347] dark:text-white truncate">
+                      <p className="text-sm font-bold text-[#063a23] dark:text-white truncate">
                         {doc.title}
                       </p>
                       <div className="flex items-center gap-1.5 flex-wrap mt-1">
                         <Badge tone="purple">{doc.docType}</Badge>
                         {doc.webViewOnly && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-50 text-[#F26B3A] border border-orange-200 text-[10px] font-bold">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-50 text-[#ea580c] border border-orange-200 text-[10px] font-bold">
                             <Lock className="w-2.5 h-2.5" />
                             <span>Web View Only</span>
                           </span>
