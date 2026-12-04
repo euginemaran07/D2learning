@@ -1,136 +1,236 @@
-import React from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import React, { useState } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import {
-  Bell,
-  BookOpen,
   CalendarClock,
+  CalendarDays,
+  CalendarPlus,
+  CheckSquare,
   ClipboardList,
-  FileCheck,
+  FolderOpen,
+  GraduationCap,
+  IndianRupee,
   LayoutDashboard,
+  Megaphone,
+  ShieldCheck,
+  UserCheck,
   UserCog,
 } from 'lucide-react';
-import type { AnnouncementDTO } from '@shared/types/domain';
+import type { DocumentDTO } from '@shared/types/domain';
 import { PageMeta } from '../../components/PageMeta';
-import { Badge } from '../../components/ui/Badge';
-import { PortalLayout, type PortalNavItem } from '../../layouts/PortalLayout';
-import { api } from '../../lib/api';
-import { formatDateShort } from '../../lib/format';
-import { NotificationsPanel } from '../../features/portal/NotificationsPanel';
+import { SecureDocumentModal } from '../../components/SecureDocumentModal';
+import { Button } from '../../components/ui/Button';
 import { ProfileSecurityPanel } from '../../features/portal/ProfileSecurityPanel';
-import { StatCard } from '../../features/portal/StatCard';
-import { TeacherCoursesTab } from '../../features/teacher/TeacherCoursesTab';
+import { SendDocumentModal } from '../../features/portal/SendDocumentModal';
+import { UploadDocumentModal } from '../../features/portal/UploadDocumentModal';
+import { ScheduleClassModal } from '../../features/teacher/ScheduleClassModal';
 import {
-  TeacherAssignmentsTab,
-  TeacherCounselingTab,
-} from '../../features/teacher/TeacherWorkTab';
+  TeacherAssignmentsSection,
+  TeacherAttendanceSection,
+  TeacherClassesSection,
+  TeacherDocumentsSection,
+  TeacherRegistrationsSection,
+  TeacherTimingsSection,
+} from '../../features/teacher/TeacherAcademicSections';
+import { TeacherOverviewSection } from '../../features/teacher/TeacherOverviewSection';
+import {
+  TeacherFeesReadOnlySection,
+  TeacherNoticesSection,
+  TeacherParentsSection,
+  TeacherStudentsSection,
+} from '../../features/teacher/TeacherPeopleSections';
+import {
+  ReferencePortalShell,
+  type SidebarNavGroup,
+} from '../../layouts/ReferencePortalShell';
 
-interface TeacherStatsDTO {
-  coursesCount: number;
-  upcomingSessionsCount: number;
-  pendingSubmissions: number;
-  assignedCounseling: number;
-}
-
-const TEACHER_TABS: PortalNavItem[] = [
-  { id: 'overview', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'courses', label: 'My Courses & Attendance', icon: BookOpen },
-  { id: 'assignments', label: 'Assignments & Grading', icon: ClipboardList },
-  { id: 'counseling', label: 'Mentoring & Counseling', icon: CalendarClock },
-  { id: 'notifications', label: 'Notifications', icon: Bell },
-  { id: 'profile', label: 'Profile & Availability', icon: UserCog },
+const TEACHER_GROUPS: SidebarNavGroup[] = [
+  {
+    heading: 'WORKSPACE',
+    items: [
+      {
+        to: '/teacher/dashboard',
+        label: 'Dashboard',
+        icon: <LayoutDashboard className="w-4 h-4" />,
+        end: true,
+      },
+      {
+        to: '/teacher/registrations',
+        label: 'Course Registrations',
+        icon: <UserCheck className="w-4 h-4" />,
+      },
+      {
+        to: '/teacher/demos',
+        label: 'Demo Bookings',
+        icon: <ClipboardList className="w-4 h-4" />,
+      },
+      {
+        to: '/teacher/classes',
+        label: 'Classes & Live Sessions',
+        icon: <CalendarDays className="w-4 h-4" />,
+      },
+      {
+        to: '/teacher/timings',
+        label: 'Class Timings & Slots',
+        icon: <CalendarClock className="w-4 h-4" />,
+      },
+    ],
+  },
+  {
+    heading: 'MATERIALS & EVALUATION',
+    items: [
+      {
+        to: '/teacher/documents',
+        label: 'Teaching Documents',
+        icon: <FolderOpen className="w-4 h-4" />,
+      },
+      {
+        to: '/teacher/assignments',
+        label: 'Homework & Grading',
+        icon: <ClipboardList className="w-4 h-4" />,
+      },
+      {
+        to: '/teacher/attendance',
+        label: 'Attendance',
+        icon: <CheckSquare className="w-4 h-4" />,
+      },
+    ],
+  },
+  {
+    heading: 'STUDENTS & UPDATES',
+    items: [
+      {
+        to: '/teacher/students',
+        label: 'Students Roster',
+        icon: <GraduationCap className="w-4 h-4" />,
+      },
+      {
+        to: '/teacher/parents',
+        label: 'Parents',
+        icon: <ShieldCheck className="w-4 h-4" />,
+      },
+      {
+        to: '/teacher/notices',
+        label: 'Notices',
+        icon: <Megaphone className="w-4 h-4" />,
+      },
+      {
+        to: '/teacher/fees',
+        label: 'Tuition (Read-Only)',
+        icon: <IndianRupee className="w-4 h-4" />,
+      },
+      {
+        to: '/teacher/profile',
+        label: 'Profile & Security',
+        icon: <UserCog className="w-4 h-4" />,
+      },
+    ],
+  },
 ];
 
+function pageSubtitleForTeacherPath(pathname: string): string {
+  if (pathname.includes('/registrations')) return 'Course Registrations';
+  if (pathname.includes('/demos')) return 'Demo Bookings';
+  if (pathname.includes('/classes')) return 'Classes & Live Sessions';
+  if (pathname.includes('/timings')) return 'Class Timings & Slots';
+  if (pathname.includes('/documents')) return 'Teaching Documents Hub';
+  if (pathname.includes('/assignments')) return 'Homework & Grading';
+  if (pathname.includes('/attendance')) return 'Session Attendance';
+  if (pathname.includes('/students')) return 'Assigned Students Roster';
+  if (pathname.includes('/parents')) return 'Guardians & Linked Students';
+  if (pathname.includes('/notices')) return 'Academy & Student Notices';
+  if (pathname.includes('/fees')) return 'Tuition Status (Read-Only)';
+  if (pathname.includes('/profile')) return 'Profile & Security';
+  return 'Faculty Management Console';
+}
+
 export const TeacherPortalPage: React.FC = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const activeTab = searchParams.get('tab') ?? 'overview';
+  const location = useLocation();
+  const [scheduleOpen, setScheduleOpen] = useState(false);
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [sendDoc, setSendDoc] = useState<DocumentDTO | null>(null);
+  const [viewDoc, setViewDoc] = useState<DocumentDTO | null>(null);
 
-  const { data: statsData } = useQuery({
-    queryKey: ['teacher-stats'],
-    queryFn: () => api.get<{ data: TeacherStatsDTO }>('/teacher/stats'),
-  });
-
-  const { data: announcementsData } = useQuery({
-    queryKey: ['teacher-announcements'],
-    queryFn: () => api.get<{ data: AnnouncementDTO[] }>('/announcements'),
-  });
-
-  const currentNav = TEACHER_TABS.find((t) => t.id === activeTab) ?? TEACHER_TABS[0]!;
-  const stats = statsData?.data;
+  const pageSubtitle = pageSubtitleForTeacherPath(location.pathname);
 
   return (
     <>
       <PageMeta
-        title={`Faculty Portal · ${currentNav.label}`}
-        description="D2 Learning Root Academy teacher and mentor workspace."
+        title={`Educator Portal · ${pageSubtitle}`}
+        description="D2 Learning Root Academy Educator Portal — Faculty Management Console."
       />
-      <PortalLayout
-        portalTitle="Faculty Workspace"
-        portalRoleLabel="TEACHER"
-        navItems={TEACHER_TABS}
-        activeTab={currentNav.id}
-        onSelectTab={(tab) => setSearchParams({ tab })}
-        breadcrumb={currentNav.label}
-      >
-        {currentNav.id === 'overview' && (
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard
-                label="My Courses"
-                value={stats?.coursesCount ?? 0}
-                icon={BookOpen}
-                tone="emerald"
-              />
-              <StatCard
-                label="Upcoming Sessions"
-                value={stats?.upcomingSessionsCount ?? 0}
-                icon={CalendarClock}
-                tone="teal"
-              />
-              <StatCard
-                label="Pending Grading"
-                value={stats?.pendingSubmissions ?? 0}
-                icon={FileCheck}
-                tone="orange"
-              />
-              <StatCard
-                label="Assigned Counseling"
-                value={stats?.assignedCounseling ?? 0}
-                icon={CalendarClock}
-                tone="amber"
-              />
-            </div>
-
-            <div className="rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 space-y-4">
-              <h3 className="text-base font-extrabold text-slate-950 dark:text-white">
-                Academy & Faculty Announcements
-              </h3>
-              <div className="space-y-3">
-                {(announcementsData?.data ?? []).slice(0, 5).map((ann) => (
-                  <div
-                    key={ann.id}
-                    className="rounded-2xl bg-slate-50 dark:bg-emerald-950/50 p-4 space-y-1"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-sm text-slate-900 dark:text-white">
-                        {ann.title}
-                      </span>
-                      <Badge tone="emerald">{formatDateShort(ann.createdAt)}</Badge>
-                    </div>
-                    <p className="text-xs text-slate-600 dark:text-emerald-200/80">{ann.body}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+      <ReferencePortalShell
+        variant="teacher"
+        groups={TEACHER_GROUPS}
+        topbarLeft={
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-[#F26B3A]">
+              ACADEMIC LEAD &amp; FACULTY
+            </p>
+            <h1 className="text-lg sm:text-xl font-bold text-[#172347] dark:text-white truncate">
+              {pageSubtitle}
+            </h1>
           </div>
-        )}
+        }
+        topbarRightExtra={
+          <Button
+            size="sm"
+            variant="amber"
+            className="hidden md:inline-flex"
+            onClick={() => setScheduleOpen(true)}
+          >
+            <CalendarPlus className="w-3.5 h-3.5" />
+            <span>Schedule Class</span>
+          </Button>
+        }
+      >
+        <Routes>
+          <Route index element={<Navigate to="/teacher/dashboard" replace />} />
+          <Route
+            path="dashboard"
+            element={
+              <TeacherOverviewSection
+                onScheduleClass={() => setScheduleOpen(true)}
+                onUploadDocument={() => setUploadOpen(true)}
+                onSendDocument={setSendDoc}
+                onViewDocument={setViewDoc}
+              />
+            }
+          />
+          <Route
+            path="registrations"
+            element={<TeacherRegistrationsSection initialTab="registrations" />}
+          />
+          <Route path="demos" element={<TeacherRegistrationsSection initialTab="demos" />} />
+          <Route
+            path="classes"
+            element={<TeacherClassesSection onScheduleClass={() => setScheduleOpen(true)} />}
+          />
+          <Route path="timings" element={<TeacherTimingsSection />} />
+          <Route
+            path="documents"
+            element={
+              <TeacherDocumentsSection
+                onUploadDocument={() => setUploadOpen(true)}
+                onSendDocument={setSendDoc}
+                onViewDocument={setViewDoc}
+              />
+            }
+          />
+          <Route path="assignments" element={<TeacherAssignmentsSection />} />
+          <Route path="attendance" element={<TeacherAttendanceSection />} />
+          <Route path="students" element={<TeacherStudentsSection />} />
+          <Route path="parents" element={<TeacherParentsSection />} />
+          <Route path="notices" element={<TeacherNoticesSection />} />
+          <Route path="fees" element={<TeacherFeesReadOnlySection />} />
+          <Route path="profile" element={<ProfileSecurityPanel />} />
+          <Route path="*" element={<Navigate to="/teacher/dashboard" replace />} />
+        </Routes>
 
-        {currentNav.id === 'courses' && <TeacherCoursesTab />}
-        {currentNav.id === 'assignments' && <TeacherAssignmentsTab />}
-        {currentNav.id === 'counseling' && <TeacherCounselingTab />}
-        {currentNav.id === 'notifications' && <NotificationsPanel />}
-        {currentNav.id === 'profile' && <ProfileSecurityPanel />}
-      </PortalLayout>
+        <ScheduleClassModal open={scheduleOpen} onClose={() => setScheduleOpen(false)} />
+        <UploadDocumentModal open={uploadOpen} onClose={() => setUploadOpen(false)} />
+        <SendDocumentModal document={sendDoc} onClose={() => setSendDoc(null)} />
+        <SecureDocumentModal document={viewDoc} onClose={() => setViewDoc(null)} />
+      </ReferencePortalShell>
     </>
   );
 };
