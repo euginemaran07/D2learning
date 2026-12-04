@@ -64,20 +64,45 @@ export function Table<T>({
 
   return (
     <div className="space-y-4">
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-emerald-900 bg-white dark:bg-[#071e15]">
+      {/* Mobile stacked cards */}
+      <div className="sm:hidden space-y-3">
+        {sortedData.map((row) => (
+          <div
+            key={rowKey(row)}
+            className="rounded-2xl border border-[#E8EDF3] dark:border-slate-700 bg-white dark:bg-[#111c3a] p-4 space-y-2.5 shadow-xs"
+          >
+            {columns.map((col) => (
+              <div
+                key={col.key}
+                className="flex items-start justify-between gap-3 text-xs border-b border-slate-100 dark:border-slate-800 last:border-b-0 pb-2 last:pb-0"
+              >
+                <span className="font-bold uppercase tracking-wider text-slate-400 shrink-0">
+                  {col.header}
+                </span>
+                <div className="text-right text-[#172347] dark:text-slate-100 font-medium">
+                  {col.render(row)}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop / Tablet sticky-header table */}
+      <div className="hidden sm:block overflow-x-auto max-h-[640px] rounded-2xl border border-[#E8EDF3] dark:border-slate-700 bg-white dark:bg-[#111c3a]">
         <table className="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr className="border-b border-slate-200 dark:border-emerald-900 bg-slate-50/80 dark:bg-[#051810]">
+          <thead className="sticky top-0 z-10 bg-[#F8FAFC] dark:bg-[#0F1B3D]">
+            <tr className="border-b border-[#E8EDF3] dark:border-slate-700">
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-emerald-300 whitespace-nowrap ${col.className ?? ''}`}
+                  className={`px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300 whitespace-nowrap ${col.className ?? ''}`}
                 >
                   {col.sortable && col.sortValue ? (
                     <button
                       type="button"
                       onClick={() => handleSort(col.key)}
-                      className="inline-flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white"
+                      className="inline-flex items-center gap-1.5 hover:text-[#172347] dark:hover:text-white"
                     >
                       <span>{col.header}</span>
                       {sortKey === col.key ? (
@@ -97,16 +122,16 @@ export function Table<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-emerald-900/60">
+          <tbody className="divide-y divide-[#E8EDF3] dark:divide-slate-800">
             {sortedData.map((row) => (
               <tr
                 key={rowKey(row)}
-                className="hover:bg-emerald-50/40 dark:hover:bg-emerald-900/20 transition-colors"
+                className="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/40 transition-colors"
               >
                 {columns.map((col) => (
                   <td
                     key={col.key}
-                    className={`px-4 py-3.5 text-slate-700 dark:text-emerald-100 align-middle ${col.className ?? ''}`}
+                    className={`px-4 py-3.5 text-slate-700 dark:text-slate-200 align-middle ${col.className ?? ''}`}
                   >
                     {col.render(row)}
                   </td>

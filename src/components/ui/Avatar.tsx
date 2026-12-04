@@ -3,28 +3,27 @@ import React from 'react';
 interface AvatarProps {
   initials: string;
   size?: 'sm' | 'md' | 'lg';
-  tone?: 'emerald' | 'orange' | 'teal';
+  tone?: 'navy' | 'amber' | 'teal' | 'coral' | 'emerald' | 'orange';
 }
 
 const SIZE_MAP = {
   sm: 'w-8 h-8 text-xs',
   md: 'w-10 h-10 text-sm',
-  lg: 'w-14 h-14 text-lg',
+  lg: 'w-12 h-12 text-base',
 };
 
 const TONE_MAP = {
-  emerald: 'bg-emerald-100 text-[#063a23] dark:bg-emerald-900 dark:text-emerald-200',
-  orange: 'bg-orange-100 text-[#c2410c] dark:bg-orange-950 dark:text-orange-200',
-  teal: 'bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200',
+  navy: 'bg-[#172347] text-white dark:bg-[#233568]',
+  amber: 'bg-[#FCD264] text-[#172347]',
+  teal: 'bg-[#1A8CB0] text-white',
+  coral: 'bg-[#F98B69] text-white',
+  emerald: 'bg-[#EEF2F7] text-[#172347] dark:bg-slate-800 dark:text-slate-100',
+  orange: 'bg-[#FCD264] text-[#172347]',
 };
 
-export const Avatar: React.FC<AvatarProps> = ({
-  initials,
-  size = 'md',
-  tone = 'emerald',
-}) => (
+export const Avatar: React.FC<AvatarProps> = ({ initials, size = 'md', tone = 'navy' }) => (
   <div
-    className={`rounded-full font-extrabold flex items-center justify-center shrink-0 ${SIZE_MAP[size]} ${TONE_MAP[tone]}`}
+    className={`rounded-xl font-bold flex items-center justify-center shrink-0 ${SIZE_MAP[size]} ${TONE_MAP[tone]}`}
     aria-hidden="true"
   >
     {initials}

@@ -23,7 +23,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       data-allow-x-scroll="true"
-      className={`inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-emerald-950/70 border border-slate-200 dark:border-emerald-900 overflow-x-auto max-w-full ${className}`}
+      className={`inline-flex items-center gap-1.5 p-1.5 rounded-full bg-white dark:bg-[#111c3a] border border-[#E8EDF3] dark:border-slate-700 shadow-xs overflow-x-auto max-w-full ${className}`}
     >
       {items.map((item) => {
         const active = value === item.id;
@@ -34,15 +34,23 @@ export function Tabs<T extends string>({
             type="button"
             aria-selected={active}
             onClick={() => onChange(item.id)}
-            className={`min-h-11 sm:min-h-9 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors ${
+            className={`min-h-10 sm:min-h-9 px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors inline-flex items-center gap-2 ${
               active
-                ? 'bg-[#063a23] text-white shadow-xs dark:bg-emerald-600'
-                : 'text-slate-700 dark:text-emerald-200 hover:text-slate-950 dark:hover:text-white'
+                ? 'bg-[#172347] text-white shadow-xs dark:bg-[#233568]'
+                : 'text-slate-600 dark:text-slate-300 hover:text-[#172347] dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60'
             }`}
           >
-            {item.label}
+            <span>{item.label}</span>
             {item.count !== undefined && (
-              <span className="ml-1.5 opacity-75 tabular-nums">({item.count})</span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
+                  active
+                    ? 'bg-[#FCD264] text-[#172347]'
+                    : 'bg-[#EEF2F7] text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                }`}
+              >
+                {item.count}
+              </span>
             )}
           </button>
         );
