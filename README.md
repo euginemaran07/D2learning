@@ -1,27 +1,33 @@
 # D2 Learning Root Academy
 
-**Root-First Full-Stack Learning Academy Platform** built with React 19, TypeScript, Vite 8, Tailwind CSS v4, TanStack Query, Express, Zod, and SQLite (`better-sqlite3`), architected cleanly behind repository and service interfaces so Firebase or cloud providers can be swapped in without touching business routes or portals.
+Full-stack **Learning Academy Platform** built with React 19, TypeScript, Vite 8, Tailwind CSS v4, TanStack Query, Recharts, PDF.js (`pdfjs-dist`), Express, Zod, Argon2, and SQLite (`better-sqlite3`), architected cleanly behind repository and service interfaces so cloud databases or Firebase can be swapped in without touching REST routes or React portals.
 
 ---
 
 ## Key Features
 
-- **Public Website:** Courses directory with multi-axis filtering & sorting, course detail syllabus pages, structured career programs, study resource library (with server-tracked downloads & topic requests), faculty mentors showcase, campus directions, and counselor booking.
-- **Role-Based Portals (Lazy-Loaded Code-Split Chunks):**
-  - **Admin (`/admin`):** Executive KPI dashboard & charts, user management + audit log trail + CSV exports, courses/programs/mentors/batches CRUD, enrollment approvals & payment tracking, counseling assignment & calendar-by-slot view, contact inbox, announcements, resources + file upload, FAQs, and academy settings (working hours & counseling slot rules).
-  - **Teacher (`/teacher`):** Assigned course rosters, live session scheduling, session attendance marking, course materials upload, course announcements, assignment creation & grading with feedback, and assigned counseling sessions.
-  - **Student (`/student`):** Enrolled course progress dashboard, browse & request course enrollment, course workspace (materials, text/file assignment submission, grades, attendance), counseling slot booking/rescheduling/cancellation, resource library & topic requests, notifications, and profile security.
-- **Security Hardening:** Argon2id password hashing, short-lived JWT access cookies + rotating refresh tokens with reuse detection (`httpOnly`, `SameSite=Lax`, `Secure` in prod), double-submit CSRF tokens (`d2_csrf` / `X-CSRF-Token`), strict RBAC & object-level ownership checks, Helmet security headers, rate limiting, account lockout on repeated failures, and security audit logging.
+- **Public Website:**
+  - **Homepage (`/`):** Managed Hero Carousel (`hero_slides`), colored-border Course Cards for Students & Professionals, and Coral CTA band.
+  - **Study Notes & Materials (`/notes`):** Public study guides & downloadable/viewable resources.
+  - **Audience Catalogs (`/courses/students`, `/courses/professionals`):** Filtered courses by audience with online registration & counselor booking modals.
+  - **Unified Login (`/login`):** Role-aware redirect after sign-in (`/admin/dashboard`, `/teacher/dashboard`, `/student/dashboard`, `/parent/dashboard`), returning `403` on unauthorized portal paths and redirecting logged-out users to `/login?next=...`.
+- **Four Role Portals (Code-Split Lazy Chunks):**
+  - **Admin (`/admin/*`):** Time-range KPI dashboard (`today` / `7d` / `30d` / `90d` / `1y` / `custom`), monthly enrollments & revenue area chart, Course Management Hub (Demo Bookings, Course Registrations w/ CSV export & Convert-to-Student roll-number assignment, Courses & Programs CRUD, Documents Hub w/ view audit logs, Class Timings), Student/Parent/Teacher Rosters, Parent-Student linking, Tuition Invoices & Official Receipts, Notices, Hero Slides manager, and Academy Settings (including `ENABLE_PARENT_PORTAL` runtime toggle).
+  - **Teacher (`/teacher/*`):** Educator dashboard with KPI cards, today's live classrooms, `"Schedule New Class"` modal, Course Registrations & Demo Bookings, Class Timings, Teaching Documents Hub (`Upload`, `Send` to students/batches, `"View in Web"`), Homework & Grading, Attendance marking, Students Roster with Weekly Milestone editor (`Focus Topics`, `Practice Tasks`, `Home Support Tip`), Notices, and Read-Only Tuition view.
+  - **Student (`/student/*`):** Navy welcome banner with next scheduled class, `"Documents Sent by Your Teacher"` (`"Web View Only · Downloads Disabled"` watermarked web PDF viewer), `"My Classes"` with viewer timezone chip and 30-minute pre-start join gating, `"Learning Progress & Materials"` (`Current Module` & circular progress indicator), Homework submissions, Attendance log, and Notices.
+  - **Parent (`/parent/*`):** Read-only Guardian Portal (gated by `ENABLE_PARENT_PORTAL`) with multi-child topbar switcher, active student card, attendance/level/homework/tuition KPIs, `"Curriculum Milestone — What {student} is Learning This Week"` cards, and Official Tuition Receipt viewer.
 
 ---
 
 ## Local Development Setup
 
 ### Prerequisites
+
 - Node.js `>= 22` (`v26.14.0` verified)
 - npm `>= 10`
 
 ### Installation & Database Initialization
+
 ```bash
 cp .env.example .env
 npm install
@@ -35,100 +41,64 @@ npm run dev
 - Health check: `GET http://localhost:3001/api/health`
 - Dev API Docs: `http://localhost:3001/api/docs` (OpenAPI YAML in [`docs/openapi.yaml`](docs/openapi.yaml))
 
-### Seeded Development Accounts (`NODE_ENV=development` only)
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Admin** | `admin@d2learning.in` | `ChangeMeAdmin123!` |
-| **Teacher** | `arun.teacher@d2learning.in` | `Teacher123!` |
-| **Teacher** | `sharma.teacher@d2learning.in` | `Teacher123!` |
-| **Student** | `rohan.student@d2learning.in` | `Student123!` |
-| **Student** | `ananya.student@d2learning.in` | `Student123!` |
+### Seeded Development Accounts (`NODE_ENV=development` / `test` only)
 
-> **Production Safety:** Setting `NODE_ENV=production` skips demo teacher/student seeding and **refuses to start** if `ADMIN_PASSWORD` is still `ChangeMeAdmin123!` or JWT/cookie secrets use dev defaults.
+| Role                                  | Email                          | Password            | Portal Route         |
+| :------------------------------------ | :----------------------------- | :------------------ | :------------------- |
+| **Admin** (`SUPER_ADMIN`)             | `admin@d2learning.in`          | `ChangeMeAdmin123!` | `/admin/dashboard`   |
+| **Teacher**                           | `arun.teacher@d2learning.in`   | `Mentor@2026`       | `/teacher/dashboard` |
+| **Teacher**                           | `sharma.teacher@d2learning.in` | `Mentor@2026`       | `/teacher/dashboard` |
+| **Student**                           | `rohan.student@d2learning.in`  | `Student@2026`      | `/student/dashboard` |
+| **Student**                           | `ananya.student@d2learning.in` | `Student@2026`      | `/student/dashboard` |
+| **Parent** (linked to Rohan & Ananya) | `parent@d2learning.in`         | `Parent@2026`       | `/parent/dashboard`  |
+
+> **Production Safety:** Setting `NODE_ENV=production` skips demo seeding and **refuses to start** if `ADMIN_PASSWORD` is still `ChangeMeAdmin123!` or JWT/cookie secrets use dev defaults.
+
+---
+
+## Terminology & Feature Configuration
+
+All UI labels (course management titles, `"Courses for Students"` / `"Courses for Professionals"`, `"Focus Topics"`, `"Practice Tasks"`, `"Home Support Tip"`, Roll No prefix `D2L`, currency `₹`, timezone fallback `Asia/Calcutta`) are centralized in [`src/config/content.ts`](src/config/content.ts).
 
 ---
 
 ## Environment Variables (`.env`)
 
-| Variable | Description | Default / Example |
-| :--- | :--- | :--- |
-| `NODE_ENV` | Runtime mode (`development` \| `production` \| `test`) | `development` |
-| `PORT` | Express listen port | `3001` |
-| `APP_URL` | Canonical frontend origin URL | `http://localhost:3000` |
-| `CORS_ORIGIN` | Allowed CORS origin | `http://localhost:3000` |
-| `DB_PATH` | SQLite file path | `./data/academy.db` |
-| `UPLOAD_DIR` | Local upload storage path | `./uploads` |
-| `JWT_ACCESS_SECRET` | 32+ char signing secret for access tokens | *(change in prod)* |
-| `JWT_REFRESH_SECRET` | 32+ char signing secret for refresh tokens | *(change in prod)* |
-| `JWT_ACCESS_EXPIRES_IN` | Access token TTL | `15m` |
-| `JWT_REFRESH_EXPIRES_DAYS` | Refresh token TTL in days | `7` |
-| `COOKIE_SECRET` | Cookie signing secret (32+ chars) | *(change in prod)* |
-| `ADMIN_NAME` | Initial seeded admin display name | `D2 Academy Admin` |
-| `ADMIN_EMAIL` | Initial seeded admin email | `admin@d2learning.in` |
-| `ADMIN_PASSWORD` | Initial seeded admin password | *(change in prod)* |
+| Variable                                        | Description                                            | Default / Example       |
+| :---------------------------------------------- | :----------------------------------------------------- | :---------------------- |
+| `NODE_ENV`                                      | Runtime mode (`development` \| `production` \| `test`) | `development`           |
+| `PORT`                                          | Express listen port                                    | `3001`                  |
+| `APP_URL`                                       | Canonical frontend origin URL                          | `http://localhost:3000` |
+| `CORS_ORIGIN`                                   | Allowed CORS origin                                    | `http://localhost:3000` |
+| `DB_PATH`                                       | SQLite file path                                       | `./data/academy.db`     |
+| `UPLOAD_DIR`                                    | Local upload storage path                              | `./uploads`             |
+| `JWT_ACCESS_SECRET`                             | 32+ char signing secret for access tokens              | _(change in prod)_      |
+| `JWT_REFRESH_SECRET`                            | 32+ char signing secret for refresh tokens             | _(change in prod)_      |
+| `COOKIE_SECRET`                                 | Cookie signing secret (32+ chars)                      | _(change in prod)_      |
+| `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Initial seeded admin credentials                       | `admin@d2learning.in`   |
+| `ENABLE_PARENT_PORTAL`                          | Enables `/parent/*` routes and `/api/v1/parent/*`      | `true`                  |
 
 ---
 
 ## Scripts
 
-| Script | Purpose |
-| :--- | :--- |
-| `npm run dev` | Run Vite client (`:3000`) + `tsx watch` Express server (`:3001`) |
-| `npm run lint` | TypeScript typecheck (`tsc --noEmit`) + ESLint |
-| `npm run format` | Format codebase with Prettier |
-| `npm run build` | Build production SPA (`dist/`) and bundled server (`dist-server/index.mjs`) |
-| `npm start` | Start production server serving `/api/*` and SPA fallback |
-| `npm run db:migrate` | Run pending SQLite migrations (`server/db/migrations/`) |
-| `npm run db:seed` | Populate initial courses, programs, mentors, FAQs, settings & dev accounts |
-| `npm run db:reset` | Wipe local SQLite DB, re-run migrations and seed |
-| `npm test` | Run Vitest unit & API integration tests |
-| `npm run test:e2e` | Run Playwright end-to-end tests |
+| Script               | Purpose                                                                     |
+| :------------------- | :-------------------------------------------------------------------------- |
+| `npm run dev`        | Run Vite client (`:3000`) + `tsx watch` Express server (`:3001`)            |
+| `npm run lint`       | TypeScript typecheck (`tsc --noEmit`) + ESLint                              |
+| `npm run format`     | Format codebase with Prettier                                               |
+| `npm run build`      | Build production SPA (`dist/`) and bundled server (`dist-server/index.mjs`) |
+| `npm start`          | Start production server serving `/api/*` and SPA fallback                   |
+| `npm run db:migrate` | Run pending SQLite migrations (`server/db/migrations/`)                     |
+| `npm run db:seed`    | Populate courses, programs, hero slides, documents, profiles & dev accounts |
+| `npm run db:reset`   | Wipe local SQLite DB, re-run migrations and seed                            |
+| `npm test`           | Run Vitest unit & API integration tests                                     |
+| `npm run test:e2e`   | Run Playwright end-to-end tests (`tests/e2e/smoke.spec.ts`)                 |
 
 ---
 
-## Architecture Overview
+## Architecture & Security Documentation
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/DECISIONS.md`](docs/DECISIONS.md) for full details:
-
-- `shared/` — Zod validation schemas and TypeScript domain DTOs shared identically by client and server.
-- `server/repositories/interfaces/` — Storage-agnostic contracts (`UserRepository`, `CourseRepository`, `EnrollmentRepository`, etc.).
-- `server/repositories/sqlite/` — Concrete SQLite (`better-sqlite3`, WAL mode) implementations.
-- `server/services/interfaces/` — Pluggable service contracts (`EmailService`, `StorageService`, `PaymentService`).
-- `server/services/impl/` — Local implementations (`ConsoleEmailService`, `LocalStorageService`, `ManualPaymentService`).
-- `server/container.ts` — Single composition root wiring repositories and services into Express routers.
-
----
-
-## Switching to Firebase Later
-
-This codebase intentionally contains **zero Firebase dependencies** today while keeping every boundary ready for a drop-in swap:
-
-1. **Repositories (`server/repositories/firebase/`):**
-   - Implement the interfaces defined in `server/repositories/interfaces/index.ts` against Firestore (`@google-cloud/firestore` or `firebase-admin/firestore`) using the exact DTO return types from `shared/types/domain.ts`.
-   - Swap the instances instantiated inside `createAppContainer()` in `server/container.ts`. Routes, Express controllers, React portals, and Zod schemas remain untouched.
-2. **Authentication:**
-   - Either keep custom Argon2 + httpOnly session cookies backed by Firestore user documents, or swap `AuthService` / `authenticate` middleware (`server/middleware/auth.ts`) to mint/verify Firebase session cookies (`admin.auth().createSessionCookie(...)`).
-3. **File Storage (`StorageService`):**
-   - Replace `LocalStorageService` (`server/services/impl/index.ts`) with a `FirebaseStorageService` implementing `StorageService` (uploading buffers to a GCS/Firebase Storage bucket and returning signed download URLs in `/api/v1/files/:id` and `/api/v1/resources/:id/download`).
-4. **Email & Payments:**
-   - Swap `ConsoleEmailService` (e.g., Resend / SendGrid) and `ManualPaymentService` (e.g., Razorpay / Stripe) inside `server/container.ts`.
-
----
-
-## Docker Production Deployment
-
-```bash
-docker build -t d2-learning-academy .
-docker run -d \
-  -p 3001:3001 \
-  -e NODE_ENV=production \
-  -e APP_URL=https://d2learning.in \
-  -e CORS_ORIGIN=https://d2learning.in \
-  -e JWT_ACCESS_SECRET="replace-with-64-char-random-secret" \
-  -e JWT_REFRESH_SECRET="replace-with-another-64-char-random-secret" \
-  -e COOKIE_SECRET="replace-with-cookie-secret-32-chars" \
-  -e ADMIN_PASSWORD="StrongProductionPassword123!" \
-  -v d2_data:/app/data \
-  -v d2_uploads:/app/uploads \
-  d2-learning-academy
-```
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Repository/service contracts & Firebase swap guide
+- [`docs/SECURITY.md`](docs/SECURITY.md) — Auth, RBAC, CSRF, and Web Document Viewer threat model
+- [`docs/DECISIONS.md`](docs/DECISIONS.md) — Engineering decisions log

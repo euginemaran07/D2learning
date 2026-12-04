@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Navigate, Route, Routes, useSearchParams } from 'react-router-dom';
 import {
@@ -61,7 +61,7 @@ export const ParentPortalPage: React.FC = () => {
     enabled: parentPortalEnabled,
   });
 
-  const children = overviewRes?.data?.children ?? [];
+  const children = useMemo(() => overviewRes?.data?.children ?? [], [overviewRes]);
   const activeChild = overviewRes?.data?.activeChild ?? null;
   const activeStudent = activeChild?.student;
 

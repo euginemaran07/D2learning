@@ -1,146 +1,176 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-test.describe('D2 Learning Root Academy E2E Smoke', () => {
-  test('anonymous browsing, all 3 role portal logins, and student counseling persistence', async ({
+async function loginAs(page: Page, email: string, password: string) {
+  await page.goto('/login');
+  await page.getByLabel(/Email Address/i).fill(email);
+  await page.getByLabel(/^Password/i).fill(password);
+  await page.getByRole('button', { name: /Sign In/i }).click();
+}
+
+test.describe('D2 Learning Root Academy — Reference Platform E2E', () => {
+  test('1. Auth guards, role redirects, 403 cross-role protection & password toggle', async ({
     page,
   }) => {
-    // 1. Public Home & Courses navigation
+    // Public homepage loads with D2 branding & Hero Carousel
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: /with D2 Learning/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Find a Course/i }).first()).toBeVisible();
+    await expect(page.getByText('Ready to start learning?')).toBeVisible();
 
-    await page.getByRole('link', { name: /Explore Courses/i }).click();
-    await expect(page).toHaveURL(/\/courses/);
-    await expect(page.getByRole('heading', { name: /Explore Our Courses/i })).toBeVisible();
-
-    // 2. Unauthenticated visit to /admin/dashboard redirects to /admin?next=...
+    // Unauthenticated portal visit redirects to /login?next=...
     await page.goto('/admin/dashboard');
-    await expect(page).toHaveURL(/\/admin\?next=%2Fadmin%2Fdashboard/);
-    await expect(page.getByRole('heading', { name: 'Admin Login' })).toBeVisible();
+    await expect(page).toHaveURL(/\/login\?next=%2Fadmin%2Fdashboard/);
+    await expect(page.getByRole('heading', { name: 'Sign in to Your Account' })).toBeVisible();
 
-    // 3. Sign in as Admin -> redirects to /admin/dashboard
+    // Password toggle works on /login
+    const pw = page.locator('#login-password');
+    await expect(pw).toHaveAttribute('type', 'password');
+    await pw.fill('ChangeMeAdmin123!');
+    await page.getByRole('button', { name: 'Show password' }).click();
+    await expect(pw).toHaveAttribute('type', 'text');
+    await page.getByRole('button', { name: 'Hide password' }).click();
+    await expect(pw).toHaveAttribute('type', 'password');
+
+    // Admin login -> /admin/dashboard
     await page.getByLabel(/Email Address/i).fill('admin@d2learning.in');
-    await page.getByLabel(/^Password/i).fill('ChangeMeAdmin123!');
     await page.getByRole('button', { name: /Sign In/i }).click();
     await expect(page).toHaveURL(/\/admin\/dashboard/);
-    await expect(page.getByText('Admin Console')).toBeVisible();
+    await expect(page.getByText('SUPER_ADMIN')).toBeVisible();
 
-    await page.getByRole('button', { name: /Courses & Mentors/i }).click();
-    await expect(page.getByRole('button', { name: /New Course/i })).toBeVisible();
-
-    await page.getByRole('button', { name: /Sign Out/i }).click();
-    await expect(page).toHaveURL(/\/login/);
-
-    // 4. Sign in as Teacher/Mentor -> redirects to /mentor/dashboard
-    await page.getByLabel(/Email Address/i).fill('arun.teacher@d2learning.in');
-    await page.getByLabel(/^Password/i).fill('Mentor@2026');
-    await page.getByRole('button', { name: /Sign In/i }).click();
-    await expect(page).toHaveURL(/\/mentor\/dashboard/);
-    await expect(page.getByText('Faculty Workspace')).toBeVisible();
-
-    await page.getByRole('button', { name: /Sign Out/i }).click();
-    await expect(page).toHaveURL(/\/login/);
-
-    // 5. Sign in as Student -> redirects to /student/dashboard & books counseling call
-    await page.getByLabel(/Email Address/i).fill('rohan.student@d2learning.in');
-    await page.getByLabel(/^Password/i).fill('Student@2026');
-    await page.getByRole('button', { name: /Sign In/i }).click();
-    await expect(page).toHaveURL(/\/student\/dashboard/);
-    await expect(page.getByText('Learner Portal')).toBeVisible();
-
-    await page.getByRole('button', { name: /Book Counseling/i }).click();
-    await page.getByLabel(/Discussion Topic/i).fill('E2E Verification Roadmap Check');
-    await page.getByRole('button', { name: /Book Slot/i }).click();
-
-    await expect(page.getByText('E2E Verification Roadmap Check')).toBeVisible();
-
-    // Reload and confirm SQLite DB persistence
-    await page.reload();
-    await expect(page.getByText('E2E Verification Roadmap Check')).toBeVisible();
+    // Wrong portal role shows friendly 403
+    await page.goto('/teacher/dashboard');
+    await expect(
+      page.getByRole('heading', { name: 'Portal Access Restricted' })
+    ).toBeVisible();
+    await expect(page.getByText('403 · Forbidden')).toBeVisible();
   });
 
-  test('role-specific login routes enforce roles, noindex, signup link, and dashboard guards', async ({
+  test('2. Admin adds a Students-audience course -> visible on /courses/students', async ({
     page,
   }) => {
-    // 1. Public navbar does not link /admin or /mentor
-    await page.goto('/');
-    const navLinks = await page
-      .locator('header a')
-      .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
-    expect(navLinks).not.toContain('/admin');
-    expect(navLinks).not.toContain('/mentor');
+    await loginAs(page, 'admin@d2learning.in', 'ChangeMeAdmin123!');
+    await expect(page).toHaveURL(/\/admin\/dashboard/);
 
-    // 2. /admin shows Admin Login, noindex meta, hides "Create student account", and password toggle works
-    await page.goto('/admin');
-    await expect(page.getByRole('heading', { name: 'Admin Login' })).toBeVisible();
-    await expect(page.getByRole('link', { name: /Create student account/i })).toHaveCount(0);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await page.goto('/admin/courses?tab=COURSES');
+    await page
+      .getByRole('button', { name: /Add Course/i })
+      .first()
+      .click();
 
-    const adminPasswordInput = page.locator('#login-password');
-    await expect(adminPasswordInput).toHaveAttribute('type', 'password');
-    await adminPasswordInput.fill('Secret123!');
-    await page.getByRole('button', { name: 'Show password' }).click();
-    await expect(adminPasswordInput).toHaveAttribute('type', 'text');
-    await page.getByRole('button', { name: 'Hide password' }).click();
-    await expect(adminPasswordInput).toHaveAttribute('type', 'password');
-    await expect(page).toHaveURL(/\/admin$/);
+    await page.locator('#cm-title').fill('Robotics & Logic Starter');
+    await page.locator('#cm-aud').selectOption('students');
+    await page
+      .locator('#cm-desc')
+      .fill('Interactive robotics foundations, sensor logic, and structured problem solving.');
+    await page.locator('#cm-topics').fill('Sensors, Logic Gates, Block Loops, Mini Rover');
+    await page.getByRole('button', { name: /Create Course/i }).click();
 
-    // 3. /mentor shows Mentor Login, noindex meta, and hides "Create student account"
-    await page.goto('/mentor');
-    await expect(page.getByRole('heading', { name: 'Mentor Login' })).toBeVisible();
-    await expect(page.getByRole('link', { name: /Create student account/i })).toHaveCount(0);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.getByText('Robotics & Logic Starter')).toBeVisible();
 
-    // 4. /student shows Student Login, shows "Create student account", and removes noindex
-    await page.goto('/student');
-    await expect(page.getByRole('heading', { name: 'Student Login' })).toBeVisible();
-    await expect(page.getByRole('link', { name: /Create student account/i })).toBeVisible();
-    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    // Verify public catalog page shows the newly created course
+    await page.goto('/courses/students');
+    await expect(page.getByText('Robotics & Logic Starter')).toBeVisible();
+  });
 
-    // Confirm signup & reset password fields also support show/hide toggle
-    await page.goto('/register');
-    await expect(page.locator('#reg-password')).toHaveAttribute('type', 'password');
-    await page.getByRole('button', { name: 'Show password' }).click();
-    await expect(page.locator('#reg-password')).toHaveAttribute('type', 'text');
+  test('3 & 4. Teacher schedules class & distributes document -> Student sees class & opens Web Viewer without download', async ({
+    page,
+  }) => {
+    // Sign in as Teacher
+    await loginAs(page, 'arun.teacher@d2learning.in', 'Mentor@2026');
+    await expect(page).toHaveURL(/\/teacher\/dashboard/);
+    await expect(page.getByText('Teacher Workspace & Schedule')).toBeVisible();
 
-    await page.goto('/reset-password/test-token');
-    await expect(page.locator('#rp-password')).toHaveAttribute('type', 'password');
-    await page.getByRole('button', { name: 'Show password' }).click();
-    await expect(page.locator('#rp-password')).toHaveAttribute('type', 'text');
+    // Teacher schedules a class for Rohan Mehta (or roster)
+    await page.getByRole('button', { name: /Schedule New Class/i }).click();
+    await page.locator('#sched-title').fill('E2E Live React Walkthrough');
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /Schedule Class/i })
+      .click();
 
-    // 5. Role mismatch on /admin signs student back out and displays exact error
-    await page.goto('/admin');
-    await page.getByLabel(/Email Address/i).fill('rohan.student@d2learning.in');
-    await page.getByLabel(/^Password/i).fill('Student@2026');
-    await page.getByRole('button', { name: /Sign In/i }).click();
-    await expect(page.getByRole('alert')).toHaveText(
-      'This account is not authorised for the admin portal.'
-    );
-    await expect(page).toHaveURL(/\/admin$/);
+    // Verify class appears in Today's Live Classrooms on Teacher Overview
+    await expect(page.getByText('E2E Live React Walkthrough')).toBeVisible();
 
-    // Confirm student was signed out by verifying /student/dashboard bounces to /student
-    await page.goto('/student/dashboard');
-    await expect(page).toHaveURL(/\/student\?next=%2Fstudent%2Fdashboard/);
+    // Teacher clicks "Send" on seeded worksheet and assigns to Rohan Mehta (if not already)
+    await page
+      .getByRole('button', { name: /^Send$/i })
+      .first()
+      .click();
+    await page.getByRole('dialog').getByText('Rohan Mehta').click();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /Send Document/i })
+      .click();
 
-    // 6. Matching student login at /student opens /student/dashboard
-    await page.getByLabel(/Email Address/i).fill('rohan.student@d2learning.in');
-    await page.getByLabel(/^Password/i).fill('Student@2026');
-    await page.getByRole('button', { name: /Sign In/i }).click();
+    // Log out Teacher and sign in as Student Rohan
+    await page.getByRole('button', { name: /Logout/i }).click();
+    await expect(page).toHaveURL(/\/login/);
+
+    await loginAs(page, 'rohan.student@d2learning.in', 'Student@2026');
     await expect(page).toHaveURL(/\/student\/dashboard/);
+    await expect(page.getByText(/Ready to explore, Rohan/i)).toBeVisible();
 
-    // 7. Signed-in user visiting /admin, /student, /mentor is redirected to own dashboard
-    for (const loginPath of ['/admin', '/student', '/mentor']) {
-      await page.goto(loginPath);
-      await expect(page).toHaveURL(/\/student\/dashboard/);
-    }
+    // Scheduled class is visible on Student Dashboard under My Classes
+    await expect(page.getByText('E2E Live React Walkthrough').first()).toBeVisible();
 
-    // 8. Signed-in student typing another role's dashboard URL sees 403 Forbidden
-    await page.goto('/admin/dashboard');
-    await expect(
-      page.getByRole('heading', { name: 'Portal Access Restricted' })
-    ).toBeVisible();
-    await page.goto('/mentor/dashboard');
-    await expect(
-      page.getByRole('heading', { name: 'Portal Access Restricted' })
-    ).toBeVisible();
+    // Open "View in Web" for teacher-sent document and confirm watermarked canvas + NO download button
+    await page
+      .getByRole('button', { name: /View in Web/i })
+      .first()
+      .click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('canvas')).toBeVisible({ timeout: 15000 });
+    await expect(dialog.getByRole('link', { name: /download/i })).toHaveCount(0);
+    await expect(dialog.getByRole('button', { name: /download/i })).toHaveCount(0);
+  });
+
+  test('5. Parent logs in, views curriculum milestones, switches linked child, and opens Official Receipt', async ({
+    page,
+  }) => {
+    await loginAs(page, 'parent@d2learning.in', 'Parent@2026');
+    await expect(page).toHaveURL(/\/parent\/dashboard/);
+
+    await expect(page.getByText(/Accompanying: Rohan Mehta \(D2L-2026-001\)/i)).toBeVisible();
+    await expect(page.getByText('What Rohan Mehta is Learning This Week')).toBeVisible();
+
+    // Open Official Receipt modal
+    await page.getByRole('button', { name: /View Official Receipt/i }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByText(/Official Tuition Receipt/i)).toBeVisible();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /^Close$/i })
+      .first()
+      .click();
+
+    // Switch linked student to Ananya Verma
+    await page.getByLabel('Switch linked student').selectOption('user-student-ananya');
+    await expect(page.getByText(/Accompanying: Ananya Verma \(D2L-2026-002\)/i)).toBeVisible();
+    await expect(page.getByText('What Ananya Verma is Learning This Week')).toBeVisible();
+  });
+
+  test('6. Mobile 360px responsiveness: zero horizontal overflow and drawer opens', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+
+    // Public home at 360px
+    await page.goto('/');
+    const homeOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1
+    );
+    expect(homeOverflow).toBe(false);
+
+    // Portal at 360px with slide-in drawer
+    await loginAs(page, 'admin@d2learning.in', 'ChangeMeAdmin123!');
+    await expect(page).toHaveURL(/\/admin\/dashboard/);
+
+    const portalOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1
+    );
+    expect(portalOverflow).toBe(false);
+
+    await page.getByRole('button', { name: /Open portal navigation/i }).click();
+    await expect(page.getByRole('link', { name: /Course Registrations/i })).toBeVisible();
   });
 });

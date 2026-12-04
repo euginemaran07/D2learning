@@ -257,4 +257,101 @@ describe('API Auth, CSRF, RBAC & Object Ownership Integration', () => {
     expect(gradeRes.status).toBe(200);
     expect(gradeRes.body.data.score).toBe(94);
   });
+
+  it('scopes Parent Portal strictly to linked children and keeps parent role read-only', async () => {
+    const parent = await loginAgent(app, 'parent@d2learning.in', 'Parent@2026');
+    const admin = await loginAgent(app, 'admin@d2learning.in', 'ChangeMeAdmin123!');
+
+    // Parent overview loads linked children (Rohan + Ananya)
+    const overviewRes = await parent.agent.get('/api/v1/parent/overview');
+    expect(overviewRes.status).toBe(200);
+    expect(overviewRes.body.data.children.length).toBeGreaterThanOrEqual(2);
+    expect(overviewRes.body.data.activeChild.student.rollNo).toBe('D2L-2026-001');
+
+    // Switching to second linked child works
+    const switchRes = await parent.agent.get(
+      '/api/v1/parent/overview?studentId=user-student-ananya'
+    );
+    expect(switchRes.status).toBe(200);
+    expect(switchRes.body.data.activeChild.student.rollNo).toBe('D2L-2026-002');
+
+    // Requesting an unlinked student returns 403
+    const createStudentRes = await admin.agent
+      .post('/api/v1/users')
+      .set('X-CSRF-Token', admin.csrfToken)
+      .send({
+        name: 'Unlinked Learner',
+        email: 'unlinked@example.com',
+        password: 'Student@2026',
+        role: 'student',
+      });
+    expect(createStudentRes.status).toBe(201);
+    const unlinkedId = createStudentRes.body.data.id as string;
+
+    const forbiddenOverview = await parent.agent.get(
+      `/api/v1/parent/overview?studentId=${unlinkedId}`
+    );
+    expect(forbiddenOverview.status).toBe(403);
+
+    const forbiddenInvoices = await parent.agent.get(
+      `/api/v1/invoices?studentId=${unlinkedId}`
+    );
+    expect(forbiddenInvoices.status).toBe(403);
+
+    // Parent cannot mutate courses or sessions
+    const forbiddenCourse = await parent.agent
+      .post('/api/v1/courses')
+      .set('X-CSRF-Token', parent.csrfToken)
+      .send({ title: 'Attempted Bypass' });
+    expect(forbiddenCourse.status).toBe(403);
+  });
+
+  it('logs watermarked document views and converts registrations into student profiles', async () => {
+    const admin = await loginAgent(app, 'admin@d2learning.in', 'ChangeMeAdmin123!');
+    const student = await loginAgent(app, 'rohan.student@d2learning.in', 'Student@2026');
+
+    // Student views seeded worksheet -> increments audit log
+    const viewRes = await student.agent.get('/api/v1/documents/doc-ws-1/view');
+    expect(viewRes.status).toBe(200);
+    expect(viewRes.headers['content-disposition']).toMatch(/inline/i);
+
+    const viewsAudit = await admin.agent.get('/api/v1/documents/doc-ws-1/views');
+    expect(viewsAudit.status).toBe(200);
+    expect(
+      viewsAudit.body.data.some((v: { viewerName: string }) =>
+        v.viewerName.includes('Rohan Mehta')
+      )
+    ).toBe(true);
+
+    // Public audience filtering
+    const studCourses = await request(app).get('/api/v1/courses?audience=students');
+    expect(studCourses.status).toBe(200);
+    expect(
+      studCourses.body.data.every((c: { audience?: string }) => c.audience === 'students')
+    ).toBe(true);
+
+    // Course registration + admin conversion -> generates roll number D2L-YYYY-NNN
+    const anonAgent = request.agent(app);
+    const csrfRes = await anonAgent.get('/api/v1/auth/csrf');
+    const regRes = await anonAgent
+      .post('/api/v1/registrations')
+      .set('X-CSRF-Token', csrfRes.body.csrfToken)
+      .send({
+        parentName: 'Meera Nair',
+        studentName: 'Kabir Nair',
+        email: 'kabir.nair@example.com',
+        phone: '+91 9811122334',
+        programLevel: 'Level 1',
+        batchPreference: 'Weekday Evening',
+      });
+    expect(regRes.status).toBe(201);
+    const regId = regRes.body.data.id as string;
+
+    const convertRes = await admin.agent
+      .post(`/api/v1/registrations/${regId}/convert`)
+      .set('X-CSRF-Token', admin.csrfToken)
+      .send({});
+    expect(convertRes.status).toBe(200);
+    expect(convertRes.body.data.rollNo).toMatch(/^D2L-\d{4}-\d{3}$/);
+  });
 });
