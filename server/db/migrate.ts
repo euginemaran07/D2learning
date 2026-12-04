@@ -5,8 +5,7 @@ import { env } from '../config/env';
 import { createDbConnection } from './connection';
 
 export function runMigrations(db: Database.Database, migrationsDir?: string): string[] {
-  const dir =
-    migrationsDir ?? path.resolve(process.cwd(), 'server', 'db', 'migrations');
+  const dir = migrationsDir ?? path.resolve(process.cwd(), 'server', 'db', 'migrations');
   if (!fs.existsSync(dir)) {
     throw new Error(`Migrations directory not found: ${dir}`);
   }
@@ -20,9 +19,7 @@ export function runMigrations(db: Database.Database, migrationsDir?: string): st
   `);
 
   const applied = new Set(
-    (db.prepare('SELECT name FROM _migrations').all() as { name: string }[]).map(
-      (r) => r.name
-    )
+    (db.prepare('SELECT name FROM _migrations').all() as { name: string }[]).map((r) => r.name)
   );
 
   const files = fs
@@ -35,11 +32,21 @@ export function runMigrations(db: Database.Database, migrationsDir?: string): st
   for (const file of files) {
     if (applied.has(file)) continue;
     const sql = fs.readFileSync(path.join(dir, file), 'utf8');
+    const disableFk = sql.includes('-- @no-fk');
     const apply = db.transaction(() => {
       db.exec(sql);
       db.prepare('INSERT INTO _migrations (name) VALUES (?)').run(file);
     });
-    apply();
+    if (disableFk) {
+      db.pragma('foreign_keys = OFF');
+    }
+    try {
+      apply();
+    } finally {
+      if (disableFk) {
+        db.pragma('foreign_keys = ON');
+      }
+    }
     newlyApplied.push(file);
   }
 

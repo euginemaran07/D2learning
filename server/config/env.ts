@@ -34,6 +34,10 @@ const envSchema = z.object({
   STUDENT_NAME: z.string().min(2).default('Rohan Mehta'),
   STUDENT_EMAIL: z.string().email().default('rohan.student@d2learning.in'),
   STUDENT_PASSWORD: z.string().min(8).optional(),
+  PARENT_NAME: z.string().min(2).default('Priya Mehta'),
+  PARENT_EMAIL: z.string().email().default('parent@d2learning.in'),
+  PARENT_PASSWORD: z.string().min(8).optional(),
+  ENABLE_PARENT_PORTAL: z.coerce.boolean().default(true),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
@@ -94,6 +98,14 @@ export function loadEnv(raw: NodeJS.ProcessEnv = process.env): AppEnv {
     STUDENT_EMAIL: raw.STUDENT_EMAIL ?? 'rohan.student@d2learning.in',
     STUDENT_PASSWORD:
       raw.STUDENT_PASSWORD ?? (defaultDemoPasswordFallback ? 'Student@2026' : undefined),
+    PARENT_NAME: raw.PARENT_NAME ?? 'Priya Mehta',
+    PARENT_EMAIL: raw.PARENT_EMAIL ?? 'parent@d2learning.in',
+    PARENT_PASSWORD:
+      raw.PARENT_PASSWORD ?? (defaultDemoPasswordFallback ? 'Parent@2026' : undefined),
+    ENABLE_PARENT_PORTAL:
+      raw.ENABLE_PARENT_PORTAL !== undefined
+        ? raw.ENABLE_PARENT_PORTAL !== 'false' && raw.ENABLE_PARENT_PORTAL !== '0'
+        : true,
   });
 
   if (!parsed.success) {

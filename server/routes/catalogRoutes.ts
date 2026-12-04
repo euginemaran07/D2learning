@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
 import {
+  courseAudienceSchema,
   courseCreateSchema,
   courseUpdateSchema,
   faqUpsertSchema,
@@ -20,6 +21,7 @@ const courseListQuerySchema = paginationQuerySchema.extend({
   category: z.string().optional(),
   level: z.string().optional(),
   durationBucket: z.string().optional(),
+  audience: z.union([courseAudienceSchema, z.literal('all')]).optional(),
   minRating: z.coerce.number().min(0).max(5).optional(),
   status: z.enum(['draft', 'published', 'all']).optional(),
   instructorId: z.string().optional(),
@@ -33,11 +35,9 @@ export function createCatalogRouter(container: AppContainer): Router {
     try {
       const q = courseListQuerySchema.parse(req.query);
       const isAdmin = req.user?.role === 'admin';
-      const isOwnTeacher =
-        req.user?.role === 'teacher' && q.instructorId === req.user.sub;
+      const isOwnTeacher = req.user?.role === 'teacher' && q.instructorId === req.user.sub;
 
-      const statusFilter =
-        isAdmin || isOwnTeacher ? q.status ?? 'all' : 'published';
+      const statusFilter = isAdmin || isOwnTeacher ? (q.status ?? 'all') : 'published';
 
       const result = container.repos.courses.list({
         page: q.page,
@@ -48,6 +48,7 @@ export function createCatalogRouter(container: AppContainer): Router {
         category: q.category,
         level: q.level,
         durationBucket: q.durationBucket,
+        audience: q.audience,
         minRating: q.minRating,
         instructorId: q.instructorId,
         status: statusFilter,
@@ -113,6 +114,13 @@ export function createCatalogRouter(container: AppContainer): Router {
         imageUrl: req.body.imageUrl,
         syllabus: req.body.syllabus,
         outcomes: req.body.outcomes,
+        levelCode: req.body.levelCode,
+        audience: req.body.audience,
+        targetAudience: req.body.targetAudience,
+        weeklySchedule: req.body.weeklySchedule,
+        formatLabel: req.body.formatLabel,
+        priceUnit: req.body.priceUnit,
+        modulesCount: req.body.modulesCount,
         status: req.body.status,
       });
 
@@ -160,27 +168,22 @@ export function createCatalogRouter(container: AppContainer): Router {
     }
   );
 
-  router.delete(
-    '/courses/:id',
-    authenticate(container),
-    requireRole('admin'),
-    (req, res) => {
-      const id = String(req.params.id);
-      const deleted = container.repos.courses.delete(id);
-      if (!deleted) throw new NotFoundError('Course not found');
+  router.delete('/courses/:id', authenticate(container), requireRole('admin'), (req, res) => {
+    const id = String(req.params.id);
+    const deleted = container.repos.courses.delete(id);
+    if (!deleted) throw new NotFoundError('Course not found');
 
-      container.repos.auditLogs.log({
-        id: crypto.randomUUID(),
-        actorId: req.user!.sub,
-        action: 'COURSE_DELETED',
-        entityType: 'course',
-        entityId: id,
-        ipAddress: req.ip,
-      });
+    container.repos.auditLogs.log({
+      id: crypto.randomUUID(),
+      actorId: req.user!.sub,
+      action: 'COURSE_DELETED',
+      entityType: 'course',
+      entityId: id,
+      ipAddress: req.ip,
+    });
 
-      res.status(204).send();
-    }
-  );
+    res.status(204).send();
+  });
 
   // Programs
   router.get('/programs', optionalAuth(container), (req, res, next) => {
@@ -188,7 +191,7 @@ export function createCatalogRouter(container: AppContainer): Router {
       const q = paginationQuerySchema
         .extend({ status: z.enum(['draft', 'published', 'all']).optional() })
         .parse(req.query);
-      const status = req.user?.role === 'admin' ? q.status ?? 'all' : 'published';
+      const status = req.user?.role === 'admin' ? (q.status ?? 'all') : 'published';
       res.json(container.repos.programs.list({ ...q, status }));
     } catch (err) {
       next(err);
@@ -221,16 +224,11 @@ export function createCatalogRouter(container: AppContainer): Router {
     }
   );
 
-  router.delete(
-    '/programs/:id',
-    authenticate(container),
-    requireRole('admin'),
-    (req, res) => {
-      const ok = container.repos.programs.delete(String(req.params.id));
-      if (!ok) throw new NotFoundError('Program not found');
-      res.status(204).send();
-    }
-  );
+  router.delete('/programs/:id', authenticate(container), requireRole('admin'), (req, res) => {
+    const ok = container.repos.programs.delete(String(req.params.id));
+    if (!ok) throw new NotFoundError('Program not found');
+    res.status(204).send();
+  });
 
   // Mentors
   router.get('/mentors', (req, res, next) => {
@@ -289,16 +287,11 @@ export function createCatalogRouter(container: AppContainer): Router {
     }
   );
 
-  router.delete(
-    '/mentors/:id',
-    authenticate(container),
-    requireRole('admin'),
-    (req, res) => {
-      const ok = container.repos.mentors.delete(String(req.params.id));
-      if (!ok) throw new NotFoundError('Mentor not found');
-      res.status(204).send();
-    }
-  );
+  router.delete('/mentors/:id', authenticate(container), requireRole('admin'), (req, res) => {
+    const ok = container.repos.mentors.delete(String(req.params.id));
+    if (!ok) throw new NotFoundError('Mentor not found');
+    res.status(204).send();
+  });
 
   // FAQs
   router.get('/faqs', optionalAuth(container), (req, res) => {
@@ -332,17 +325,12 @@ export function createCatalogRouter(container: AppContainer): Router {
     }
   );
 
-  router.delete(
-    '/faqs/:id',
-    authenticate(container),
-    requireRole('admin'),
-    (req, res) => {
-      if (!container.repos.faqs.delete(String(req.params.id))) {
-        throw new NotFoundError('FAQ not found');
-      }
-      res.status(204).send();
+  router.delete('/faqs/:id', authenticate(container), requireRole('admin'), (req, res) => {
+    if (!container.repos.faqs.delete(String(req.params.id))) {
+      throw new NotFoundError('FAQ not found');
     }
-  );
+    res.status(204).send();
+  });
 
   // Site Settings
   router.get('/settings', (_req, res) => {

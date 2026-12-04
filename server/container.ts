@@ -6,14 +6,20 @@ import type {
   AttendanceRepository,
   AuditLogRepository,
   BatchRepository,
+  ClassTimingRepository,
   ContactRepository,
   CounselingRepository,
+  CourseRegistrationRepository,
   CourseRepository,
+  DocumentRepository,
   EnrollmentRepository,
   FaqRepository,
   FileRepository,
+  HeroSlideRepository,
+  InvoiceRepository,
   MentorRepository,
   NotificationRepository,
+  ParentStudentRepository,
   PasswordResetRepository,
   ProgramRepository,
   RefreshTokenRepository,
@@ -21,6 +27,7 @@ import type {
   ResourceRequestRepository,
   SessionRepository,
   SettingsRepository,
+  StudentProfileRepository,
   SubmissionRepository,
   UserRepository,
 } from './repositories/interfaces';
@@ -49,6 +56,15 @@ import {
   SqliteResourceRequestRepository,
   SqliteSettingsRepository,
 } from './repositories/sqlite/engagementRepo';
+import {
+  SqliteClassTimingRepository,
+  SqliteCourseRegistrationRepository,
+  SqliteDocumentRepository,
+  SqliteHeroSlideRepository,
+  SqliteInvoiceRepository,
+  SqliteParentStudentRepository,
+  SqliteStudentProfileRepository,
+} from './repositories/sqlite/platformRepo';
 import {
   SqlitePasswordResetRepository,
   SqliteRefreshTokenRepository,
@@ -87,6 +103,13 @@ export interface AppContainer {
     faqs: FaqRepository;
     settings: SettingsRepository;
     auditLogs: AuditLogRepository;
+    studentProfiles: StudentProfileRepository;
+    parentStudents: ParentStudentRepository;
+    registrations: CourseRegistrationRepository;
+    classTimings: ClassTimingRepository;
+    documents: DocumentRepository;
+    invoices: InvoiceRepository;
+    heroSlides: HeroSlideRepository;
   };
   services: {
     email: EmailService;
@@ -122,6 +145,13 @@ export function createContainer(db: Database.Database, appEnv: AppEnv): AppConta
       faqs: new SqliteFaqRepository(db),
       settings: new SqliteSettingsRepository(db),
       auditLogs: new SqliteAuditLogRepository(db),
+      studentProfiles: new SqliteStudentProfileRepository(db),
+      parentStudents: new SqliteParentStudentRepository(db),
+      registrations: new SqliteCourseRegistrationRepository(db),
+      classTimings: new SqliteClassTimingRepository(db),
+      documents: new SqliteDocumentRepository(db),
+      invoices: new SqliteInvoiceRepository(db),
+      heroSlides: new SqliteHeroSlideRepository(db),
     },
     services: {
       email: new ConsoleEmailService(),

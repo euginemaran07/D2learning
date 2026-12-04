@@ -35,8 +35,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsDTO = {
   tagline: 'Learn · Practice · Grow with D2 Learning',
   supportPhone: '+91 98765 43210',
   supportEmail: 'support@d2learning.in',
-  campusAddress:
-    '#42, Knowledge Park, Tech Innovation Hub, Outer Ring Road, Bengaluru 560103',
+  campusAddress: '#42, Knowledge Park, Tech Innovation Hub, Outer Ring Road, Bengaluru 560103',
   workingHoursWeekday: '8:30 AM – 8:30 PM IST',
   workingHoursSaturday: '9:00 AM – 6:00 PM IST',
   workingHoursSunday: 'Closed (Self-Paced LMS Active 24/7)',
@@ -53,6 +52,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsDTO = {
     { label: 'Learner Satisfaction', value: '95%' },
   ],
   nextCohortLabel: 'December 2026',
+  whatsappNumber: '919876543210',
+  enableParentPortal: true,
 };
 
 export class SqliteCounselingRepository implements CounselingRepository {
@@ -80,6 +81,9 @@ export class SqliteCounselingRepository implements CounselingRepository {
           preferred_slot: string;
           status: CounselingRequestDTO['status'];
           notes: string | null;
+          student_name: string | null;
+          level_code: string | null;
+          source: CounselingRequestDTO['source'] | null;
           created_at: string;
           updated_at: string;
         }
@@ -99,6 +103,9 @@ export class SqliteCounselingRepository implements CounselingRepository {
       preferredSlot: row.preferred_slot,
       status: row.status,
       notes: row.notes,
+      studentName: row.student_name,
+      levelCode: row.level_code ?? 'LEVEL_1',
+      source: row.source ?? 'demo',
       createdAt: row.created_at,
       updatedAt: row.updated_at,
     };
@@ -158,6 +165,9 @@ export class SqliteCounselingRepository implements CounselingRepository {
       preferred_slot: string;
       status: CounselingRequestDTO['status'];
       notes: string | null;
+      student_name: string | null;
+      level_code: string | null;
+      source: CounselingRequestDTO['source'] | null;
       created_at: string;
       updated_at: string;
     }[];
@@ -176,6 +186,9 @@ export class SqliteCounselingRepository implements CounselingRepository {
         preferredSlot: row.preferred_slot,
         status: row.status,
         notes: row.notes,
+        studentName: row.student_name,
+        levelCode: row.level_code ?? 'LEVEL_1',
+        source: row.source ?? 'demo',
         createdAt: row.created_at,
         updatedAt: row.updated_at,
       })),
@@ -192,11 +205,14 @@ export class SqliteCounselingRepository implements CounselingRepository {
     track: string;
     topic: string | null;
     preferredSlot: string;
+    studentName?: string | null;
+    levelCode?: string;
+    source?: CounselingRequestDTO['source'];
   }): CounselingRequestDTO {
     this.db
       .prepare(
-        `INSERT INTO counseling_requests (id, student_id, full_name, phone, email, track, topic, preferred_slot)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+        `INSERT INTO counseling_requests (id, student_id, full_name, phone, email, track, topic, preferred_slot, student_name, level_code, source)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
         input.id,
@@ -206,7 +222,10 @@ export class SqliteCounselingRepository implements CounselingRepository {
         input.email,
         input.track,
         input.topic,
-        input.preferredSlot
+        input.preferredSlot,
+        input.studentName ?? null,
+        input.levelCode ?? 'LEVEL_1',
+        input.source ?? 'demo'
       );
     const created = this.findById(input.id);
     if (!created) throw new Error('Failed to create counseling request');
@@ -242,7 +261,9 @@ export class SqliteCounselingRepository implements CounselingRepository {
 
   countOpen(): number {
     const row = this.db
-      .prepare("SELECT COUNT(*) AS cnt FROM counseling_requests WHERE status IN ('new', 'scheduled')")
+      .prepare(
+        "SELECT COUNT(*) AS cnt FROM counseling_requests WHERE status IN ('new', 'scheduled')"
+      )
       .get() as { cnt: number };
     return row.cnt;
   }
@@ -297,8 +318,7 @@ export class SqliteResourceRepository implements ResourceRepository {
 
   findById(id: string): ResourceDTO | null {
     const row = this.db.prepare('SELECT * FROM resources WHERE id = ?').get(id) as
-      | ResourceRow
-      | undefined;
+      ResourceRow | undefined;
     return row ? mapResource(row) : null;
   }
 
@@ -433,7 +453,9 @@ export class SqliteResourceRepository implements ResourceRepository {
 export class SqliteResourceRequestRepository implements ResourceRequestRepository {
   constructor(private readonly db: Database.Database) {}
 
-  list(filter: ListQuery & { userId?: string; status?: string }): PaginatedResponse<ResourceRequestDTO> {
+  list(
+    filter: ListQuery & { userId?: string; status?: string }
+  ): PaginatedResponse<ResourceRequestDTO> {
     const conditions: string[] = [];
     const params: unknown[] = [];
 
@@ -547,9 +569,7 @@ export class SqliteResourceRequestRepository implements ResourceRequestRepositor
       .prepare('UPDATE resource_requests SET status = ?, admin_notes = ? WHERE id = ?')
       .run(status, adminNotes, id);
     if (res.changes === 0) return null;
-    const row = this.db
-      .prepare('SELECT * FROM resource_requests WHERE id = ?')
-      .get(id) as {
+    const row = this.db.prepare('SELECT * FROM resource_requests WHERE id = ?').get(id) as {
       id: string;
       user_id: string | null;
       requester_name: string | null;
@@ -580,9 +600,7 @@ export class SqliteContactRepository implements ContactRepository {
   constructor(private readonly db: Database.Database) {}
 
   findById(id: string): ContactMessageDTO | null {
-    const row = this.db
-      .prepare('SELECT * FROM contact_messages WHERE id = ?')
-      .get(id) as
+    const row = this.db.prepare('SELECT * FROM contact_messages WHERE id = ?').get(id) as
       | {
           id: string;
           full_name: string;
@@ -623,7 +641,9 @@ export class SqliteContactRepository implements ContactRepository {
       params.push(filter.status);
     }
     if (filter.search?.trim()) {
-      conditions.push('(lower(full_name) LIKE ? OR lower(email) LIKE ? OR lower(subject) LIKE ?)');
+      conditions.push(
+        '(lower(full_name) LIKE ? OR lower(email) LIKE ? OR lower(subject) LIKE ?)'
+      );
       const term = `%${filter.search.trim().toLowerCase()}%`;
       params.push(term, term, term);
     }
@@ -742,7 +762,9 @@ export class SqliteAnnouncementRepository implements AnnouncementRepository {
         );
         params.push(filter.role, ...filter.courseIds);
       } else {
-        conditions.push("((a.target_role = 'all' OR a.target_role = ?) AND a.course_id IS NULL)");
+        conditions.push(
+          "((a.target_role = 'all' OR a.target_role = ?) AND a.course_id IS NULL)"
+        );
         params.push(filter.role);
       }
     }
@@ -804,7 +826,14 @@ export class SqliteAnnouncementRepository implements AnnouncementRepository {
         `INSERT INTO announcements (id, author_id, title, body, target_role, course_id)
          VALUES (?, ?, ?, ?, ?, ?)`
       )
-      .run(input.id, input.authorId, input.title, input.body, input.targetRole, input.courseId);
+      .run(
+        input.id,
+        input.authorId,
+        input.title,
+        input.body,
+        input.targetRole,
+        input.courseId
+      );
 
     const row = this.db
       .prepare(
@@ -894,9 +923,7 @@ export class SqliteNotificationRepository implements NotificationRepository {
         'INSERT INTO notifications (id, user_id, title, body, link) VALUES (?, ?, ?, ?, ?)'
       )
       .run(input.id, input.userId, input.title, input.body, input.link ?? null);
-    const row = this.db
-      .prepare('SELECT * FROM notifications WHERE id = ?')
-      .get(input.id) as {
+    const row = this.db.prepare('SELECT * FROM notifications WHERE id = ?').get(input.id) as {
       id: string;
       user_id: string;
       title: string;
@@ -1052,7 +1079,9 @@ export class SqliteFaqRepository implements FaqRepository {
     if (!row) return null;
 
     this.db
-      .prepare('UPDATE faqs SET question = ?, answer = ?, sort_order = ?, is_published = ? WHERE id = ?')
+      .prepare(
+        'UPDATE faqs SET question = ?, answer = ?, sort_order = ?, is_published = ? WHERE id = ?'
+      )
       .run(
         patch.question ?? row.question,
         patch.answer ?? row.answer,
@@ -1131,7 +1160,9 @@ export class SqliteAuditLogRepository implements AuditLogRepository {
       );
   }
 
-  list(filter: ListQuery & { actorId?: string; action?: string }): PaginatedResponse<AuditLogDTO> {
+  list(
+    filter: ListQuery & { actorId?: string; action?: string }
+  ): PaginatedResponse<AuditLogDTO> {
     const conditions: string[] = [];
     const params: unknown[] = [];
 

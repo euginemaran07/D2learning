@@ -192,24 +192,32 @@ export class SqliteSessionRepository implements SessionRepository {
   findById(id: string): SessionDTO | null {
     const row = this.db
       .prepare(
-        `SELECT s.*, c.title AS course_title, b.name AS batch_name
+        `SELECT s.*, c.title AS course_title, b.name AS batch_name,
+                u_t.name AS teacher_name, u_s.name AS student_name
          FROM sessions s
          JOIN courses c ON c.id = s.course_id
-         JOIN batches b ON b.id = s.batch_id
+         LEFT JOIN batches b ON b.id = s.batch_id
+         LEFT JOIN users u_t ON u_t.id = COALESCE(s.teacher_id, b.teacher_id, c.instructor_id)
+         LEFT JOIN users u_s ON u_s.id = s.student_id
          WHERE s.id = ?`
       )
       .get(id) as
       | {
           id: string;
-          batch_id: string;
+          batch_id: string | null;
           course_id: string;
           course_title: string;
-          batch_name: string;
+          batch_name: string | null;
+          teacher_id: string | null;
+          teacher_name: string | null;
+          student_id: string | null;
+          student_name: string | null;
           title: string;
           session_date: string;
           duration_minutes: number;
           meeting_url: string | null;
           notes: string | null;
+          status: SessionDTO['status'];
           created_at: string;
         }
       | undefined;
@@ -219,12 +227,17 @@ export class SqliteSessionRepository implements SessionRepository {
       batchId: row.batch_id,
       courseId: row.course_id,
       courseTitle: row.course_title,
-      batchName: row.batch_name,
+      batchName: row.batch_name ?? undefined,
+      teacherId: row.teacher_id,
+      teacherName: row.teacher_name,
+      studentId: row.student_id,
+      studentName: row.student_name,
       title: row.title,
       sessionDate: row.session_date,
       durationMinutes: row.duration_minutes,
       meetingUrl: row.meeting_url,
       notes: row.notes,
+      status: row.status ?? 'scheduled',
       createdAt: row.created_at,
     };
   }
@@ -249,20 +262,20 @@ export class SqliteSessionRepository implements SessionRepository {
       params.push(filter.batchId);
     }
     if (filter.teacherId) {
-      conditions.push('(b.teacher_id = ? OR c.instructor_id = ?)');
-      params.push(filter.teacherId, filter.teacherId);
+      conditions.push('(s.teacher_id = ? OR b.teacher_id = ? OR c.instructor_id = ?)');
+      params.push(filter.teacherId, filter.teacherId, filter.teacherId);
     }
     if (filter.studentId) {
       conditions.push(
-        "EXISTS (SELECT 1 FROM enrollments e WHERE e.course_id = s.course_id AND e.user_id = ? AND e.status IN ('approved', 'completed'))"
+        "(s.student_id = ? OR EXISTS (SELECT 1 FROM enrollments e WHERE e.course_id = s.course_id AND e.user_id = ? AND e.status IN ('approved', 'completed')))"
       );
-      params.push(filter.studentId);
+      params.push(filter.studentId, filter.studentId);
     }
 
     const { whereSql } = buildWhereClause(conditions, params);
     const totalRow = this.db
       .prepare(
-        `SELECT COUNT(*) AS cnt FROM sessions s JOIN batches b ON b.id = s.batch_id JOIN courses c ON c.id = s.course_id ${whereSql}`
+        `SELECT COUNT(*) AS cnt FROM sessions s LEFT JOIN batches b ON b.id = s.batch_id JOIN courses c ON c.id = s.course_id ${whereSql}`
       )
       .get(...params) as { cnt: number };
     const meta = buildPaginationMeta(filter.page, filter.limit, totalRow.cnt);
@@ -270,24 +283,32 @@ export class SqliteSessionRepository implements SessionRepository {
 
     const rows = this.db
       .prepare(
-        `SELECT s.*, c.title AS course_title, b.name AS batch_name
+        `SELECT s.*, c.title AS course_title, b.name AS batch_name,
+                u_t.name AS teacher_name, u_s.name AS student_name
          FROM sessions s
-         JOIN batches b ON b.id = s.batch_id
+         LEFT JOIN batches b ON b.id = s.batch_id
          JOIN courses c ON c.id = s.course_id
+         LEFT JOIN users u_t ON u_t.id = COALESCE(s.teacher_id, b.teacher_id, c.instructor_id)
+         LEFT JOIN users u_s ON u_s.id = s.student_id
          ${whereSql}
          ORDER BY s.session_date ASC LIMIT ? OFFSET ?`
       )
       .all(...params, meta.limit, offset) as {
       id: string;
-      batch_id: string;
+      batch_id: string | null;
       course_id: string;
       course_title: string;
-      batch_name: string;
+      batch_name: string | null;
+      teacher_id: string | null;
+      teacher_name: string | null;
+      student_id: string | null;
+      student_name: string | null;
       title: string;
       session_date: string;
       duration_minutes: number;
       meeting_url: string | null;
       notes: string | null;
+      status: SessionDTO['status'];
       created_at: string;
     }[];
 
@@ -297,12 +318,17 @@ export class SqliteSessionRepository implements SessionRepository {
         batchId: row.batch_id,
         courseId: row.course_id,
         courseTitle: row.course_title,
-        batchName: row.batch_name,
+        batchName: row.batch_name ?? undefined,
+        teacherId: row.teacher_id,
+        teacherName: row.teacher_name,
+        studentId: row.student_id,
+        studentName: row.student_name,
         title: row.title,
         sessionDate: row.session_date,
         durationMinutes: row.duration_minutes,
         meetingUrl: row.meeting_url,
         notes: row.notes,
+        status: row.status ?? 'scheduled',
         createdAt: row.created_at,
       })),
       meta,
@@ -312,18 +338,21 @@ export class SqliteSessionRepository implements SessionRepository {
   create(input: Omit<SessionDTO, 'createdAt' | 'courseTitle' | 'batchName'>): SessionDTO {
     this.db
       .prepare(
-        `INSERT INTO sessions (id, batch_id, course_id, title, session_date, duration_minutes, meeting_url, notes)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+        `INSERT INTO sessions (id, batch_id, course_id, teacher_id, student_id, title, session_date, duration_minutes, meeting_url, notes, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
         input.id,
-        input.batchId,
+        input.batchId ?? null,
         input.courseId,
+        input.teacherId ?? null,
+        input.studentId ?? null,
         input.title,
         input.sessionDate,
         input.durationMinutes,
         input.meetingUrl,
-        input.notes
+        input.notes,
+        input.status ?? 'scheduled'
       );
     const created = this.findById(input.id);
     if (!created) throw new Error('Failed to create session');
@@ -401,7 +430,12 @@ export class SqliteEnrollmentRepository implements EnrollmentRepository {
   }
 
   list(
-    filter: ListQuery & { userId?: string; courseId?: string; teacherId?: string; status?: string }
+    filter: ListQuery & {
+      userId?: string;
+      courseId?: string;
+      teacherId?: string;
+      status?: string;
+    }
   ): PaginatedResponse<EnrollmentDTO> {
     const conditions: string[] = [];
     const params: unknown[] = [];
@@ -577,9 +611,11 @@ export class SqliteAttendanceRepository implements AttendanceRepository {
          JOIN users u ON u.id = a.student_id
          WHERE a.student_id = ?
          ORDER BY s.session_date DESC`;
-    const rows = (courseId
-      ? this.db.prepare(sql).all(studentId, courseId)
-      : this.db.prepare(sql).all(studentId)) as {
+    const rows = (
+      courseId
+        ? this.db.prepare(sql).all(studentId, courseId)
+        : this.db.prepare(sql).all(studentId)
+    ) as {
       id: string;
       session_id: string;
       student_id: string;

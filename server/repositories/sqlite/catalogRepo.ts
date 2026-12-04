@@ -43,6 +43,13 @@ interface CourseRow {
   image_url: string;
   syllabus_json: string;
   outcomes_json: string;
+  level_code?: string;
+  audience?: 'students' | 'professionals';
+  target_audience?: string;
+  weekly_schedule?: string;
+  format_label?: string;
+  price_unit?: string;
+  modules_count?: number;
   status: PublishStatus;
   created_at: string;
   updated_at: string;
@@ -73,6 +80,13 @@ function mapCourse(row: CourseRow): CourseDTO {
     imageUrl: row.image_url,
     syllabus: safeJsonParse<string[]>(row.syllabus_json, []),
     outcomes: safeJsonParse<string[]>(row.outcomes_json, []),
+    levelCode: row.level_code ?? 'LEVEL_1',
+    audience: row.audience ?? 'students',
+    targetAudience: row.target_audience ?? 'Students & Beginners',
+    weeklySchedule: row.weekly_schedule ?? '3 Sessions / Week',
+    formatLabel: row.format_label ?? '1-on-1 & Small Cohorts',
+    priceUnit: row.price_unit ?? '/ mo',
+    modulesCount: row.modules_count ?? 42,
     status: row.status,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -84,15 +98,13 @@ export class SqliteCourseRepository implements CourseRepository {
 
   findById(id: string): CourseDTO | null {
     const row = this.db.prepare('SELECT * FROM courses WHERE id = ?').get(id) as
-      | CourseRow
-      | undefined;
+      CourseRow | undefined;
     return row ? mapCourse(row) : null;
   }
 
   findBySlug(slug: string): CourseDTO | null {
     const row = this.db.prepare('SELECT * FROM courses WHERE slug = ?').get(slug) as
-      | CourseRow
-      | undefined;
+      CourseRow | undefined;
     return row ? mapCourse(row) : null;
   }
 
@@ -105,14 +117,20 @@ export class SqliteCourseRepository implements CourseRepository {
       params.push(filter.status);
     }
     if (filter.category) {
-      const cats = filter.category.split(',').map((s) => s.trim()).filter(Boolean);
+      const cats = filter.category
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
       if (cats.length > 0) {
         conditions.push(`category IN (${cats.map(() => '?').join(',')})`);
         params.push(...cats);
       }
     }
     if (filter.level) {
-      const lvls = filter.level.split(',').map((s) => s.trim()).filter(Boolean);
+      const lvls = filter.level
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
       if (lvls.length > 0) {
         conditions.push(`level IN (${lvls.map(() => '?').join(',')})`);
         params.push(...lvls);
@@ -129,6 +147,10 @@ export class SqliteCourseRepository implements CourseRepository {
     if (filter.instructorId) {
       conditions.push('instructor_id = ?');
       params.push(filter.instructorId);
+    }
+    if (filter.audience && filter.audience !== 'all') {
+      conditions.push('audience = ?');
+      params.push(filter.audience);
     }
     if (filter.search?.trim()) {
       conditions.push(
@@ -149,7 +171,8 @@ export class SqliteCourseRepository implements CourseRepository {
     if (filter.sort === 'rating') orderClause = 'rating DESC, popularity_rank ASC';
     else if (filter.sort === 'newest') orderClause = 'is_new DESC, created_at DESC';
     else if (filter.sort === 'price-asc') orderClause = 'price_inr ASC, popularity_rank ASC';
-    else if (filter.sort === 'title') orderClause = `title ${filter.order === 'desc' ? 'DESC' : 'ASC'}`;
+    else if (filter.sort === 'title')
+      orderClause = `title ${filter.order === 'desc' ? 'DESC' : 'ASC'}`;
 
     const rows = this.db
       .prepare(`SELECT * FROM courses ${whereSql} ORDER BY ${orderClause} LIMIT ? OFFSET ?`)
@@ -166,8 +189,9 @@ export class SqliteCourseRepository implements CourseRepository {
           instructor_name, instructor_initials, instructor_role, duration_label,
           duration_bucket, lessons_label, original_price_inr, price_inr,
           is_free, is_new, rating, review_count, popularity_rank,
-          image_url, syllabus_json, outcomes_json, status
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          image_url, syllabus_json, outcomes_json, level_code, audience,
+          target_audience, weekly_schedule, format_label, price_unit, modules_count, status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
         input.id,
@@ -193,6 +217,13 @@ export class SqliteCourseRepository implements CourseRepository {
         input.imageUrl,
         JSON.stringify(input.syllabus),
         JSON.stringify(input.outcomes),
+        input.levelCode ?? 'LEVEL_1',
+        input.audience ?? 'students',
+        input.targetAudience ?? 'Students & Beginners',
+        input.weeklySchedule ?? '3 Sessions / Week',
+        input.formatLabel ?? '1-on-1 & Small Cohorts',
+        input.priceUnit ?? '/ mo',
+        input.modulesCount ?? 42,
         input.status
       );
 
@@ -230,6 +261,13 @@ export class SqliteCourseRepository implements CourseRepository {
       imageUrl: ['image_url', (v) => v],
       syllabus: ['syllabus_json', (v) => JSON.stringify(v)],
       outcomes: ['outcomes_json', (v) => JSON.stringify(v)],
+      levelCode: ['level_code', (v) => v],
+      audience: ['audience', (v) => v],
+      targetAudience: ['target_audience', (v) => v],
+      weeklySchedule: ['weekly_schedule', (v) => v],
+      formatLabel: ['format_label', (v) => v],
+      priceUnit: ['price_unit', (v) => v],
+      modulesCount: ['modules_count', (v) => v],
       status: ['status', (v) => v],
     };
 
@@ -321,8 +359,7 @@ export class SqliteProgramRepository implements ProgramRepository {
 
   findById(id: string): ProgramDTO | null {
     const row = this.db.prepare('SELECT * FROM programs WHERE id = ?').get(id) as
-      | ProgramRow
-      | undefined;
+      ProgramRow | undefined;
     return row ? mapProgram(row) : null;
   }
 
@@ -476,8 +513,7 @@ export class SqliteMentorRepository implements MentorRepository {
 
   findById(id: string): MentorDTO | null {
     const row = this.db.prepare('SELECT * FROM mentors WHERE id = ?').get(id) as
-      | MentorRow
-      | undefined;
+      MentorRow | undefined;
     return row ? mapMentor(row) : null;
   }
 
@@ -490,7 +526,9 @@ export class SqliteMentorRepository implements MentorRepository {
       params.push(filter.featured ? 1 : 0);
     }
     if (filter.search?.trim()) {
-      conditions.push('(lower(name) LIKE ? OR lower(role) LIKE ? OR lower(core_skills) LIKE ?)');
+      conditions.push(
+        '(lower(name) LIKE ? OR lower(role) LIKE ? OR lower(core_skills) LIKE ?)'
+      );
       const term = `%${filter.search.trim().toLowerCase()}%`;
       params.push(term, term, term);
     }
@@ -503,7 +541,9 @@ export class SqliteMentorRepository implements MentorRepository {
     const offset = (meta.page - 1) * meta.limit;
 
     const rows = this.db
-      .prepare(`SELECT * FROM mentors ${whereSql} ORDER BY featured DESC, created_at ASC LIMIT ? OFFSET ?`)
+      .prepare(
+        `SELECT * FROM mentors ${whereSql} ORDER BY featured DESC, created_at ASC LIMIT ? OFFSET ?`
+      )
       .all(...params, meta.limit, offset) as MentorRow[];
 
     return { data: rows.map(mapMentor), meta };

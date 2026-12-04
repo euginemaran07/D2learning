@@ -30,6 +30,10 @@ const testEnv: AppEnv = {
   STUDENT_NAME: 'Rohan Mehta',
   STUDENT_EMAIL: 'rohan.student@d2learning.in',
   STUDENT_PASSWORD: 'Student@2026',
+  PARENT_NAME: 'Priya Mehta',
+  PARENT_EMAIL: 'parent@d2learning.in',
+  PARENT_PASSWORD: 'Parent@2026',
+  ENABLE_PARENT_PORTAL: true,
 };
 
 function extractCookieValue(setCookies: string | string[] | undefined, name: string): string {

@@ -38,7 +38,17 @@ export function createEngagementRouter(container: AppContainer): Router {
     (_req, res) => {
       const { data } = container.repos.counseling.list({ page: 1, limit: 100 });
       const csv = toCsv(
-        ['ID', 'Name', 'Phone', 'Email', 'Track', 'Preferred Slot', 'Counselor', 'Status', 'Created At'],
+        [
+          'ID',
+          'Name',
+          'Phone',
+          'Email',
+          'Track',
+          'Preferred Slot',
+          'Counselor',
+          'Status',
+          'Created At',
+        ],
         data.map((c) => [
           c.id,
           c.fullName,
@@ -90,6 +100,9 @@ export function createEngagementRouter(container: AppContainer): Router {
         track: req.body.track,
         topic: req.body.topic ?? null,
         preferredSlot: req.body.preferredSlot,
+        studentName: req.body.studentName ?? null,
+        levelCode: req.body.levelCode ?? 'LEVEL_1',
+        source: req.body.source ?? 'demo',
       });
 
       res.status(201).json({ data: created });
@@ -108,8 +121,7 @@ export function createEngagementRouter(container: AppContainer): Router {
         if (existing.studentId !== req.user!.sub) {
           throw new ForbiddenError('You can only update your own counseling requests');
         }
-        const allowedStatus =
-          req.body.status === 'cancelled' || req.body.status === undefined;
+        const allowedStatus = req.body.status === 'cancelled' || req.body.status === undefined;
         if (!allowedStatus || req.body.counselorId !== undefined) {
           throw new ForbiddenError('Students may only cancel or reschedule their slot');
         }
@@ -155,7 +167,7 @@ export function createEngagementRouter(container: AppContainer): Router {
 
       const result = container.repos.resources.list({
         ...q,
-        visibility: isStaff ? q.visibility ?? 'all' : isStudent ? 'all' : 'public',
+        visibility: isStaff ? (q.visibility ?? 'all') : isStudent ? 'all' : 'public',
         includeEnrolledForUser: Boolean(isStaff || isStudent),
       });
 
@@ -164,10 +176,7 @@ export function createEngagementRouter(container: AppContainer): Router {
           (r) =>
             r.visibility === 'public' ||
             (r.courseId !== null &&
-              container.repos.enrollments.isUserEnrolledInCourse(
-                req.user!.sub,
-                r.courseId
-              ))
+              container.repos.enrollments.isUserEnrolledInCourse(req.user!.sub, r.courseId))
         );
       }
 
@@ -188,10 +197,7 @@ export function createEngagementRouter(container: AppContainer): Router {
       const isStaff = req.user.role === 'admin' || req.user.role === 'teacher';
       const enrolled =
         resource.courseId !== null &&
-        container.repos.enrollments.isUserEnrolledInCourse(
-          req.user.sub,
-          resource.courseId
-        );
+        container.repos.enrollments.isUserEnrolledInCourse(req.user.sub, resource.courseId);
       if (!isStaff && !enrolled) {
         throw new ForbiddenError('Enroll in the linked course to access this resource');
       }
@@ -207,9 +213,7 @@ export function createEngagementRouter(container: AppContainer): Router {
           'Content-Disposition',
           `attachment; filename="${encodeURIComponent(file.originalName)}"`
         );
-        fs.createReadStream(container.services.storage.getFilePath(file.storedName)).pipe(
-          res
-        );
+        fs.createReadStream(container.services.storage.getFilePath(file.storedName)).pipe(res);
         return;
       }
     }
@@ -239,7 +243,9 @@ export function createEngagementRouter(container: AppContainer): Router {
     (req, res) => {
       if (req.user!.role === 'teacher') {
         if (!req.body.courseId) {
-          throw new ForbiddenError('Teachers must attach uploaded resources to one of their courses');
+          throw new ForbiddenError(
+            'Teachers must attach uploaded resources to one of their courses'
+          );
         }
         const course = container.repos.courses.findById(req.body.courseId);
         if (!course || course.instructorId !== req.user!.sub) {
@@ -345,21 +351,16 @@ export function createEngagementRouter(container: AppContainer): Router {
     res.status(201).json({ data: created });
   });
 
-  router.get(
-    '/contact',
-    authenticate(container),
-    requireRole('admin'),
-    (req, res, next) => {
-      try {
-        const q = paginationQuerySchema
-          .extend({ status: z.string().optional() })
-          .parse(req.query);
-        res.json(container.repos.contacts.list(q));
-      } catch (err) {
-        next(err);
-      }
+  router.get('/contact', authenticate(container), requireRole('admin'), (req, res, next) => {
+    try {
+      const q = paginationQuerySchema
+        .extend({ status: z.string().optional() })
+        .parse(req.query);
+      res.json(container.repos.contacts.list(q));
+    } catch (err) {
+      next(err);
     }
-  );
+  });
 
   router.patch(
     '/contact/:id',
@@ -384,10 +385,10 @@ export function createEngagementRouter(container: AppContainer): Router {
               .data.filter((e) => e.status === 'approved' || e.status === 'completed')
               .map((e) => e.courseId)
           : req.user!.role === 'teacher'
-          ? container.repos.courses
-              .list({ page: 1, limit: 100, instructorId: req.user!.sub, status: 'all' })
-              .data.map((c) => c.id)
-          : undefined;
+            ? container.repos.courses
+                .list({ page: 1, limit: 100, instructorId: req.user!.sub, status: 'all' })
+                .data.map((c) => c.id)
+            : undefined;
 
       res.json(
         container.repos.announcements.list({
@@ -409,7 +410,9 @@ export function createEngagementRouter(container: AppContainer): Router {
     (req, res) => {
       if (req.user!.role === 'teacher') {
         if (!req.body.courseId) {
-          throw new ForbiddenError('Teachers may only post announcements to their assigned courses');
+          throw new ForbiddenError(
+            'Teachers may only post announcements to their assigned courses'
+          );
         }
         const course = container.repos.courses.findById(req.body.courseId);
         if (!course || course.instructorId !== req.user!.sub) {
@@ -450,10 +453,7 @@ export function createEngagementRouter(container: AppContainer): Router {
   });
 
   router.patch('/notifications/:id/read', authenticate(container), (req, res) => {
-    const ok = container.repos.notifications.markRead(
-      String(req.params.id),
-      req.user!.sub
-    );
+    const ok = container.repos.notifications.markRead(String(req.params.id), req.user!.sub);
     if (!ok) throw new NotFoundError('Notification not found');
     res.json({ ok: true });
   });
@@ -521,10 +521,7 @@ export function createEngagementRouter(container: AppContainer): Router {
         file.uploadedBy === req.user.sub;
       const isEnrolled =
         file.courseId !== null &&
-        container.repos.enrollments.isUserEnrolledInCourse(
-          req.user.sub,
-          file.courseId
-        );
+        container.repos.enrollments.isUserEnrolledInCourse(req.user.sub, file.courseId);
       if (!isStaffOrOwner && !isEnrolled) {
         throw new ForbiddenError('You do not have access to this file');
       }
@@ -539,60 +536,48 @@ export function createEngagementRouter(container: AppContainer): Router {
       'Content-Disposition',
       `attachment; filename="${encodeURIComponent(file.originalName)}"`
     );
-    fs.createReadStream(container.services.storage.getFilePath(file.storedName)).pipe(
-      res
-    );
+    fs.createReadStream(container.services.storage.getFilePath(file.storedName)).pipe(res);
   });
 
   // Admin Users Management & CSV Export
-  router.get(
-    '/users/export',
-    authenticate(container),
-    requireRole('admin'),
-    (_req, res) => {
-      const { data } = container.repos.users.list({ page: 1, limit: 100 });
-      const csv = toCsv(
-        ['ID', 'Name', 'Email', 'Role', 'Phone', 'Track', 'Active', 'Created At'],
-        data.map((u) => [
-          u.id,
-          u.name,
-          u.email,
-          u.role,
-          u.phone ?? '',
-          u.track ?? '',
-          u.isActive ? 'Yes' : 'No',
-          u.createdAt,
-        ])
-      );
-      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-      res.setHeader('Content-Disposition', 'attachment; filename="users.csv"');
-      res.send(csv);
-    }
-  );
+  router.get('/users/export', authenticate(container), requireRole('admin'), (_req, res) => {
+    const { data } = container.repos.users.list({ page: 1, limit: 100 });
+    const csv = toCsv(
+      ['ID', 'Name', 'Email', 'Role', 'Phone', 'Track', 'Active', 'Created At'],
+      data.map((u) => [
+        u.id,
+        u.name,
+        u.email,
+        u.role,
+        u.phone ?? '',
+        u.track ?? '',
+        u.isActive ? 'Yes' : 'No',
+        u.createdAt,
+      ])
+    );
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="users.csv"');
+    res.send(csv);
+  });
 
-  router.get(
-    '/users',
-    authenticate(container),
-    requireRole('admin'),
-    (req, res, next) => {
-      try {
-        const q = paginationQuerySchema
-          .extend({
-            role: userRoleSchema.optional(),
-            isActive: z.enum(['true', 'false']).optional(),
-          })
-          .parse(req.query);
-        res.json(
-          container.repos.users.list({
-            ...q,
-            isActive: q.isActive === undefined ? undefined : q.isActive === 'true',
-          })
-        );
-      } catch (err) {
-        next(err);
-      }
+  router.get('/users', authenticate(container), requireRole('admin'), (req, res, next) => {
+    try {
+      const q = paginationQuerySchema
+        .extend({
+          role: userRoleSchema.optional(),
+          isActive: z.enum(['true', 'false']).optional(),
+        })
+        .parse(req.query);
+      res.json(
+        container.repos.users.list({
+          ...q,
+          isActive: q.isActive === undefined ? undefined : q.isActive === 'true',
+        })
+      );
+    } catch (err) {
+      next(err);
     }
-  );
+  });
 
   router.post(
     '/users',
@@ -706,31 +691,26 @@ export function createEngagementRouter(container: AppContainer): Router {
   );
 
   // Role Dashboard Stats & Audit Logs
-  router.get(
-    '/admin/stats',
-    authenticate(container),
-    requireRole('admin'),
-    (_req, res) => {
-      const roleCounts = container.repos.users.countByRole();
-      const enrollmentsByStatus = container.repos.enrollments.countByStatus();
-      const pendingEnrollments =
-        enrollmentsByStatus.find((s) => s.status === 'pending')?.count ?? 0;
+  router.get('/admin/stats', authenticate(container), requireRole('admin'), (_req, res) => {
+    const roleCounts = container.repos.users.countByRole();
+    const enrollmentsByStatus = container.repos.enrollments.countByStatus();
+    const pendingEnrollments =
+      enrollmentsByStatus.find((s) => s.status === 'pending')?.count ?? 0;
 
-      res.json({
-        data: {
-          students: roleCounts.student,
-          teachers: roleCounts.teacher,
-          activeCourses: container.repos.courses.countActive(),
-          pendingEnrollments,
-          openCounseling: container.repos.counseling.countOpen(),
-          unreadMessages: container.repos.contacts.countUnread(),
-          enrollmentsByStatus,
-          coursesByCategory: container.repos.courses.countByCategory(),
-          recentAudit: container.repos.auditLogs.list({ page: 1, limit: 10 }).data,
-        },
-      });
-    }
-  );
+    res.json({
+      data: {
+        students: roleCounts.student,
+        teachers: roleCounts.teacher,
+        activeCourses: container.repos.courses.countActive(),
+        pendingEnrollments,
+        openCounseling: container.repos.counseling.countOpen(),
+        unreadMessages: container.repos.contacts.countUnread(),
+        enrollmentsByStatus,
+        coursesByCategory: container.repos.courses.countByCategory(),
+        recentAudit: container.repos.auditLogs.list({ page: 1, limit: 10 }).data,
+      },
+    });
+  });
 
   router.get(
     '/admin/audit-logs',
@@ -787,43 +767,40 @@ export function createEngagementRouter(container: AppContainer): Router {
     }
   );
 
-  router.get(
-    '/student/stats',
-    authenticate(container),
-    requireRole('student'),
-    (req, res) => {
-      const enrollments = container.repos.enrollments.list({
-        page: 1,
-        limit: 50,
-        userId: req.user!.sub,
-      }).data;
-      const sessions = container.repos.sessions.list({
-        page: 1,
-        limit: 20,
-        studentId: req.user!.sub,
-      }).data;
-      const assignments = container.repos.assignments.list({
-        page: 1,
-        limit: 20,
-        studentId: req.user!.sub,
-      }).data;
-      const counseling = container.repos.counseling.list({
-        page: 1,
-        limit: 20,
-        studentId: req.user!.sub,
-      }).data;
+  router.get('/student/stats', authenticate(container), requireRole('student'), (req, res) => {
+    const enrollments = container.repos.enrollments.list({
+      page: 1,
+      limit: 50,
+      userId: req.user!.sub,
+    }).data;
+    const sessions = container.repos.sessions.list({
+      page: 1,
+      limit: 20,
+      studentId: req.user!.sub,
+    }).data;
+    const assignments = container.repos.assignments.list({
+      page: 1,
+      limit: 20,
+      studentId: req.user!.sub,
+    }).data;
+    const counseling = container.repos.counseling.list({
+      page: 1,
+      limit: 20,
+      studentId: req.user!.sub,
+    }).data;
 
-      res.json({
-        data: {
-          enrolledCount: enrollments.filter((e) => e.status === 'approved' || e.status === 'completed').length,
-          pendingEnrollments: enrollments.filter((e) => e.status === 'pending').length,
-          upcomingSessions: sessions.length,
-          assignmentsCount: assignments.length,
-          counselingCount: counseling.length,
-        },
-      });
-    }
-  );
+    res.json({
+      data: {
+        enrolledCount: enrollments.filter(
+          (e) => e.status === 'approved' || e.status === 'completed'
+        ).length,
+        pendingEnrollments: enrollments.filter((e) => e.status === 'pending').length,
+        upcomingSessions: sessions.length,
+        assignmentsCount: assignments.length,
+        counselingCount: counseling.length,
+      },
+    });
+  });
 
   return router;
 }

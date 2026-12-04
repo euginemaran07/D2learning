@@ -94,17 +94,12 @@ export function createAcademicRouter(container: AppContainer): Router {
     }
   );
 
-  router.delete(
-    '/batches/:id',
-    authenticate(container),
-    requireRole('admin'),
-    (req, res) => {
-      if (!container.repos.batches.delete(String(req.params.id))) {
-        throw new NotFoundError('Batch not found');
-      }
-      res.status(204).send();
+  router.delete('/batches/:id', authenticate(container), requireRole('admin'), (req, res) => {
+    if (!container.repos.batches.delete(String(req.params.id))) {
+      throw new NotFoundError('Batch not found');
     }
-  );
+    res.status(204).send();
+  });
 
   // Sessions
   router.get('/sessions', authenticate(container), (req, res, next) => {
@@ -120,8 +115,8 @@ export function createAcademicRouter(container: AppContainer): Router {
         req.user!.role === 'admin'
           ? q
           : req.user!.role === 'teacher'
-          ? { ...q, teacherId: req.user!.sub }
-          : { ...q, studentId: req.user!.sub };
+            ? { ...q, teacherId: req.user!.sub }
+            : { ...q, studentId: req.user!.sub };
 
       res.json(container.repos.sessions.list(filter));
     } catch (err) {
@@ -136,15 +131,24 @@ export function createAcademicRouter(container: AppContainer): Router {
     validateBody(sessionCreateSchema),
     (req, res) => {
       assertTeacherOwnsCourseOrAdmin(req.user!.sub, req.user!.role, req.body.courseId);
-      const batch = container.repos.batches.findById(req.body.batchId);
-      if (!batch || batch.courseId !== req.body.courseId) {
-        throw new BadRequestError('Batch does not belong to the specified course');
+      if (req.body.batchId) {
+        const batch = container.repos.batches.findById(req.body.batchId);
+        if (!batch || batch.courseId !== req.body.courseId) {
+          throw new BadRequestError('Batch does not belong to the specified course');
+        }
       }
       const created = container.repos.sessions.create({
         id: crypto.randomUUID(),
-        ...req.body,
+        batchId: req.body.batchId ?? null,
+        courseId: req.body.courseId,
+        teacherId: req.body.teacherId ?? (req.user!.role === 'teacher' ? req.user!.sub : null),
+        studentId: req.body.studentId ?? null,
+        title: req.body.title,
+        sessionDate: req.body.sessionDate,
+        durationMinutes: req.body.durationMinutes,
         meetingUrl: req.body.meetingUrl ?? null,
         notes: req.body.notes ?? null,
+        status: req.body.status ?? 'scheduled',
       });
       res.status(201).json({ data: created });
     }
@@ -171,7 +175,17 @@ export function createAcademicRouter(container: AppContainer): Router {
     (_req, res) => {
       const { data } = container.repos.enrollments.list({ page: 1, limit: 100 });
       const csv = toCsv(
-        ['ID', 'Student', 'Email', 'Course', 'Batch', 'Status', 'Payment', 'Progress %', 'Created At'],
+        [
+          'ID',
+          'Student',
+          'Email',
+          'Course',
+          'Batch',
+          'Status',
+          'Payment',
+          'Progress %',
+          'Created At',
+        ],
         data.map((e) => [
           e.id,
           e.studentName,
@@ -387,11 +401,7 @@ export function createAcademicRouter(container: AppContainer): Router {
         })
       );
 
-      const saved = container.repos.attendance.upsertMany(
-        session.id,
-        records,
-        req.user!.sub
-      );
+      const saved = container.repos.attendance.upsertMany(session.id, records, req.user!.sub);
       res.json({ data: saved });
     }
   );
@@ -406,8 +416,8 @@ export function createAcademicRouter(container: AppContainer): Router {
         req.user!.role === 'admin'
           ? q
           : req.user!.role === 'teacher'
-          ? { ...q, teacherId: req.user!.sub }
-          : { ...q, studentId: req.user!.sub };
+            ? { ...q, teacherId: req.user!.sub }
+            : { ...q, studentId: req.user!.sub };
       res.json(container.repos.assignments.list(filter));
     } catch (err) {
       next(err);
@@ -461,8 +471,8 @@ export function createAcademicRouter(container: AppContainer): Router {
         req.user!.role === 'admin'
           ? q
           : req.user!.role === 'teacher'
-          ? { ...q, teacherId: req.user!.sub }
-          : { ...q, studentId: req.user!.sub };
+            ? { ...q, teacherId: req.user!.sub }
+            : { ...q, studentId: req.user!.sub };
 
       res.json(container.repos.submissions.list(filter));
     } catch (err) {
@@ -480,10 +490,7 @@ export function createAcademicRouter(container: AppContainer): Router {
       if (!assignment) throw new NotFoundError('Assignment not found');
 
       if (
-        !container.repos.enrollments.isUserEnrolledInCourse(
-          req.user!.sub,
-          assignment.courseId
-        )
+        !container.repos.enrollments.isUserEnrolledInCourse(req.user!.sub, assignment.courseId)
       ) {
         throw new ForbiddenError('You must be approved in this course to submit work');
       }

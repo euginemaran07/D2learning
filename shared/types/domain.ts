@@ -1,4 +1,10 @@
-export type UserRole = 'admin' | 'teacher' | 'student';
+export type UserRole = 'admin' | 'teacher' | 'student' | 'parent';
+
+export type CourseAudience = 'students' | 'professionals';
+
+export type DocumentVisibility = 'public' | 'enrolled' | 'selected';
+
+export type RegistrationStatus = 'pending' | 'approved' | 'rejected' | 'converted';
 
 export type CourseCategory =
   | 'Programming & Dev'
@@ -94,6 +100,13 @@ export interface CourseDTO {
   imageUrl: string;
   syllabus: string[];
   outcomes: string[];
+  levelCode?: string;
+  audience?: CourseAudience;
+  targetAudience?: string;
+  weeklySchedule?: string;
+  formatLabel?: string;
+  priceUnit?: string;
+  modulesCount?: number;
   status: PublishStatus;
   createdAt: string;
   updatedAt: string;
@@ -162,15 +175,20 @@ export interface BatchDTO {
 
 export interface SessionDTO {
   id: string;
-  batchId: string;
+  batchId: string | null;
   courseId: string;
   courseTitle?: string;
   batchName?: string;
+  teacherId?: string | null;
+  teacherName?: string | null;
+  studentId?: string | null;
+  studentName?: string | null;
   title: string;
   sessionDate: string;
   durationMinutes: number;
   meetingUrl: string | null;
   notes: string | null;
+  status?: 'scheduled' | 'live' | 'completed' | 'cancelled';
   createdAt: string;
 }
 
@@ -247,6 +265,9 @@ export interface CounselingRequestDTO {
   preferredSlot: string;
   status: CounselingStatus;
   notes: string | null;
+  studentName?: string | null;
+  levelCode?: string;
+  source?: 'demo' | 'admission' | 'website';
   createdAt: string;
   updatedAt: string;
 }
@@ -347,6 +368,8 @@ export interface SiteSettingsDTO {
   counselingSlots: string[];
   highlights: { label: string; value: string }[];
   nextCohortLabel: string;
+  whatsappNumber?: string;
+  enableParentPortal?: boolean;
 }
 
 export interface AuditLogDTO {
@@ -375,6 +398,7 @@ export interface FileDTO {
 export interface AdminStatsDTO {
   students: number;
   teachers: number;
+  parents?: number;
   activeCourses: number;
   pendingEnrollments: number;
   openCounseling: number;
@@ -382,4 +406,198 @@ export interface AdminStatsDTO {
   enrollmentsByStatus: { status: string; count: number }[];
   coursesByCategory: { category: string; count: number }[];
   recentAudit: AuditLogDTO[];
+}
+
+export interface StudentProfileDTO {
+  userId: string;
+  studentName?: string;
+  studentEmail?: string;
+  rollNo: string;
+  levelLabel: string;
+  courseId: string | null;
+  courseTitle?: string | null;
+  teacherId: string | null;
+  teacherName?: string | null;
+  currentModule: string;
+  completedModules: number;
+  totalModules: number;
+  focusTopics: string;
+  practiceTasks: string;
+  homeSupportTip: string;
+  updatedAt: string;
+}
+
+export interface ParentStudentLinkDTO {
+  id: string;
+  parentId: string;
+  parentName?: string;
+  parentEmail?: string;
+  studentId: string;
+  studentName?: string;
+  studentEmail?: string;
+  rollNo?: string;
+  levelLabel?: string;
+  relationship: string;
+  createdAt: string;
+}
+
+export interface CourseRegistrationDTO {
+  id: string;
+  parentName: string;
+  studentName: string;
+  email: string;
+  phone: string;
+  programLevel: string;
+  courseId: string | null;
+  courseTitle?: string | null;
+  batchPreference: string;
+  status: RegistrationStatus;
+  notes: string | null;
+  convertedUserId: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ClassTimingDTO {
+  id: string;
+  dayOfWeek: string;
+  startTime: string;
+  endTime: string;
+  courseId: string;
+  courseTitle?: string;
+  teacherId: string | null;
+  teacherName?: string | null;
+  capacity: number;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface DocumentDTO {
+  id: string;
+  title: string;
+  description: string;
+  docType: string;
+  visibility: DocumentVisibility;
+  webViewOnly: boolean;
+  courseId: string | null;
+  courseTitle?: string | null;
+  fileId: string;
+  fileName?: string;
+  mimeType?: string;
+  sizeBytes?: number;
+  uploadedBy: string | null;
+  uploaderName?: string | null;
+  recipientCount?: number;
+  viewsCount?: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface DocumentViewDTO {
+  id: string;
+  documentId: string;
+  viewerId: string | null;
+  viewerName: string;
+  ipAddress: string | null;
+  viewedAt: string;
+}
+
+export interface InvoiceDTO {
+  id: string;
+  receiptNo: string;
+  studentId: string;
+  studentName?: string;
+  studentEmail?: string;
+  rollNo?: string;
+  courseId: string | null;
+  courseTitle?: string | null;
+  amountInr: number;
+  status: PaymentStatus;
+  description: string;
+  dueDate: string;
+  paidAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface HeroSlideDTO {
+  id: string;
+  pill: string;
+  title: string;
+  subtitle: string;
+  imageUrl: string;
+  primaryLabel: string;
+  primaryLink: string;
+  secondaryLabel: string;
+  secondaryLink: string;
+  sortOrder: number;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface AdminDashboardDTO {
+  range: string;
+  kpis: {
+    totalStudents: number;
+    facultyCount: number;
+    parentAccounts: number;
+    totalEnrollments: number;
+    enrollmentsInRange: number;
+    activeCourses: number;
+    todaysClasses: number;
+    feeCollectionsInr: number;
+    paidInvoicesCount: number;
+    pendingInvoicesCount: number;
+    attendanceRatePercent: number;
+    sessionsLogged: number;
+    pendingInquiries: number;
+  };
+  trends: {
+    month: string;
+    enrollments: number;
+    revenueInr: number;
+  }[];
+  recentInquiries: CounselingRequestDTO[];
+  recentPayments: InvoiceDTO[];
+}
+
+export interface TeacherDashboardDTO {
+  kpis: {
+    activeStudents: number;
+    liveBatches: number;
+    courseModules: number;
+    attendanceRatePercent: number;
+  };
+  todaysClasses: SessionDTO[];
+  notices: AnnouncementDTO[];
+  documents: DocumentDTO[];
+}
+
+export interface StudentDashboardDTO {
+  profile: StudentProfileDTO;
+  nextSession: SessionDTO | null;
+  classes: SessionDTO[];
+  documents: DocumentDTO[];
+  notices: AnnouncementDTO[];
+  assignmentsCount: number;
+  attendancePercent: number;
+}
+
+export interface ParentChildSummaryDTO {
+  student: StudentProfileDTO;
+  attendancePercent: number;
+  sessionsLogged: number;
+  pendingHomeworkCount: number;
+  latestInvoice: InvoiceDTO | null;
+  todaysClasses: SessionDTO[];
+  upcomingClasses: SessionDTO[];
+  notices: AnnouncementDTO[];
+  invoices: InvoiceDTO[];
+  attendanceRecords: AttendanceDTO[];
+  assignments: AssignmentDTO[];
+}
+
+export interface ParentDashboardDTO {
+  children: ParentStudentLinkDTO[];
+  activeChild: ParentChildSummaryDTO | null;
 }

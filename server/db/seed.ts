@@ -13,6 +13,37 @@ import {
   SEED_RESOURCES,
 } from './seedData';
 
+function buildMinimalPdfBuffer(lines: string[]): Buffer {
+  const escaped = lines.map((line) =>
+    line.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)')
+  );
+  const textOps = escaped
+    .map((line, i) => `1 0 0 1 54 ${740 - i * 24} Tm (${line}) Tj`)
+    .join('\n');
+  const stream = `BT\n/F1 13 Tf\n${textOps}\nET\n`;
+  const objects = [
+    '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+    '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+    '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n',
+    `4 0 obj\n<< /Length ${Buffer.byteLength(stream, 'utf8')} >>\nstream\n${stream}endstream\nendobj\n`,
+    '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+  ];
+
+  let pdf = '%PDF-1.4\n';
+  const offsets: number[] = [];
+  for (const obj of objects) {
+    offsets.push(Buffer.byteLength(pdf, 'utf8'));
+    pdf += obj;
+  }
+  const xrefOffset = Buffer.byteLength(pdf, 'utf8');
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (const off of offsets) {
+    pdf += `${String(off).padStart(10, '0')} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+  return Buffer.from(pdf, 'utf8');
+}
+
 function getInitials(name: string): string {
   return (
     name
@@ -75,6 +106,18 @@ export async function seedDatabase(
           phone: '+91 98333 44556',
           track: 'Full-Stack Software Engineering',
           bio: 'Final-year CS undergraduate preparing for full-stack product engineering roles.',
+        }
+      : null,
+    appEnv.PARENT_PASSWORD
+      ? {
+          id: 'user-parent-priya',
+          name: appEnv.PARENT_NAME,
+          email: appEnv.PARENT_EMAIL,
+          password: appEnv.PARENT_PASSWORD,
+          role: 'parent' as const,
+          phone: '+91 98333 44550',
+          track: 'Guardian Account',
+          bio: 'Registered parent tracking student attendance, milestones, and receipts.',
         }
       : null,
   ].filter((u): u is NonNullable<typeof u> => Boolean(u));
@@ -153,15 +196,74 @@ export async function seedDatabase(
     }
   }
 
-  // 4. Seed public catalog (courses, programs, mentors, resources)
-  for (const course of SEED_COURSES) {
+  // 4. Seed public catalog (courses, programs, mentors, resources) & hero slides
+  for (const [idx, course] of SEED_COURSES.entries()) {
     if (!repos.courses.findById(course.id)) {
       const validInstructor =
         course.instructorId && repos.users.findById(course.instructorId)
           ? course.instructorId
           : null;
-      repos.courses.create({ ...course, instructorId: validInstructor });
+      const isPro =
+        idx >= Math.ceil(SEED_COURSES.length / 2) ||
+        course.level === 'Advanced' ||
+        course.category === 'Skill & Career Dev';
+      repos.courses.create({
+        ...course,
+        instructorId: validInstructor,
+        levelCode: `LEVEL_${(idx % 3) + 1}`,
+        audience: isPro ? 'professionals' : 'students',
+        targetAudience: isPro ? 'Working Engineers & Graduates' : 'College & School Learners',
+        weeklySchedule: isPro ? 'Tue & Thu · 7:30 PM IST' : 'Sat & Sun · 10:00 AM IST',
+        formatLabel: '1-on-1 & Small Live Cohorts',
+        priceUnit: course.isFree ? '' : '/ course',
+        modulesCount: 42,
+      });
     }
+  }
+
+  if (repos.heroSlides.list(true).length === 0) {
+    repos.heroSlides.create({
+      id: 'slide-1',
+      pill: 'D2 LEARNING ROOT ACADEMY',
+      title: 'Build Real Engineering Foundations with Live Mentors',
+      subtitle:
+        'Structured conceptual roots, live 1-on-1 & cohort sessions, guided projects, and secure study notes for students and working engineers.',
+      imageUrl: '/media/hero_academy_workspace-1024w.webp',
+      primaryLabel: 'Find a Course',
+      primaryLink: '/courses/students',
+      secondaryLabel: 'Portal Login',
+      secondaryLink: '/login',
+      sortOrder: 0,
+      isActive: true,
+    });
+    repos.heroSlides.create({
+      id: 'slide-2',
+      pill: 'D2 LEARNING · APPLIED AI & CLOUD',
+      title: 'Master Full-Stack Systems, AI & Production Architecture',
+      subtitle:
+        'Hands-on repositories, architecture critiques, weekly progress milestones, and direct feedback from senior practitioners.',
+      imageUrl: '/media/course_fullstack_ai-1024w.webp',
+      primaryLabel: 'Courses for Professionals',
+      primaryLink: '/courses/professionals',
+      secondaryLabel: 'Study Notes',
+      secondaryLink: '/notes',
+      sortOrder: 1,
+      isActive: true,
+    });
+    repos.heroSlides.create({
+      id: 'slide-3',
+      pill: 'D2 LEARNING · EMBEDDED & STEM',
+      title: 'Guided Growth with Real-Time Parent & Mentor Visibility',
+      subtitle:
+        'Track attendance, upcoming Zoom/Meet classrooms, weekly curriculum topics, and official fee receipts in one unified workspace.',
+      imageUrl: '/media/campus_mentorship_hub-1024w.webp',
+      primaryLabel: 'Explore Curriculum',
+      primaryLink: '/courses/students',
+      secondaryLabel: 'Parent & Student Portal',
+      secondaryLink: '/login',
+      sortOrder: 2,
+      isActive: true,
+    });
   }
 
   for (const program of SEED_PROGRAMS) {
@@ -417,7 +519,234 @@ export async function seedDatabase(
         userId: 'user-student-rohan',
         title: 'Enrollment Approved',
         body: 'Your seat in Full-Stack Web Engineering Mastery (Weekend Live Cohort) is confirmed.',
-        link: '/student',
+        link: '/student/dashboard',
+      });
+    }
+
+    // 6. Seed student profiles, parent-student links, registrations, timings, invoices & sample PDF docs
+    if (!repos.studentProfiles.findByUserId('user-student-rohan')) {
+      repos.studentProfiles.upsert({
+        userId: 'user-student-rohan',
+        rollNo: 'D2L-2026-001',
+        levelLabel: 'Level 2',
+        courseId: 'fullstack-web-mastery',
+        teacherId: 'user-teacher-arun',
+        currentModule: 'Type-Safe REST Controllers & SQLite Repositories',
+        completedModules: 13,
+        totalModules: 42,
+        focusTopics: 'Express Middleware, Zod Input Validation, SQLite Parameterized Queries',
+        practiceTasks: 'Implement pagination meta & verify RBAC test suite in Vitest',
+        homeSupportTip:
+          'Ask your student to walk through how they structured API error handling this week.',
+      });
+    }
+
+    if (!repos.studentProfiles.findByUserId('user-student-ananya')) {
+      repos.studentProfiles.upsert({
+        userId: 'user-student-ananya',
+        rollNo: 'D2L-2026-002',
+        levelLabel: 'Level 1',
+        courseId: 'applied-ai-bootcamp',
+        teacherId: 'user-teacher-sharma',
+        currentModule: 'Linear Algebra & PyTorch Autograd Basics',
+        completedModules: 9,
+        totalModules: 42,
+        focusTopics: 'Matrix Broadcasting, Gradient Flow, Tensor Shapes',
+        practiceTasks: 'Complete Notebook Lab 03 and submit benchmark timings',
+        homeSupportTip:
+          'Encourage 30 minutes of daily tensor debugging practice before evening session.',
+      });
+    }
+
+    if (repos.parentStudents.listByParent('user-parent-priya').length === 0) {
+      repos.parentStudents.link({
+        id: 'link-priya-rohan',
+        parentId: 'user-parent-priya',
+        studentId: 'user-student-rohan',
+        relationship: 'Mother',
+      });
+      repos.parentStudents.link({
+        id: 'link-priya-ananya',
+        parentId: 'user-parent-priya',
+        studentId: 'user-student-ananya',
+        relationship: 'Guardian',
+      });
+    }
+
+    if (repos.registrations.list({ page: 1, limit: 1 }).meta.total === 0) {
+      repos.registrations.create({
+        id: 'reg-demo-1',
+        parentName: 'Suresh Menon',
+        studentName: 'Aarav Menon',
+        email: 'suresh.menon@example.com',
+        phone: '+91 98450 11223',
+        programLevel: 'LEVEL_1',
+        courseId: 'fullstack-web-mastery',
+        batchPreference: 'Weekend Morning (Sat & Sun)',
+        status: 'pending',
+        notes: 'Requested trial evaluation before onboarding.',
+      });
+      repos.registrations.create({
+        id: 'reg-demo-2',
+        parentName: 'Deepa Nair',
+        studentName: 'Diya Nair',
+        email: 'deepa.nair@example.com',
+        phone: '+91 98450 33445',
+        programLevel: 'LEVEL_2',
+        courseId: 'applied-ai-bootcamp',
+        batchPreference: 'Weekday Evening (Tue & Thu)',
+        status: 'approved',
+        notes: 'Ready for batch allocation.',
+      });
+    }
+
+    if (repos.classTimings.list({ page: 1, limit: 1 }).meta.total === 0) {
+      repos.classTimings.create({
+        id: 'timing-1',
+        dayOfWeek: 'Sat & Sun',
+        startTime: '10:00 AM',
+        endTime: '12:30 PM',
+        courseId: 'fullstack-web-mastery',
+        teacherId: 'user-teacher-arun',
+        capacity: 35,
+        isActive: true,
+      });
+      repos.classTimings.create({
+        id: 'timing-2',
+        dayOfWeek: 'Tue & Thu',
+        startTime: '07:30 PM',
+        endTime: '09:30 PM',
+        courseId: 'applied-ai-bootcamp',
+        teacherId: 'user-teacher-sharma',
+        capacity: 30,
+        isActive: true,
+      });
+    }
+
+    if (repos.invoices.list({ page: 1, limit: 1 }).meta.total === 0) {
+      repos.invoices.create({
+        id: 'inv-demo-1',
+        receiptNo: 'D2R-2026-1001',
+        studentId: 'user-student-rohan',
+        courseId: 'fullstack-web-mastery',
+        amountInr: 18500,
+        status: 'paid',
+        description: 'Full-Stack Web Engineering Mastery · Term 1 Tuition',
+        dueDate: '2026-12-01',
+        paidAt: new Date(Date.now() - 10 * 86_400_000).toISOString(),
+      });
+      repos.invoices.create({
+        id: 'inv-demo-2',
+        receiptNo: 'D2R-2026-1002',
+        studentId: 'user-student-ananya',
+        courseId: 'applied-ai-bootcamp',
+        amountInr: 22000,
+        status: 'pending',
+        description: 'Applied AI & Data Intelligence · Term 1 Tuition',
+        dueDate: '2026-12-15',
+        paidAt: null,
+      });
+    }
+
+    if (repos.counseling.list({ page: 1, limit: 10 }).meta.total < 3) {
+      repos.counseling.create({
+        id: 'cns-demo-2',
+        studentId: null,
+        fullName: 'Meenakshi Iyer',
+        phone: '+91 98100 55443',
+        email: 'meenakshi@example.com',
+        track: 'Core STEM Foundations',
+        topic: 'Weekend batch enquiry',
+        preferredSlot: 'Tomorrow · 11:00 AM IST',
+        studentName: 'Kavya Iyer',
+        levelCode: 'LEVEL_1',
+        source: 'demo',
+      });
+      repos.counseling.create({
+        id: 'cns-demo-3',
+        studentId: null,
+        fullName: 'Siddharth Joshi',
+        phone: '+91 98200 77889',
+        email: 'siddharth.j@example.com',
+        track: 'Embedded Systems & IoT',
+        topic: 'Admission call for January batch',
+        preferredSlot: 'Saturday · 10:30 AM IST',
+        studentName: 'Siddharth Joshi',
+        levelCode: 'LEVEL_2',
+        source: 'admission',
+      });
+    }
+
+    if (repos.documents.list({ page: 1, limit: 1 }).meta.total === 0) {
+      const worksheetBuf = buildMinimalPdfBuffer([
+        'D2 Learning Root Academy - Engineering Worksheet',
+        'Topic: Type-Safe REST Controllers & Zod Validation',
+        '1. Define shared request/response DTO contracts.',
+        '2. Validate query, body, and route params cleanly.',
+        '3. Enforce role & object ownership on every route.',
+      ]);
+      const publicGuideBuf = buildMinimalPdfBuffer([
+        'D2 Learning Root Academy - Public Study Notes',
+        'Guide: Clean Layered Architecture in TypeScript',
+        'Layer 1: Express Routes & Middleware Guards',
+        'Layer 2: Domain Services & Validation',
+        'Layer 3: Swappable Storage Repositories',
+      ]);
+
+      const wsStored = await container.services.storage.saveFile({
+        originalName: 'module-13-rest-controllers-worksheet.pdf',
+        mimeType: 'application/pdf',
+        buffer: worksheetBuf,
+      });
+      const wsFile = repos.files.create({
+        id: 'file-ws-1',
+        originalName: 'module-13-rest-controllers-worksheet.pdf',
+        storedName: wsStored.storedName,
+        mimeType: 'application/pdf',
+        sizeBytes: wsStored.sizeBytes,
+        visibility: 'enrolled',
+        courseId: 'fullstack-web-mastery',
+        uploadedBy: 'user-teacher-arun',
+      });
+      const wsDoc = repos.documents.create({
+        id: 'doc-ws-1',
+        title: 'Module 13: REST Controller & Zod Practice Worksheet',
+        description: 'Weekly worksheet distributed by Mentor Arun Kumar (Web View Only).',
+        docType: 'WORKSHEET',
+        visibility: 'selected',
+        webViewOnly: true,
+        courseId: 'fullstack-web-mastery',
+        fileId: wsFile.id,
+        uploadedBy: 'user-teacher-arun',
+      });
+      repos.documents.sendToStudents(wsDoc.id, ['user-student-rohan'], 'user-teacher-arun');
+
+      const pubStored = await container.services.storage.saveFile({
+        originalName: 'd2-clean-architecture-notes.pdf',
+        mimeType: 'application/pdf',
+        buffer: publicGuideBuf,
+      });
+      const pubFile = repos.files.create({
+        id: 'file-pub-1',
+        originalName: 'd2-clean-architecture-notes.pdf',
+        storedName: pubStored.storedName,
+        mimeType: 'application/pdf',
+        sizeBytes: pubStored.sizeBytes,
+        visibility: 'public',
+        courseId: null,
+        uploadedBy: 'user-admin-root',
+      });
+      repos.documents.create({
+        id: 'doc-pub-1',
+        title: 'Clean TypeScript & Repository Architecture Study Notes',
+        description:
+          'Open access architecture reference guide for students and professionals.',
+        docType: 'NOTE',
+        visibility: 'public',
+        webViewOnly: true,
+        courseId: null,
+        fileId: pubFile.id,
+        uploadedBy: 'user-admin-root',
       });
     }
   }

@@ -13,6 +13,7 @@ import { createAcademicRouter } from './routes/academicRoutes';
 import { createAuthRouter } from './routes/authRoutes';
 import { createCatalogRouter } from './routes/catalogRoutes';
 import { createEngagementRouter } from './routes/engagementRoutes';
+import { createPlatformRouter } from './routes/platformRoutes';
 import { AppError } from './utils/errors';
 
 export function createApp(container: AppContainer): express.Express {
@@ -33,6 +34,7 @@ export function createApp(container: AppContainer): express.Express {
                 imgSrc: ["'self'", 'data:', 'blob:'],
                 fontSrc: ["'self'", 'data:'],
                 connectSrc: ["'self'"],
+                workerSrc: ["'self'", 'blob:'],
                 objectSrc: ["'none'"],
                 frameAncestors: ["'self'"],
               },
@@ -85,7 +87,9 @@ export function createApp(container: AppContainer): express.Express {
     const openapiPath = path.resolve(process.cwd(), 'docs', 'openapi.yaml');
     app.get('/api/docs/openapi.yaml', (_req, res) => {
       if (!fs.existsSync(openapiPath)) {
-        res.status(404).json({ error: { code: 'NOT_FOUND', message: 'OpenAPI spec missing' } });
+        res
+          .status(404)
+          .json({ error: { code: 'NOT_FOUND', message: 'OpenAPI spec missing' } });
         return;
       }
       res.type('text/yaml').sendFile(openapiPath);
@@ -127,6 +131,7 @@ export function createApp(container: AppContainer): express.Express {
   apiV1.use('/', createCatalogRouter(container));
   apiV1.use('/', createAcademicRouter(container));
   apiV1.use('/', createEngagementRouter(container));
+  apiV1.use('/', createPlatformRouter(container));
 
   apiV1.use((_req, res) => {
     res.status(404).json({

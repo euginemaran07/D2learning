@@ -62,8 +62,7 @@ export class SqliteUserRepository implements UserRepository {
 
   findById(id: string): UserRecord | null {
     const row = this.db.prepare('SELECT * FROM users WHERE id = ?').get(id) as
-      | UserRow
-      | undefined;
+      UserRow | undefined;
     return row ? mapUserRecord(row) : null;
   }
 
@@ -102,11 +101,7 @@ export class SqliteUserRepository implements UserRepository {
     const offset = (meta.page - 1) * meta.limit;
 
     const sortColumn =
-      query.sort === 'name'
-        ? 'name'
-        : query.sort === 'role'
-        ? 'role'
-        : 'created_at';
+      query.sort === 'name' ? 'name' : query.sort === 'role' ? 'role' : 'created_at';
     const orderDir = query.order === 'asc' ? 'ASC' : 'DESC';
 
     const rows = this.db
@@ -229,9 +224,8 @@ export class SqliteUserRepository implements UserRepository {
     }
 
     if (sets.length === 0) {
-      const existing = this.db
-        .prepare('SELECT * FROM users WHERE id = ?')
-        .get(id) as UserRow | undefined;
+      const existing = this.db.prepare('SELECT * FROM users WHERE id = ?').get(id) as
+        UserRow | undefined;
       return existing ? mapUserDto(existing) : null;
     }
 
@@ -239,9 +233,8 @@ export class SqliteUserRepository implements UserRepository {
     params.push(id);
     this.db.prepare(`UPDATE users SET ${sets.join(', ')} WHERE id = ?`).run(...params);
 
-    const updated = this.db
-      .prepare('SELECT * FROM users WHERE id = ?')
-      .get(id) as UserRow | undefined;
+    const updated = this.db.prepare('SELECT * FROM users WHERE id = ?').get(id) as
+      UserRow | undefined;
     return updated ? mapUserDto(updated) : null;
   }
 
@@ -249,7 +242,7 @@ export class SqliteUserRepository implements UserRepository {
     const rows = this.db
       .prepare('SELECT role, COUNT(*) AS cnt FROM users WHERE is_active = 1 GROUP BY role')
       .all() as { role: UserRole; cnt: number }[];
-    const counts: Record<UserRole, number> = { admin: 0, teacher: 0, student: 0 };
+    const counts: Record<UserRole, number> = { admin: 0, teacher: 0, student: 0, parent: 0 };
     for (const r of rows) counts[r.role] = r.cnt;
     return counts;
   }

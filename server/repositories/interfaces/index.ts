@@ -5,20 +5,32 @@ import type {
   AttendanceStatus,
   AuditLogDTO,
   BatchDTO,
+  ClassTimingDTO,
   ContactMessageDTO,
   CounselingRequestDTO,
+  CourseAudience,
   CourseDTO,
+  CourseRegistrationDTO,
+  DocumentDTO,
+  DocumentViewDTO,
+  DocumentVisibility,
   EnrollmentDTO,
   FaqDTO,
   FileDTO,
+  HeroSlideDTO,
+  InvoiceDTO,
   MentorDTO,
   NotificationDTO,
   PaginatedResponse,
+  ParentStudentLinkDTO,
+  PaymentStatus,
   ProgramDTO,
+  RegistrationStatus,
   ResourceDTO,
   ResourceRequestDTO,
   SessionDTO,
   SiteSettingsDTO,
+  StudentProfileDTO,
   SubmissionDTO,
   UserDTO,
   UserRole,
@@ -115,6 +127,7 @@ export interface CourseFilter extends ListQuery {
   category?: string;
   level?: string;
   durationBucket?: string;
+  audience?: CourseAudience | 'all';
   minRating?: number;
   status?: 'draft' | 'published' | 'all';
   instructorId?: string;
@@ -125,7 +138,10 @@ export interface CourseRepository {
   findBySlug(slug: string): CourseDTO | null;
   list(filter: CourseFilter): PaginatedResponse<CourseDTO>;
   create(input: Omit<CourseDTO, 'createdAt' | 'updatedAt'>): CourseDTO;
-  update(id: string, patch: Partial<Omit<CourseDTO, 'id' | 'createdAt' | 'updatedAt'>>): CourseDTO | null;
+  update(
+    id: string,
+    patch: Partial<Omit<CourseDTO, 'id' | 'createdAt' | 'updatedAt'>>
+  ): CourseDTO | null;
   delete(id: string): boolean;
   countActive(): number;
   countByCategory(): { category: string; count: number }[];
@@ -133,9 +149,14 @@ export interface CourseRepository {
 
 export interface ProgramRepository {
   findById(id: string): ProgramDTO | null;
-  list(filter: ListQuery & { status?: 'draft' | 'published' | 'all' }): PaginatedResponse<ProgramDTO>;
+  list(
+    filter: ListQuery & { status?: 'draft' | 'published' | 'all' }
+  ): PaginatedResponse<ProgramDTO>;
   create(input: Omit<ProgramDTO, 'createdAt' | 'updatedAt'>): ProgramDTO;
-  update(id: string, patch: Partial<Omit<ProgramDTO, 'id' | 'createdAt' | 'updatedAt'>>): ProgramDTO | null;
+  update(
+    id: string,
+    patch: Partial<Omit<ProgramDTO, 'id' | 'createdAt' | 'updatedAt'>>
+  ): ProgramDTO | null;
   delete(id: string): boolean;
 }
 
@@ -143,13 +164,18 @@ export interface MentorRepository {
   findById(id: string): MentorDTO | null;
   list(filter: ListQuery & { featured?: boolean }): PaginatedResponse<MentorDTO>;
   create(input: Omit<MentorDTO, 'createdAt' | 'updatedAt'>): MentorDTO;
-  update(id: string, patch: Partial<Omit<MentorDTO, 'id' | 'createdAt' | 'updatedAt'>>): MentorDTO | null;
+  update(
+    id: string,
+    patch: Partial<Omit<MentorDTO, 'id' | 'createdAt' | 'updatedAt'>>
+  ): MentorDTO | null;
   delete(id: string): boolean;
 }
 
 export interface BatchRepository {
   findById(id: string): BatchDTO | null;
-  list(filter: ListQuery & { courseId?: string; teacherId?: string }): PaginatedResponse<BatchDTO>;
+  list(
+    filter: ListQuery & { courseId?: string; teacherId?: string }
+  ): PaginatedResponse<BatchDTO>;
   create(input: Omit<BatchDTO, 'createdAt' | 'courseTitle' | 'teacherName'>): BatchDTO;
   update(id: string, patch: Partial<Omit<BatchDTO, 'id' | 'createdAt'>>): BatchDTO | null;
   delete(id: string): boolean;
@@ -157,7 +183,14 @@ export interface BatchRepository {
 
 export interface SessionRepository {
   findById(id: string): SessionDTO | null;
-  list(filter: ListQuery & { courseId?: string; batchId?: string; teacherId?: string; studentId?: string }): PaginatedResponse<SessionDTO>;
+  list(
+    filter: ListQuery & {
+      courseId?: string;
+      batchId?: string;
+      teacherId?: string;
+      studentId?: string;
+    }
+  ): PaginatedResponse<SessionDTO>;
   create(input: Omit<SessionDTO, 'createdAt' | 'courseTitle' | 'batchName'>): SessionDTO;
   delete(id: string): boolean;
 }
@@ -165,7 +198,14 @@ export interface SessionRepository {
 export interface EnrollmentRepository {
   findById(id: string): EnrollmentDTO | null;
   findByUserAndCourse(userId: string, courseId: string): EnrollmentDTO | null;
-  list(filter: ListQuery & { userId?: string; courseId?: string; teacherId?: string; status?: string }): PaginatedResponse<EnrollmentDTO>;
+  list(
+    filter: ListQuery & {
+      userId?: string;
+      courseId?: string;
+      teacherId?: string;
+      status?: string;
+    }
+  ): PaginatedResponse<EnrollmentDTO>;
   create(input: {
     id: string;
     userId: string;
@@ -202,7 +242,9 @@ export interface AttendanceRepository {
 
 export interface AssignmentRepository {
   findById(id: string): AssignmentDTO | null;
-  list(filter: ListQuery & { courseId?: string; teacherId?: string; studentId?: string }): PaginatedResponse<AssignmentDTO>;
+  list(
+    filter: ListQuery & { courseId?: string; teacherId?: string; studentId?: string }
+  ): PaginatedResponse<AssignmentDTO>;
   create(input: Omit<AssignmentDTO, 'createdAt' | 'courseTitle'>): AssignmentDTO;
   delete(id: string): boolean;
 }
@@ -210,7 +252,14 @@ export interface AssignmentRepository {
 export interface SubmissionRepository {
   findById(id: string): SubmissionDTO | null;
   findByAssignmentAndStudent(assignmentId: string, studentId: string): SubmissionDTO | null;
-  list(filter: ListQuery & { assignmentId?: string; teacherId?: string; studentId?: string; status?: 'submitted' | 'graded' }): PaginatedResponse<SubmissionDTO>;
+  list(
+    filter: ListQuery & {
+      assignmentId?: string;
+      teacherId?: string;
+      studentId?: string;
+      status?: 'submitted' | 'graded';
+    }
+  ): PaginatedResponse<SubmissionDTO>;
   upsertSubmission(input: {
     id: string;
     assignmentId: string;
@@ -226,7 +275,9 @@ export interface SubmissionRepository {
 
 export interface CounselingRepository {
   findById(id: string): CounselingRequestDTO | null;
-  list(filter: ListQuery & { studentId?: string; counselorId?: string; status?: string }): PaginatedResponse<CounselingRequestDTO>;
+  list(
+    filter: ListQuery & { studentId?: string; counselorId?: string; status?: string }
+  ): PaginatedResponse<CounselingRequestDTO>;
   create(input: {
     id: string;
     studentId: string | null;
@@ -236,6 +287,9 @@ export interface CounselingRepository {
     track: string;
     topic: string | null;
     preferredSlot: string;
+    studentName?: string | null;
+    levelCode?: string;
+    source?: CounselingRequestDTO['source'];
   }): CounselingRequestDTO;
   update(
     id: string,
@@ -251,15 +305,29 @@ export interface CounselingRepository {
 
 export interface ResourceRepository {
   findById(id: string): ResourceDTO | null;
-  list(filter: ListQuery & { category?: string; format?: string; visibility?: 'public' | 'enrolled' | 'all'; includeEnrolledForUser?: boolean }): PaginatedResponse<ResourceDTO>;
-  create(input: Omit<ResourceDTO, 'createdAt' | 'updatedAt' | 'downloadsCount' | 'rating'>): ResourceDTO;
-  update(id: string, patch: Partial<Omit<ResourceDTO, 'id' | 'createdAt' | 'updatedAt'>>): ResourceDTO | null;
+  list(
+    filter: ListQuery & {
+      category?: string;
+      format?: string;
+      visibility?: 'public' | 'enrolled' | 'all';
+      includeEnrolledForUser?: boolean;
+    }
+  ): PaginatedResponse<ResourceDTO>;
+  create(
+    input: Omit<ResourceDTO, 'createdAt' | 'updatedAt' | 'downloadsCount' | 'rating'>
+  ): ResourceDTO;
+  update(
+    id: string,
+    patch: Partial<Omit<ResourceDTO, 'id' | 'createdAt' | 'updatedAt'>>
+  ): ResourceDTO | null;
   delete(id: string): boolean;
   incrementDownloads(id: string): void;
 }
 
 export interface ResourceRequestRepository {
-  list(filter: ListQuery & { userId?: string; status?: string }): PaginatedResponse<ResourceRequestDTO>;
+  list(
+    filter: ListQuery & { userId?: string; status?: string }
+  ): PaginatedResponse<ResourceRequestDTO>;
   create(input: {
     id: string;
     userId: string | null;
@@ -269,7 +337,11 @@ export interface ResourceRequestRepository {
     preferredFormat: string;
     notes: string | null;
   }): ResourceRequestDTO;
-  updateStatus(id: string, status: ResourceRequestDTO['status'], adminNotes: string | null): ResourceRequestDTO | null;
+  updateStatus(
+    id: string,
+    status: ResourceRequestDTO['status'],
+    adminNotes: string | null
+  ): ResourceRequestDTO | null;
 }
 
 export interface ContactRepository {
@@ -284,12 +356,17 @@ export interface ContactRepository {
     message: string;
     whatsappConsent: boolean;
   }): ContactMessageDTO;
-  update(id: string, patch: Partial<{ status: ContactMessageDTO['status']; replyNotes: string | null }>): ContactMessageDTO | null;
+  update(
+    id: string,
+    patch: Partial<{ status: ContactMessageDTO['status']; replyNotes: string | null }>
+  ): ContactMessageDTO | null;
   countUnread(): number;
 }
 
 export interface AnnouncementRepository {
-  list(filter: ListQuery & { role?: UserRole; courseIds?: string[] }): PaginatedResponse<AnnouncementDTO>;
+  list(
+    filter: ListQuery & { role?: UserRole; courseIds?: string[] }
+  ): PaginatedResponse<AnnouncementDTO>;
   create(input: {
     id: string;
     authorId: string;
@@ -303,7 +380,13 @@ export interface AnnouncementRepository {
 
 export interface NotificationRepository {
   listForUser(userId: string, query: ListQuery): PaginatedResponse<NotificationDTO>;
-  create(input: { id: string; userId: string; title: string; body: string; link?: string | null }): NotificationDTO;
+  create(input: {
+    id: string;
+    userId: string;
+    title: string;
+    body: string;
+    link?: string | null;
+  }): NotificationDTO;
   markRead(id: string, userId: string): boolean;
   markAllRead(userId: string): void;
 }
@@ -326,6 +409,159 @@ export interface SettingsRepository {
   updateSiteSettings(settings: SiteSettingsDTO): SiteSettingsDTO;
 }
 
+export interface StudentProfileRepository {
+  findByUserId(userId: string): StudentProfileDTO | null;
+  findByRollNo(rollNo: string): StudentProfileDTO | null;
+  list(
+    filter: ListQuery & { teacherId?: string; courseId?: string }
+  ): PaginatedResponse<StudentProfileDTO>;
+  upsert(input: {
+    userId: string;
+    rollNo?: string;
+    levelLabel?: string;
+    courseId?: string | null;
+    teacherId?: string | null;
+    currentModule?: string;
+    completedModules?: number;
+    totalModules?: number;
+    focusTopics?: string;
+    practiceTasks?: string;
+    homeSupportTip?: string;
+  }): StudentProfileDTO;
+}
+
+export interface ParentStudentRepository {
+  listByParent(parentId: string): ParentStudentLinkDTO[];
+  listAll(filter: ListQuery): PaginatedResponse<ParentStudentLinkDTO>;
+  link(input: {
+    id: string;
+    parentId: string;
+    studentId: string;
+    relationship: string;
+  }): ParentStudentLinkDTO;
+  unlink(parentId: string, studentId: string): boolean;
+  isParentOfStudent(parentId: string, studentId: string): boolean;
+}
+
+export interface CourseRegistrationRepository {
+  findById(id: string): CourseRegistrationDTO | null;
+  list(
+    filter: ListQuery & { status?: string; programLevel?: string; courseId?: string }
+  ): PaginatedResponse<CourseRegistrationDTO>;
+  create(
+    input: Omit<
+      CourseRegistrationDTO,
+      'createdAt' | 'updatedAt' | 'courseTitle' | 'convertedUserId' | 'status'
+    > & { status?: RegistrationStatus }
+  ): CourseRegistrationDTO;
+  update(
+    id: string,
+    patch: Partial<{
+      status: RegistrationStatus;
+      notes: string | null;
+      convertedUserId: string | null;
+    }>
+  ): CourseRegistrationDTO | null;
+}
+
+export interface ClassTimingRepository {
+  findById(id: string): ClassTimingDTO | null;
+  list(
+    filter: ListQuery & { courseId?: string; teacherId?: string }
+  ): PaginatedResponse<ClassTimingDTO>;
+  create(
+    input: Omit<ClassTimingDTO, 'createdAt' | 'courseTitle' | 'teacherName'>
+  ): ClassTimingDTO;
+  update(
+    id: string,
+    patch: Partial<Omit<ClassTimingDTO, 'id' | 'createdAt' | 'courseTitle' | 'teacherName'>>
+  ): ClassTimingDTO | null;
+  delete(id: string): boolean;
+}
+
+export interface DocumentRepository {
+  findById(id: string): DocumentDTO | null;
+  list(
+    filter: ListQuery & {
+      visibility?: DocumentVisibility | 'all';
+      uploaderId?: string;
+      courseId?: string;
+      studentId?: string;
+    }
+  ): PaginatedResponse<DocumentDTO>;
+  create(
+    input: Omit<
+      DocumentDTO,
+      | 'createdAt'
+      | 'updatedAt'
+      | 'courseTitle'
+      | 'fileName'
+      | 'mimeType'
+      | 'sizeBytes'
+      | 'uploaderName'
+      | 'recipientCount'
+      | 'viewsCount'
+    >
+  ): DocumentDTO;
+  delete(id: string): boolean;
+  sendToStudents(documentId: string, studentIds: string[], sentBy: string): number;
+  listRecipients(
+    documentId: string
+  ): { studentId: string; studentName: string; studentEmail: string; sentAt: string }[];
+  isRecipient(documentId: string, studentId: string): boolean;
+  logView(input: {
+    id: string;
+    documentId: string;
+    viewerId: string | null;
+    viewerName: string;
+    ipAddress: string | null;
+  }): DocumentViewDTO;
+  listViews(documentId: string): DocumentViewDTO[];
+}
+
+export interface InvoiceRepository {
+  findById(id: string): InvoiceDTO | null;
+  list(
+    filter: ListQuery & {
+      studentId?: string;
+      status?: PaymentStatus | 'all';
+      sinceIso?: string;
+      untilIso?: string;
+    }
+  ): PaginatedResponse<InvoiceDTO>;
+  create(input: {
+    id: string;
+    receiptNo: string;
+    studentId: string;
+    courseId: string | null;
+    amountInr: number;
+    status: PaymentStatus;
+    description: string;
+    dueDate: string;
+    paidAt?: string | null;
+  }): InvoiceDTO;
+  update(
+    id: string,
+    patch: Partial<{
+      status: PaymentStatus;
+      amountInr: number;
+      description: string;
+      dueDate: string;
+      paidAt: string | null;
+    }>
+  ): InvoiceDTO | null;
+}
+
+export interface HeroSlideRepository {
+  list(includeInactive?: boolean): HeroSlideDTO[];
+  create(input: Omit<HeroSlideDTO, 'createdAt'>): HeroSlideDTO;
+  update(
+    id: string,
+    patch: Partial<Omit<HeroSlideDTO, 'id' | 'createdAt'>>
+  ): HeroSlideDTO | null;
+  delete(id: string): boolean;
+}
+
 export interface AuditLogRepository {
   log(input: {
     id: string;
@@ -336,5 +572,7 @@ export interface AuditLogRepository {
     metadata?: Record<string, unknown>;
     ipAddress?: string | null;
   }): void;
-  list(filter: ListQuery & { actorId?: string; action?: string }): PaginatedResponse<AuditLogDTO>;
+  list(
+    filter: ListQuery & { actorId?: string; action?: string }
+  ): PaginatedResponse<AuditLogDTO>;
 }
