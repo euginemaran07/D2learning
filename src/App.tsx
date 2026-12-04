@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './app/AuthContext';
 import { ThemeProvider } from './app/ThemeContext';
@@ -11,6 +11,12 @@ import { PublicLayout } from './layouts/PublicLayout';
 import { HomePage } from './pages/HomePage';
 
 // Lazy-loaded public & auth routes
+const NotesPage = lazy(() =>
+  import('./pages/NotesPage').then((m) => ({ default: m.NotesPage }))
+);
+const AudienceCoursesPage = lazy(() =>
+  import('./pages/AudienceCoursesPage').then((m) => ({ default: m.AudienceCoursesPage }))
+);
 const CoursesPage = lazy(() =>
   import('./pages/CoursesPage').then((m) => ({ default: m.CoursesPage }))
 );
@@ -49,6 +55,7 @@ const NotFoundPage = lazy(() =>
 const AdminPortalPage = lazy(() => import('./pages/portals/AdminPortalPage'));
 const TeacherPortalPage = lazy(() => import('./pages/portals/TeacherPortalPage'));
 const StudentPortalPage = lazy(() => import('./pages/portals/StudentPortalPage'));
+const ParentPortalPage = lazy(() => import('./pages/portals/ParentPortalPage'));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -78,6 +85,15 @@ export function App() {
                   <Routes>
                     <Route element={<PublicLayout />}>
                       <Route path="/" element={<HomePage />} />
+                      <Route path="/notes" element={<NotesPage />} />
+                      <Route
+                        path="/courses/students"
+                        element={<AudienceCoursesPage audience="students" />}
+                      />
+                      <Route
+                        path="/courses/professionals"
+                        element={<AudienceCoursesPage audience="professionals" />}
+                      />
                       <Route path="/courses" element={<CoursesPage />} />
                       <Route path="/courses/:slug" element={<CourseDetailPage />} />
                       <Route path="/programs" element={<ProgramsPage />} />
@@ -85,9 +101,6 @@ export function App() {
                       <Route path="/about" element={<AboutPage />} />
                       <Route path="/contact" element={<ContactPage />} />
                       <Route path="/login" element={<LoginPage />} />
-                      <Route path="/admin" element={<LoginPage role="admin" />} />
-                      <Route path="/student" element={<LoginPage role="student" />} />
-                      <Route path="/mentor" element={<LoginPage role="mentor" />} />
                       <Route path="/register" element={<RegisterPage />} />
                       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                       <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
@@ -95,18 +108,27 @@ export function App() {
                     </Route>
 
                     <Route
-                      path="/admin/dashboard/*"
+                      path="/admin"
+                      element={
+                        <ProtectedRoute allowedRoles={['admin']}>
+                          <Navigate to="/admin/dashboard" replace />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/admin/*"
                       element={
                         <ProtectedRoute allowedRoles={['admin']}>
                           <AdminPortalPage />
                         </ProtectedRoute>
                       }
                     />
+
                     <Route
-                      path="/mentor/dashboard/*"
+                      path="/teacher"
                       element={
                         <ProtectedRoute allowedRoles={['teacher']}>
-                          <TeacherPortalPage />
+                          <Navigate to="/teacher/dashboard" replace />
                         </ProtectedRoute>
                       }
                     />
@@ -118,11 +140,37 @@ export function App() {
                         </ProtectedRoute>
                       }
                     />
+
                     <Route
-                      path="/student/dashboard/*"
+                      path="/student"
+                      element={
+                        <ProtectedRoute allowedRoles={['student']}>
+                          <Navigate to="/student/dashboard" replace />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/student/*"
                       element={
                         <ProtectedRoute allowedRoles={['student']}>
                           <StudentPortalPage />
+                        </ProtectedRoute>
+                      }
+                    />
+
+                    <Route
+                      path="/parent"
+                      element={
+                        <ProtectedRoute allowedRoles={['parent']}>
+                          <Navigate to="/parent/dashboard" replace />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/parent/*"
+                      element={
+                        <ProtectedRoute allowedRoles={['parent']}>
+                          <ParentPortalPage />
                         </ProtectedRoute>
                       }
                     />

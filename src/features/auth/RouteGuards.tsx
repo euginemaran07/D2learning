@@ -10,28 +10,21 @@ interface ProtectedRouteProps {
   children: React.ReactNode;
 }
 
-function loginPathForDashboard(pathname: string): string {
-  if (pathname.startsWith('/admin/dashboard')) return '/admin';
-  if (pathname.startsWith('/mentor/dashboard') || pathname.startsWith('/teacher'))
-    return '/mentor';
-  if (pathname.startsWith('/student/dashboard')) return '/student';
-  return '/login';
-}
-
 export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles, children }) => {
   const { user, isLoading, postLogoutRedirect } = useAuth();
   const location = useLocation();
 
   if (isLoading) {
     return (
-      <div className="min-h-screen p-8 max-w-5xl mx-auto space-y-6">
-        <Skeleton className="h-12 w-64" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="min-h-screen bg-[#F8FAFC] p-6 sm:p-10 max-w-6xl mx-auto space-y-6">
+        <Skeleton className="h-14 w-72" />
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
+          <Skeleton className="h-32" />
           <Skeleton className="h-32" />
           <Skeleton className="h-32" />
           <Skeleton className="h-32" />
         </div>
-        <Skeleton className="h-64" />
+        <Skeleton className="h-72" />
       </div>
     );
   }
@@ -41,8 +34,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles, ch
       return <Navigate to={postLogoutRedirect} replace />;
     }
     const next = encodeURIComponent(location.pathname + location.search);
-    const loginPath = loginPathForDashboard(location.pathname);
-    return <Navigate to={`${loginPath}?next=${next}`} replace />;
+    return <Navigate to={`/login?next=${next}`} replace />;
   }
 
   if (!allowedRoles.includes(user.role)) {

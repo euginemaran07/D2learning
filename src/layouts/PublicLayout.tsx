@@ -12,15 +12,15 @@ const SearchDialog = lazy(() =>
 const CounselingDialog = lazy(() =>
   import('../features/modals/CounselingDialog').then((m) => ({ default: m.CounselingDialog }))
 );
-const IntroDialog = lazy(() =>
-  import('../features/modals/IntroDialog').then((m) => ({ default: m.IntroDialog }))
-);
-const CampusMapDialog = lazy(() =>
-  import('../features/modals/CampusMapDialog').then((m) => ({ default: m.CampusMapDialog }))
+const CourseRegistrationDialog = lazy(() =>
+  import('../features/modals/CourseRegistrationDialog').then((m) => ({
+    default: m.CourseRegistrationDialog,
+  }))
 );
 
 export interface PublicOutletContext {
   openCounseling: (defaultTrack?: string) => void;
+  openRegistration: (defaultCourseId?: string, defaultLevel?: string) => void;
   openIntro: () => void;
   openDirections: () => void;
   settings?: SiteSettingsDTO;
@@ -30,8 +30,9 @@ export const PublicLayout: React.FC = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [counselingOpen, setCounselingOpen] = useState(false);
   const [counselingTrack, setCounselingTrack] = useState<string | undefined>(undefined);
-  const [introOpen, setIntroOpen] = useState(false);
-  const [directionsOpen, setDirectionsOpen] = useState(false);
+  const [regOpen, setRegOpen] = useState(false);
+  const [regCourseId, setRegCourseId] = useState<string | undefined>(undefined);
+  const [regLevel, setRegLevel] = useState<string | undefined>(undefined);
 
   const { data: settingsRes } = useQuery({
     queryKey: ['settings'],
@@ -46,13 +47,18 @@ export const PublicLayout: React.FC = () => {
       setCounselingTrack(track);
       setCounselingOpen(true);
     },
-    openIntro: () => setIntroOpen(true),
-    openDirections: () => setDirectionsOpen(true),
+    openRegistration: (courseId?: string, level?: string) => {
+      setRegCourseId(courseId);
+      setRegLevel(level);
+      setRegOpen(true);
+    },
+    openIntro: () => setCounselingOpen(true),
+    openDirections: () => setCounselingOpen(true),
     settings,
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fafdfb] dark:bg-[#04140d] text-slate-900 dark:text-emerald-50">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1226] text-[#172347] dark:text-slate-100">
       <Navbar
         onOpenSearch={() => setSearchOpen(true)}
         supportPhone={settings?.supportPhone}
@@ -70,9 +76,7 @@ export const PublicLayout: React.FC = () => {
       />
 
       <Suspense fallback={null}>
-        {searchOpen && (
-          <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
-        )}
+        {searchOpen && <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />}
         {counselingOpen && (
           <CounselingDialog
             open={counselingOpen}
@@ -81,14 +85,12 @@ export const PublicLayout: React.FC = () => {
             onClose={() => setCounselingOpen(false)}
           />
         )}
-        {introOpen && (
-          <IntroDialog open={introOpen} onClose={() => setIntroOpen(false)} />
-        )}
-        {directionsOpen && (
-          <CampusMapDialog
-            open={directionsOpen}
-            settings={settings}
-            onClose={() => setDirectionsOpen(false)}
+        {regOpen && (
+          <CourseRegistrationDialog
+            open={regOpen}
+            defaultCourseId={regCourseId}
+            defaultLevel={regLevel}
+            onClose={() => setRegOpen(false)}
           />
         )}
       </Suspense>

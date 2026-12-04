@@ -11,130 +11,50 @@ import { PageMeta } from '../components/PageMeta';
 import { Button } from '../components/ui/Button';
 import { FormField, Input, PasswordInput } from '../components/ui/FormControls';
 import { useToast } from '../components/ui/Toast';
-
-export type LoginRole = 'admin' | 'student' | 'mentor';
-
-export interface LoginPageProps {
-  role?: LoginRole;
-}
+import { CONTENT_CONFIG } from '../config/content';
 
 type LoginForm = z.infer<typeof loginSchema>;
 
-interface RoleConfig {
-  expectedRole: UserRole;
-  badge: string;
-  badgeClassName: string;
-  heading: string;
-  subtitle: string;
-  metaTitle: string;
-  metaDescription: string;
-  placeholderEmail: string;
-  noIndex?: boolean;
-}
-
-const ROLE_CONFIG: Record<LoginRole, RoleConfig> = {
-  admin: {
-    expectedRole: 'admin',
-    badge: 'Admin Portal',
-    badgeClassName: 'bg-orange-500/20 border border-orange-400/40 text-orange-200',
-    heading: 'Admin Login',
-    subtitle:
-      'Sign in with an administrator account to manage courses, cohorts, faculty, and academy operations.',
-    metaTitle: 'Admin Login',
-    metaDescription: 'Administrator sign-in for D2 Learning Root Academy.',
-    placeholderEmail: 'admin@d2learning.in',
-    noIndex: true,
-  },
-  student: {
-    expectedRole: 'student',
-    badge: 'Student Portal',
-    badgeClassName: 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-200',
-    heading: 'Student Login',
-    subtitle:
-      'Sign in to access your enrolled courses, assignments, mentorship sessions, and progress.',
-    metaTitle: 'Student Login',
-    metaDescription: 'Student sign-in for D2 Learning Root Academy.',
-    placeholderEmail: 'student@d2learning.in',
-  },
-  mentor: {
-    expectedRole: 'teacher',
-    badge: 'Mentor Portal',
-    badgeClassName: 'bg-amber-400/20 border border-amber-300/40 text-amber-200',
-    heading: 'Mentor Login',
-    subtitle:
-      'Sign in with a mentor account to lead cohorts, review student submissions, and manage sessions.',
-    metaTitle: 'Mentor Login',
-    metaDescription: 'Mentor sign-in for D2 Learning Root Academy.',
-    placeholderEmail: 'mentor@d2learning.in',
-    noIndex: true,
-  },
-};
-
 function isAllowedNextPath(nextPath: string | null, role: UserRole): boolean {
-  if (!nextPath || !nextPath.startsWith('/')) return false;
-  if (
-    nextPath === '/login' ||
-    nextPath === '/admin' ||
-    nextPath === '/student' ||
-    nextPath === '/mentor'
-  ) {
-    return false;
-  }
-  if (nextPath.startsWith('/admin/dashboard')) return role === 'admin';
-  if (nextPath.startsWith('/mentor/dashboard') || nextPath.startsWith('/teacher')) {
-    return role === 'teacher';
-  }
-  if (nextPath.startsWith('/student/dashboard')) return role === 'student';
+  if (!nextPath || !nextPath.startsWith('/') || nextPath === '/login') return false;
+  if (nextPath.startsWith('/admin')) return role === 'admin';
+  if (nextPath.startsWith('/teacher')) return role === 'teacher';
+  if (nextPath.startsWith('/student')) return role === 'student';
+  if (nextPath.startsWith('/parent')) return role === 'parent';
   return true;
 }
 
-export const LoginPage: React.FC<LoginPageProps> = ({ role }) => {
-  const { user, isLoading, login, logout, clearPostLogoutRedirect } = useAuth();
+export const LoginPage: React.FC = () => {
+  const { user, isLoading, login, clearPostLogoutRedirect } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const nextParam = searchParams.get('next');
-  const [isVerifyingRole, setIsVerifyingRole] = React.useState(false);
-
-  const roleConfig = role ? ROLE_CONFIG[role] : null;
-  const showStudentSignup = !role || role === 'student';
 
   const {
     register,
     handleSubmit,
     setValue,
     setError,
-    clearErrors,
     formState: { errors, isSubmitting },
   } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
   });
 
   React.useEffect(() => {
-    clearErrors();
-  }, [role, clearErrors]);
-
-  React.useEffect(() => {
     clearPostLogoutRedirect();
   }, [clearPostLogoutRedirect]);
 
-  if (role && !isLoading && user && !isVerifyingRole && !isSubmitting) {
-    return <Navigate to={roleHomePath(user.role)} replace />;
+  if (!isLoading && user) {
+    const dest = isAllowedNextPath(nextParam, user.role)
+      ? nextParam!
+      : roleHomePath(user.role);
+    return <Navigate to={dest} replace />;
   }
 
   const onSubmit = async (values: LoginForm) => {
-    if (roleConfig) setIsVerifyingRole(true);
     try {
       const signedInUser = await login(values.email, values.password);
-      if (roleConfig && signedInUser.role !== roleConfig.expectedRole) {
-        await logout();
-        setIsVerifyingRole(false);
-        setError('root', {
-          message: `This account is not authorised for the ${role} portal.`,
-        });
-        return;
-      }
-
       showToast(`Welcome back, ${signedInUser.name}!`);
       if (isAllowedNextPath(nextParam, signedInUser.role)) {
         navigate(nextParam!, { replace: true });
@@ -142,7 +62,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ role }) => {
         navigate(roleHomePath(signedInUser.role), { replace: true });
       }
     } catch (err) {
-      setIsVerifyingRole(false);
       setError('root', {
         message: err instanceof Error ? err.message : 'Invalid email or password',
       });
@@ -155,41 +74,24 @@ export const LoginPage: React.FC<LoginPageProps> = ({ role }) => {
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 leaf-pattern-bg">
+    <div className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 bg-[#F8FAFC] dark:bg-[#0B1226]">
       <PageMeta
-        title={roleConfig ? roleConfig.metaTitle : 'Sign In'}
-        description={
-          roleConfig
-            ? roleConfig.metaDescription
-            : 'Sign in to your D2 Learning Root Academy student, mentor, or admin portal.'
-        }
-        noIndex={Boolean(roleConfig?.noIndex)}
+        title="Portal Login"
+        description={`Sign in to your ${CONTENT_CONFIG.brandName} Admin, Teacher, Student, or Parent portal.`}
       />
 
-      <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 shadow-xl overflow-hidden">
-        <div className="bg-[#063a23] text-white p-5 sm:p-7">
-          {roleConfig ? (
-            <span
-              className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-widest ${roleConfig.badgeClassName}`}
-            >
-              {roleConfig.badge}
-            </span>
-          ) : (
-            <p className="text-xs font-extrabold uppercase tracking-widest text-amber-300">
-              Role Portals
-            </p>
-          )}
-          <h1 className="font-display text-2xl font-bold mt-2">
-            {roleConfig ? roleConfig.heading : 'Sign in to D2 Learning'}
-          </h1>
-          <p className="text-sm sm:text-xs text-emerald-100/85 mt-1">
-            {roleConfig
-              ? roleConfig.subtitle
-              : 'Access your courses, assignments, mentorship, or academy management tools.'}
+      <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#111c3a] border border-[#E8EDF3] dark:border-slate-700 shadow-xl overflow-hidden">
+        <div className="bg-[#172347] text-white p-6 sm:p-7 border-b-4 border-[#FCD264]">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-[#FCD264]/20 text-[#FCD264]">
+            {CONTENT_CONFIG.brandShort} Portals
+          </span>
+          <h1 className="text-2xl font-bold mt-2">Sign in to Your Account</h1>
+          <p className="text-xs text-slate-200/85 mt-1">
+            Access your Admin, Educator, Student, or Parent portal dashboard.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="p-5 sm:p-7 space-y-5" noValidate>
+        <form onSubmit={handleSubmit(onSubmit)} className="p-6 sm:p-7 space-y-5" noValidate>
           {errors.root?.message && (
             <div
               role="alert"
@@ -212,7 +114,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ role }) => {
                 type="email"
                 inputMode="email"
                 autoComplete="email"
-                placeholder={roleConfig ? roleConfig.placeholderEmail : 'you@d2learning.in'}
+                placeholder="you@d2learning.in"
                 className="pl-10"
                 hasError={Boolean(errors.email)}
                 {...register('email')}
@@ -239,62 +141,57 @@ export const LoginPage: React.FC<LoginPageProps> = ({ role }) => {
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <Link
               to="/forgot-password"
-              className="inline-flex items-center min-h-11 sm:min-h-0 font-semibold text-[#063a23] dark:text-emerald-300 hover:underline"
+              className="inline-flex items-center min-h-10 sm:min-h-0 font-semibold text-[#172347] dark:text-[#FCD264] hover:underline"
             >
               Forgot password?
             </Link>
-            {showStudentSignup && (
-              <Link
-                to="/register"
-                className="inline-flex items-center min-h-11 sm:min-h-0 font-semibold text-[#c2410c] dark:text-orange-300 hover:underline"
-              >
-                Create student account
-              </Link>
-            )}
+            <Link
+              to="/register"
+              className="inline-flex items-center min-h-10 sm:min-h-0 font-bold text-[#F26B3A] hover:underline"
+            >
+              Create student account
+            </Link>
           </div>
 
-          <Button type="submit" variant="accent" loading={isSubmitting} className="w-full">
+          <Button type="submit" variant="coral" loading={isSubmitting} className="w-full">
             <LogIn className="w-4 h-4" />
             <span>Sign In</span>
           </Button>
 
           {import.meta.env.DEV && (
-            <div className="pt-4 border-t border-slate-100 dark:border-emerald-900 space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-emerald-300">
+            <div className="pt-4 border-t border-[#E8EDF3] dark:border-slate-700 space-y-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Development Quick Fill
               </p>
-              <div
-                className={
-                  role ? 'grid grid-cols-1 gap-2 text-xs' : 'grid grid-cols-3 gap-2 text-xs'
-                }
-              >
-                {(!role || role === 'admin') && (
-                  <button
-                    type="button"
-                    onClick={() => fillDemo('admin@d2learning.in', 'ChangeMeAdmin123!')}
-                    className="min-h-11 sm:min-h-9 px-2 py-2 rounded-lg bg-slate-100 dark:bg-emerald-950 font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900"
-                  >
-                    Admin
-                  </button>
-                )}
-                {(!role || role === 'mentor') && (
-                  <button
-                    type="button"
-                    onClick={() => fillDemo('arun.teacher@d2learning.in', 'Mentor@2026')}
-                    className="min-h-11 sm:min-h-9 px-2 py-2 rounded-lg bg-slate-100 dark:bg-emerald-950 font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900"
-                  >
-                    Mentor
-                  </button>
-                )}
-                {(!role || role === 'student') && (
-                  <button
-                    type="button"
-                    onClick={() => fillDemo('rohan.student@d2learning.in', 'Student@2026')}
-                    className="min-h-11 sm:min-h-9 px-2 py-2 rounded-lg bg-slate-100 dark:bg-emerald-950 font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900"
-                  >
-                    Student
-                  </button>
-                )}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <button
+                  type="button"
+                  onClick={() => fillDemo('admin@d2learning.in', 'ChangeMeAdmin123!')}
+                  className="min-h-10 px-2 py-1.5 rounded-xl bg-[#EEF2F7] dark:bg-slate-800 font-bold text-[#172347] dark:text-slate-100 hover:bg-[#FCD264]/40"
+                >
+                  Admin
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fillDemo('arun.teacher@d2learning.in', 'Mentor@2026')}
+                  className="min-h-10 px-2 py-1.5 rounded-xl bg-[#EEF2F7] dark:bg-slate-800 font-bold text-[#172347] dark:text-slate-100 hover:bg-[#FCD264]/40"
+                >
+                  Teacher
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fillDemo('rohan.student@d2learning.in', 'Student@2026')}
+                  className="min-h-10 px-2 py-1.5 rounded-xl bg-[#EEF2F7] dark:bg-slate-800 font-bold text-[#172347] dark:text-slate-100 hover:bg-[#FCD264]/40"
+                >
+                  Student
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fillDemo('parent@d2learning.in', 'Parent@2026')}
+                  className="min-h-10 px-2 py-1.5 rounded-xl bg-[#EEF2F7] dark:bg-slate-800 font-bold text-[#172347] dark:text-slate-100 hover:bg-[#FCD264]/40"
+                >
+                  Parent
+                </button>
               </div>
             </div>
           )}

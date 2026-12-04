@@ -27,7 +27,9 @@ export function roleHomePath(role: UserRole): string {
     case 'admin':
       return '/admin/dashboard';
     case 'teacher':
-      return '/mentor/dashboard';
+      return '/teacher/dashboard';
+    case 'parent':
+      return '/parent/dashboard';
     case 'student':
     default:
       return '/student/dashboard';

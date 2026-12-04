@@ -34,14 +34,19 @@ export default defineConfig(() => {
               !dep.includes('vendor-forms') &&
               !dep.includes('AdminPortalPage') &&
               !dep.includes('TeacherPortalPage') &&
-              !dep.includes('StudentPortalPage')
+              !dep.includes('StudentPortalPage') &&
+              !dep.includes('ParentPortalPage')
           );
         },
       },
       rolldownOptions: {
         output: {
           manualChunks(id) {
-            if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/react-router')) {
+            if (
+              id.includes('node_modules/react/') ||
+              id.includes('node_modules/react-dom/') ||
+              id.includes('node_modules/react-router')
+            ) {
               return 'vendor-react';
             }
             if (id.includes('node_modules/@tanstack/react-query')) {
