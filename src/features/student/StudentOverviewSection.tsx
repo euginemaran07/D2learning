@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
+  Calculator,
   CalendarClock,
   Clock,
   Eye,
@@ -17,6 +18,7 @@ import type { DocumentDTO, SessionDTO, StudentDashboardDTO } from '@shared/types
 import { api } from '../../lib/api';
 import { CONTENT_CONFIG, getViewerTimezone } from '../../config/content';
 import { formatDateShort, formatDateTime } from '../../lib/format';
+import { VirtualAbacus } from '../../components/VirtualAbacus';
 import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/EmptyState';
@@ -54,7 +56,10 @@ export const StudentOverviewSection: React.FC<StudentOverviewSectionProps> = ({
     return (
       <div className="space-y-6">
         <Skeleton className="h-44 w-full rounded-3xl" />
-        <Skeleton className="h-48 w-full rounded-3xl" />
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <Skeleton className="h-64 w-full rounded-3xl lg:col-span-3" />
+          <Skeleton className="h-64 w-full rounded-3xl lg:col-span-2" />
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Skeleton className="h-56 w-full rounded-3xl" />
           <Skeleton className="h-56 w-full rounded-3xl" />
@@ -94,67 +99,86 @@ export const StudentOverviewSection: React.FC<StudentOverviewSectionProps> = ({
         </div>
       </div>
 
-      {/* Documents Sent by Your Teacher */}
-      <Card className="p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="flex items-center gap-2">
-              <FileText className="w-5 h-5 text-[#9333EA]" />
-              <h3 className="text-base sm:text-lg font-bold text-[#063a23] dark:text-white">
-                Documents Sent by Your Teacher
-              </h3>
+      {/* 2-Column Row (~60% Documents + ~40% Virtual Abacus) */}
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-stretch">
+        {/* Documents Sent by Your Teacher */}
+        <Card className="p-6 flex flex-col gap-4 h-full min-w-0 lg:col-span-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex items-center gap-2">
+                <FileText className="w-5 h-5 text-[#9333EA]" />
+                <h3 className="text-base sm:text-lg font-bold text-[#063a23] dark:text-white">
+                  Documents Sent by Your Teacher
+                </h3>
+              </div>
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 text-[#ea580c] border border-orange-200 text-[11px] font-bold">
+                <Lock className="w-3 h-3" />
+                <span>Web View Only · Downloads Disabled</span>
+              </span>
             </div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 text-[#ea580c] border border-orange-200 text-[11px] font-bold">
-              <Lock className="w-3 h-3" />
-              <span>Web View Only · Downloads Disabled</span>
-            </span>
+            <Link
+              to="/student/documents"
+              className="text-xs font-bold text-[#063a23] dark:text-amber-300 hover:underline inline-flex items-center gap-1"
+            >
+              <span>All Documents ({documents.length})</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
-          <Link
-            to="/student/documents"
-            className="text-xs font-bold text-[#063a23] dark:text-amber-300 hover:underline inline-flex items-center gap-1"
-          >
-            <span>All Documents ({documents.length})</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
 
-        {documents.length === 0 ? (
-          <EmptyState
-            title="No worksheets assigned yet"
-            description="Protected study sheets and module PDFs sent by your mentor appear here."
-            icon={<FileText className="w-5 h-5" />}
-          />
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {documents.slice(0, 4).map((doc) => (
-              <div
-                key={doc.id}
-                className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] flex items-center justify-between gap-3"
-              >
-                <div className="min-w-0 space-y-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <Badge tone="purple">{doc.docType}</Badge>
-                    <p className="text-sm font-bold text-[#063a23] dark:text-white truncate">
-                      {doc.title}
+          {documents.length === 0 ? (
+            <EmptyState
+              title="No worksheets assigned yet"
+              description="Protected study sheets and module PDFs sent by your mentor appear here."
+              icon={<FileText className="w-5 h-5" />}
+            />
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {documents.slice(0, 4).map((doc) => (
+                <div
+                  key={doc.id}
+                  className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <Badge tone="purple">{doc.docType}</Badge>
+                      <p className="text-sm font-bold text-[#063a23] dark:text-white truncate">
+                        {doc.title}
+                      </p>
+                    </div>
+                    <p className="text-xs text-slate-500 line-clamp-1">
+                      {doc.description || doc.courseTitle || 'Assigned worksheet'}
                     </p>
                   </div>
-                  <p className="text-xs text-slate-500 line-clamp-1">
-                    {doc.description || doc.courseTitle || 'Assigned worksheet'}
-                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onViewDocument(doc)}
+                    className="shrink-0 px-3.5 py-2 rounded-xl border border-[#9333EA] text-[#9333EA] hover:bg-purple-50 text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>View in Web</span>
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onViewDocument(doc)}
-                  className="shrink-0 px-3.5 py-2 rounded-xl border border-[#9333EA] text-[#9333EA] hover:bg-purple-50 text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>View in Web</span>
-                </button>
-              </div>
-            ))}
+              ))}
+            </div>
+          )}
+        </Card>
+
+        {/* Virtual Abacus Card */}
+        <Card className="p-6 flex flex-col justify-between gap-4 h-full min-w-0 lg:col-span-2">
+          <div className="flex items-start gap-2.5">
+            <Calculator className="w-5 h-5 text-[#0f766e] shrink-0 mt-0.5" />
+            <div className="min-w-0">
+              <h3 className="text-base sm:text-lg font-bold text-[#063a23] dark:text-white">
+                Virtual Abacus
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-emerald-100/75">
+                Tap the beads to practise counting
+              </p>
+            </div>
           </div>
-        )}
-      </Card>
+          <VirtualAbacus />
+        </Card>
+      </div>
 
       {/* 2-Column Row: My Classes + Learning Progress & Materials */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

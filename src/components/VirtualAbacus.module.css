@@ -1,0 +1,161 @@
+.abacusRoot {
+  --frame: #6a5240;
+  --frame-side: #4a392c;
+  --beam: #3d2f25;
+  --rod: #bdb5a8;
+  --bead: #c0583b;
+  --bead-lit: #cf6c4e;
+  --bead-dark: #9e452d;
+  --bead-up: #2f6f6a;
+  --bead-up-lit: #3f8580;
+  --bead-up-dark: #235854;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+:global(.dark) .abacusRoot {
+  --frame: #7a604b;
+  --frame-side: #54402f;
+  --beam: #33271e;
+  --rod: #8f887c;
+}
+
+.stage {
+  perspective: 1400px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  height: var(--abacus-stage-h, 190px);
+}
+
+.scale {
+  transform-origin: top center;
+}
+
+.board {
+  position: relative;
+  width: 860px;
+  height: 420px;
+  transform-style: preserve-3d;
+  transform: rotateX(18deg) rotateY(var(--abacus-ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--frame);
+  border-radius: 14px;
+  border: 22px solid var(--frame-side);
+  box-shadow:
+    0 26px 0 #0000002e,
+    inset 0 0 0 4px var(--frame);
+}
+
+.beam {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 140px;
+  height: 30px;
+  background: var(--beam);
+  z-index: 3;
+  pointer-events: none;
+  transform: translateZ(6px);
+  box-shadow: 0 5px 0 #00000040;
+}
+
+.beamDot {
+  position: absolute;
+  top: 11px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rod);
+  transform: translateX(-4px);
+}
+
+.rod {
+  position: absolute;
+  top: 22px;
+  width: 6px;
+  height: 376px;
+  background: var(--rod);
+  margin-left: -3px;
+  z-index: 1;
+  pointer-events: none;
+  transform: translateZ(1px);
+  border-radius: 3px;
+}
+
+.bead {
+  position: absolute;
+  top: 0;
+  width: 56px;
+  height: 32px;
+  margin-left: -28px;
+  z-index: 2;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  transition: transform 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+  filter: drop-shadow(0 5px 0 #00000045);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bead:focus-visible {
+  outline: 3px solid var(--bead-up);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.beadPart {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(0 50%, 20% 0, 80% 0, 100% 50%, 80% 100%, 20% 100%);
+}
+
+.beadTop {
+  background: var(--bead-lit);
+  clip-path: polygon(0 50%, 20% 0, 80% 0, 100% 50%);
+}
+
+.beadMid {
+  background: var(--bead);
+  clip-path: polygon(0 50%, 20% 0, 80% 0, 100% 50%, 80% 100%, 20% 100%);
+  transform: scaleY(0.6);
+}
+
+.beadBot {
+  background: var(--bead-dark);
+  clip-path: polygon(0 50%, 100% 50%, 80% 100%, 20% 100%);
+}
+
+.beadUp .beadTop {
+  background: var(--bead-up-lit);
+}
+
+.beadUp .beadMid {
+  background: var(--bead-up);
+}
+
+.beadUp .beadBot {
+  background: var(--bead-up-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bead,
+  .board {
+    transition: none;
+  }
+}
