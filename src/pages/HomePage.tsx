@@ -8,10 +8,8 @@ import {
   Brain,
   Calculator,
   Check,
-  ExternalLink,
   Globe,
   GraduationCap,
-  Instagram,
   Megaphone,
   MessageCircle,
   Minus,
@@ -27,14 +25,10 @@ import {
   buildAcademyWhatsAppLink,
   getCourseCatalogMeta,
 } from '../config/academy';
-import { GALLERY_POSTERS } from '../config/gallery';
 import { AdvisoryBanner } from '../components/AdvisoryBanner';
 import { MathCourseCard } from '../components/MathCourseCard';
-import { NumberLineDivider } from '../components/MathMotifs';
 import { HeroRoamingShapes } from '../components/HeroRoamingShapes';
-import { MathPlayground } from '../components/MathPlayground';
 import { PageMeta } from '../components/PageMeta';
-import { CourseVisualSvg } from '../components/posters/CourseVisualSvg';
 import { CardGridSkeleton } from '../components/ui/Skeleton';
 
 type CourseTab = 'All' | 'Math' | 'Languages' | 'Brain Games';
@@ -238,12 +232,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <NumberLineDivider label="Number line divider before Math Playground" />
-
-      {/* 4. MATH PLAYGROUND */}
-      <MathPlayground />
-
-      {/* 5. WHY D2 / OUR LEARNING FOCUS */}
+      {/* 4. WHY D2 / OUR LEARNING FOCUS */}
       <section className="py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -444,76 +433,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 8. FROM OUR INSTAGRAM / CURATED POSTERS */}
-      <section className="py-14 sm:py-16 bg-[#FFF9E6]/60 dark:bg-[#051810] border-y border-amber-200/70 dark:border-emerald-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <p className="text-xs font-extrabold uppercase tracking-widest text-[#F26A21]">
-                From Our Posters &amp; Instagram
-              </p>
-              <h2 className="font-display text-3xl font-bold text-[#172347] dark:text-white">
-                {ACADEMY_CONFIG.names.instagramDisplay}
-              </h2>
-              <p className="text-sm text-slate-600 dark:text-emerald-100/80">
-                Poster highlights and batch updates shared at{' '}
-                <strong>{ACADEMY_CONFIG.contact.instagramHandle}</strong>.
-              </p>
-            </div>
-            <a
-              href={ACADEMY_CONFIG.contact.instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="min-h-11 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F26A21] to-[#6B33D6] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-opacity"
-            >
-              <Instagram className="w-4 h-4" aria-hidden="true" />
-              <span>Follow {ACADEMY_CONFIG.contact.instagramHandle}</span>
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {GALLERY_POSTERS.map((poster) => (
-              <a
-                key={poster.id}
-                href={poster.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="group rounded-3xl bg-white dark:bg-[#071e15] border-2 p-4 space-y-3 shadow-xs hover:shadow-lg transition-all"
-                style={{ borderColor: poster.accentHex }}
-              >
-                {poster.imageUrl ? (
-                  <img
-                    src={poster.imageUrl}
-                    alt={poster.title}
-                    loading="lazy"
-                    className="w-full h-44 object-cover rounded-2xl"
-                  />
-                ) : (
-                  <CourseVisualSvg
-                    kind={poster.visual}
-                    accentHex={poster.accentHex}
-                    className="rounded-2xl"
-                  />
-                )}
-                <div className="space-y-1 px-1">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300">
-                    {poster.tag}
-                  </span>
-                  <h3 className="font-display text-base font-bold text-[#172347] dark:text-white group-hover:underline">
-                    {poster.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 dark:text-emerald-100/80 leading-relaxed">
-                    {poster.caption}
-                  </p>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. TESTIMONIALS (Hidden until real owner-supplied entries exist) */}
+      {/* 8. TESTIMONIALS (Hidden until real owner-supplied entries exist) */}
       {ACADEMY_CONFIG.testimonials.length > 0 && (
         <section className="py-14 sm:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">

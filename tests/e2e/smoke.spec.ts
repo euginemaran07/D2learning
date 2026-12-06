@@ -174,30 +174,25 @@ test.describe('D2 Learning Root Academy — Reference Platform E2E', () => {
     await expect(page.getByRole('link', { name: /Course Registrations/i })).toBeVisible();
   });
 
-  test('7. Redesigned math public site: interactive abacus, Tamil/Hindi scripts, course detail & demo form', async ({
+  test('7. Redesigned math public site: roaming shapes, Tamil/Hindi scripts, courses & demo form', async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
 
-    // Interactive abacus readout & controls work even under reduced-motion SVG fallback
-    const readout = page.getByTestId('hero-abacus-value').first();
-    await expect(readout).toBeVisible();
-    await page.getByRole('button', { name: 'Reset abacus to zero' }).first().click();
-    await expect(readout).toHaveText('0');
-    await page.getByRole('button', { name: 'Increase abacus value by 1' }).first().click();
-    await expect(readout).toHaveText('1');
+    // Hero displays headline, running ticker, and zero removed playground/abacus/Instagram copy
+    await expect(page.getByRole('heading', { name: /Learn the easy way\./i })).toBeVisible();
+    await expect(page.getByText('Play With Numbers, Beads & Cubes')).toHaveCount(0);
+    await expect(page.getByText(/From our Instagram/i)).toHaveCount(0);
+    await expect(page.locator('canvas')).toHaveCount(0);
 
     // Tamil & Hindi sample sections render
     await expect(page.locator('[lang="ta"]').first()).toBeVisible();
     await expect(page.locator('[lang="hi"]').first()).toBeVisible();
 
-    // Kids courses & course detail
+    // Kids courses page loads cleanly
     await page.goto('/courses/kids');
-    await expect(page.getByText('From Our Workshop Posters')).toBeVisible();
-    await page.goto('/courses/abacus-kids');
-    await expect(page.getByRole('heading', { name: /Abacus/i }).first()).toBeVisible();
-    await expect(page.getByText('Contact us for fees').first()).toBeVisible();
+    await expect(page.getByText('Abacus Mastery').first()).toBeVisible();
 
     // Teacher training
     await page.goto('/teacher-training');

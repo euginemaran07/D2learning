@@ -32,10 +32,6 @@ export default defineConfig(() => {
           return deps.filter(
             (dep) =>
               !dep.includes('vendor-forms') &&
-              !dep.includes('vendor-three') &&
-              !dep.includes('vendor-r3f') &&
-              !dep.includes('Abacus3DScene') &&
-              !dep.includes('RubiksCube3DScene') &&
               !dep.includes('AdminPortalPage') &&
               !dep.includes('TeacherPortalPage') &&
               !dep.includes('StudentPortalPage') &&
@@ -55,15 +51,6 @@ export default defineConfig(() => {
             }
             if (id.includes('node_modules/@tanstack/react-query')) {
               return 'vendor-query';
-            }
-            if (id.includes('/three/')) {
-              return 'vendor-three';
-            }
-            if (
-              id.includes('node_modules/@react-three/') ||
-              id.includes('node_modules/react-reconciler/')
-            ) {
-              return 'vendor-r3f';
             }
             return undefined;
           },

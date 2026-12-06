@@ -29,8 +29,6 @@ import {
 } from '../config/academy';
 import { PageMeta } from '../components/PageMeta';
 import { CourseVisualSvg } from '../components/posters/CourseVisualSvg';
-import { HeroAbacusStage } from '../features/three/HeroAbacusStage';
-import { RubiksCubeStage } from '../features/three/RubiksCubeStage';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Select } from '../components/ui/FormControls';
@@ -165,22 +163,13 @@ export const CourseDetailPage: React.FC = () => {
               </p>
             </div>
 
-            {/* Interactive Stage / Course Poster Visual */}
+            {/* Course Poster Visual */}
             <div className="rounded-3xl bg-white dark:bg-[#071e15] border-2 border-slate-200 dark:border-emerald-900 p-4 sm:p-5 space-y-4 shadow-xs">
-              {meta.sampleVisual === 'abacus' ? (
-                <HeroAbacusStage
-                  compact
-                  title={`${course.title} — Interactive Practice Frame`}
-                />
-              ) : meta.sampleVisual === 'rubiks' ? (
-                <RubiksCubeStage />
-              ) : (
-                <CourseVisualSvg
-                  kind={meta.sampleVisual}
-                  accentHex={meta.accentHex}
-                  className="rounded-2xl max-h-72 mx-auto"
-                />
-              )}
+              <CourseVisualSvg
+                kind={meta.sampleVisual}
+                accentHex={meta.accentHex}
+                className="rounded-2xl max-h-72 mx-auto"
+              />
 
               <div className="rounded-2xl bg-[#FFF9E6] dark:bg-[#0a2318] border border-[#F8B91E]/60 p-4 flex items-start gap-3">
                 <Sparkles

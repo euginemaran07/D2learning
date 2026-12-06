@@ -13,8 +13,7 @@ import {
 import type { PublicOutletContext } from '../layouts/PublicLayout';
 import { PageMeta } from '../components/PageMeta';
 import { MathCourseCard } from '../components/MathCourseCard';
-import { MathPlayground } from '../components/MathPlayground';
-import { ChalkEquation, NumberLineDivider } from '../components/MathMotifs';
+import { ChalkEquation } from '../components/MathMotifs';
 import { EmptyState } from '../components/ui/EmptyState';
 import { Button } from '../components/ui/Button';
 
@@ -309,12 +308,6 @@ export const CoursesPage: React.FC<CoursesPageProps> = () => {
             ))}
           </div>
         )}
-      </section>
-
-      <NumberLineDivider label="Interactive math playground" />
-
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-8">
-        <MathPlayground />
       </section>
     </div>
   );
