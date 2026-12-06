@@ -31,6 +31,15 @@
   /* Mapped legacy tokens -> Front-Page Root Emerald & Orange Palette */
   --brand-navy: var(--brand-primary);
   --brand-navy-deep: var(--brand-primary-deep);
+
+  /* Math-world public theme palette */
+  --math-navy: #172347;
+  --math-amber: #f8b91e;
+  --math-coral: #f26a21;
+  --math-leaf: #5a9e3b;
+  --math-sky: #3aa6f0;
+  --math-purple: #6b33d6;
+  --math-paper: #fffdf7;
 }
 
 .dark {
@@ -40,11 +49,16 @@
   --card-border: #064e3b;
   --text-main: #f8fafc;
   --text-muted: #a7f3d0;
+  --math-paper: #06140e;
 }
 
 @theme {
-  --font-sans: 'Quicksand', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Quicksand', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    'Quicksand', 'Noto Sans Tamil', 'Noto Sans Devanagari', ui-sans-serif, system-ui,
+    sans-serif;
+  --font-display:
+    'Baloo 2', 'Quicksand', 'Noto Sans Tamil', 'Noto Sans Devanagari', ui-sans-serif,
+    system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -99,6 +113,65 @@
 .dark .soft-card {
   background: #071e15;
   border-color: #064e3b;
+}
+
+/* Math-notebook graph paper & subtle motifs */
+.math-grid-bg {
+  background-color: var(--math-paper);
+  background-image:
+    linear-gradient(to right, rgba(23, 35, 71, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 35, 71, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .math-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(167, 243, 208, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 243, 208, 0.05) 1px, transparent 1px);
+}
+
+.math-dots-bg {
+  background-image: radial-gradient(rgba(23, 35, 71, 0.1) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+.dark .math-dots-bg {
+  background-image: radial-gradient(rgba(167, 243, 208, 0.08) 1.25px, transparent 1.25px);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track,
+.marquee-wrap:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes chalk-stroke {
+  0% {
+    stroke-dashoffset: 320;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.chalk-draw {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 0;
+  animation: chalk-stroke 2.2s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {

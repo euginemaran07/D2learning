@@ -211,26 +211,31 @@ export async function seedDatabase(
   }
 
   // 4. Seed public catalog (courses, programs, mentors, resources) & hero slides
-  for (const [idx, course] of SEED_COURSES.entries()) {
+  // Clean up legacy programming-demo course IDs if upgrading an existing local DB
+  const legacyDemoCourseIds = [
+    'fullstack-web-mastery',
+    'applied-ai-bootcamp',
+    'embedded-robotics-iot',
+    'core-stem-math',
+    'executive-communication-placement',
+    'python-cloud-microservices',
+    'git-linux-sprint',
+    'sql-analytics-track',
+  ];
+  const deleteLegacyCourse = db.prepare('DELETE FROM courses WHERE id = ?');
+  for (const legacyId of legacyDemoCourseIds) {
+    deleteLegacyCourse.run(legacyId);
+  }
+
+  for (const course of SEED_COURSES) {
     if (!repos.courses.findById(course.id)) {
       const validInstructor =
         course.instructorId && repos.users.findById(course.instructorId)
           ? course.instructorId
           : null;
-      const isPro =
-        idx >= Math.ceil(SEED_COURSES.length / 2) ||
-        course.level === 'Advanced' ||
-        course.category === 'Skill & Career Dev';
       repos.courses.create({
         ...course,
         instructorId: validInstructor,
-        levelCode: `LEVEL_${(idx % 3) + 1}`,
-        audience: isPro ? 'professionals' : 'students',
-        targetAudience: isPro ? 'Working Engineers & Graduates' : 'College & School Learners',
-        weeklySchedule: isPro ? 'Tue & Thu · 7:30 PM IST' : 'Sat & Sun · 10:00 AM IST',
-        formatLabel: '1-on-1 & Small Live Cohorts',
-        priceUnit: course.isFree ? '' : '/ course',
-        modulesCount: 42,
       });
     }
   }
@@ -239,43 +244,15 @@ export async function seedDatabase(
     repos.heroSlides.create({
       id: 'slide-1',
       pill: 'D2 LEARNING ROOT ACADEMY',
-      title: 'Build Real Engineering Foundations with Live Mentors',
+      title: 'Learn the Easy Way. Fear No Math.',
       subtitle:
-        'Structured conceptual roots, live 1-on-1 & cohort sessions, guided projects, and secure study notes for students and working engineers.',
-      imageUrl: '/media/hero_academy_workspace-1024w.webp',
-      primaryLabel: 'Find a Course',
-      primaryLink: '/courses/students',
-      secondaryLabel: 'Portal Login',
-      secondaryLink: '/login',
+        'Abacus, Vedic Maths, Finger Math, Rubik’s Cube, Jolly Phonics, Tamil & Hindi classes for ages 6–15 in English & Tamil.',
+      imageUrl: '/media/d2_logo_icon-256.webp',
+      primaryLabel: 'Explore Courses',
+      primaryLink: '/courses',
+      secondaryLabel: 'Book a Free Demo',
+      secondaryLink: '/contact',
       sortOrder: 0,
-      isActive: true,
-    });
-    repos.heroSlides.create({
-      id: 'slide-2',
-      pill: 'D2 LEARNING · APPLIED AI & CLOUD',
-      title: 'Master Full-Stack Systems, AI & Production Architecture',
-      subtitle:
-        'Hands-on repositories, architecture critiques, weekly progress milestones, and direct feedback from senior practitioners.',
-      imageUrl: '/media/course_fullstack_ai-1024w.webp',
-      primaryLabel: 'Courses for Professionals',
-      primaryLink: '/courses/professionals',
-      secondaryLabel: 'Study Notes',
-      secondaryLink: '/notes',
-      sortOrder: 1,
-      isActive: true,
-    });
-    repos.heroSlides.create({
-      id: 'slide-3',
-      pill: 'D2 LEARNING · EMBEDDED & STEM',
-      title: 'Guided Growth with Real-Time Parent & Mentor Visibility',
-      subtitle:
-        'Track attendance, upcoming Zoom/Meet classrooms, weekly curriculum topics, and official fee receipts in one unified workspace.',
-      imageUrl: '/media/campus_mentorship_hub-1024w.webp',
-      primaryLabel: 'Explore Curriculum',
-      primaryLink: '/courses/students',
-      secondaryLabel: 'Parent & Student Portal',
-      secondaryLink: '/login',
-      sortOrder: 2,
       isActive: true,
     });
   }
@@ -338,13 +315,13 @@ export async function seedDatabase(
     if (!repos.batches.findById('batch-fs-weekend-1')) {
       repos.batches.create({
         id: 'batch-fs-weekend-1',
-        courseId: 'fullstack-web-mastery',
-        name: 'Weekend Live Cohort · Dec 2026',
-        scheduleLabel: 'Sat & Sun · 10:00 AM – 12:30 PM IST',
+        courseId: 'abacus-kids',
+        name: 'Weekend Abacus Batch · Ages 7–10',
+        scheduleLabel: 'Sat & Sun · 10:00 AM – 11:30 AM IST',
         teacherId: 'user-teacher-arun',
         startDate: '2026-12-06',
         endDate: '2027-02-28',
-        capacity: 35,
+        capacity: 20,
         status: 'active',
       });
     }
@@ -352,13 +329,13 @@ export async function seedDatabase(
     if (!repos.batches.findById('batch-ai-evening-1')) {
       repos.batches.create({
         id: 'batch-ai-evening-1',
-        courseId: 'applied-ai-bootcamp',
-        name: 'Weekday Evening Cohort · Dec 2026',
-        scheduleLabel: 'Tue & Thu · 7:30 PM – 9:30 PM IST',
+        courseId: 'jolly-phonics-kids',
+        name: 'Weekday Phonics Batch · Evening',
+        scheduleLabel: 'Tue & Thu · 5:30 PM – 6:30 PM IST',
         teacherId: 'user-teacher-sharma',
         startDate: '2026-12-08',
         endDate: '2027-03-25',
-        capacity: 30,
+        capacity: 15,
         status: 'active',
       });
     }
@@ -367,22 +344,22 @@ export async function seedDatabase(
       repos.sessions.create({
         id: 'session-fs-1',
         batchId: 'batch-fs-weekend-1',
-        courseId: 'fullstack-web-mastery',
-        title: 'TypeScript Strictness & React Component Boundaries',
+        courseId: 'abacus-kids',
+        title: 'Abacus Place Value & Small Friends Formulas',
         sessionDate: '2026-12-06T10:00:00+05:30',
-        durationMinutes: 120,
-        meetingUrl: 'https://meet.d2learning.in/fs-cohort-1',
-        notes: 'Review tsconfig strict checks and form schema sharing.',
+        durationMinutes: 60,
+        meetingUrl: 'https://meet.d2learning.in/abacus-batch-1',
+        notes: 'Keep your 10-bead abacus or virtual abacus ready.',
       });
       repos.sessions.create({
         id: 'session-fs-2',
         batchId: 'batch-fs-weekend-1',
-        courseId: 'fullstack-web-mastery',
-        title: 'REST API Design, Validation & Repository Pattern',
+        courseId: 'abacus-kids',
+        title: 'Big Friends Addition & Mental Visualization',
         sessionDate: '2026-12-13T10:00:00+05:30',
-        durationMinutes: 120,
-        meetingUrl: 'https://meet.d2learning.in/fs-cohort-1',
-        notes: 'Bring your SQLite schema draft for live review.',
+        durationMinutes: 60,
+        meetingUrl: 'https://meet.d2learning.in/abacus-batch-1',
+        notes: 'Timed 2-digit mental flash drill.',
       });
     }
 
@@ -390,22 +367,20 @@ export async function seedDatabase(
       repos.sessions.create({
         id: 'session-ai-1',
         batchId: 'batch-ai-evening-1',
-        courseId: 'applied-ai-bootcamp',
-        title: 'Matrix Calculus & PyTorch Autograd Internals',
-        sessionDate: '2026-12-08T19:30:00+05:30',
-        durationMinutes: 120,
-        meetingUrl: 'https://meet.d2learning.in/ai-cohort-1',
-        notes: 'Notebook setup and tensor broadcasting lab.',
+        courseId: 'jolly-phonics-kids',
+        title: 'Group 2 & 3 Letter Sounds and Word Blending',
+        sessionDate: '2026-12-08T17:30:00+05:30',
+        durationMinutes: 60,
+        meetingUrl: 'https://meet.d2learning.in/phonics-batch-1',
+        notes: 'Practice sound actions and 3-letter blending.',
       });
     }
 
-    if (
-      !repos.enrollments.findByUserAndCourse('user-student-rohan', 'fullstack-web-mastery')
-    ) {
+    if (!repos.enrollments.findByUserAndCourse('user-student-rohan', 'abacus-kids')) {
       repos.enrollments.create({
         id: 'enr-rohan-fs',
         userId: 'user-student-rohan',
-        courseId: 'fullstack-web-mastery',
+        courseId: 'abacus-kids',
         batchId: 'batch-fs-weekend-1',
         applicantName: 'Rohan Mehta',
         applicantEmail: 'rohan.student@d2learning.in',
@@ -415,11 +390,11 @@ export async function seedDatabase(
       repos.enrollments.update('enr-rohan-fs', { progressPercent: 45 });
     }
 
-    if (!repos.enrollments.findByUserAndCourse('user-student-ananya', 'applied-ai-bootcamp')) {
+    if (!repos.enrollments.findByUserAndCourse('user-student-ananya', 'jolly-phonics-kids')) {
       repos.enrollments.create({
         id: 'enr-ananya-ai',
         userId: 'user-student-ananya',
-        courseId: 'applied-ai-bootcamp',
+        courseId: 'jolly-phonics-kids',
         batchId: 'batch-ai-evening-1',
         applicantName: 'Ananya Verma',
         applicantEmail: 'ananya.student@d2learning.in',
@@ -429,11 +404,11 @@ export async function seedDatabase(
       repos.enrollments.update('enr-ananya-ai', { progressPercent: 30 });
     }
 
-    if (!repos.enrollments.findByUserAndCourse('user-student-ananya', 'core-stem-math')) {
+    if (!repos.enrollments.findByUserAndCourse('user-student-ananya', 'vedic-maths-kids')) {
       repos.enrollments.create({
         id: 'enr-ananya-stem',
         userId: 'user-student-ananya',
-        courseId: 'core-stem-math',
+        courseId: 'vedic-maths-kids',
         batchId: null,
         applicantName: 'Ananya Verma',
         applicantEmail: 'ananya.student@d2learning.in',
@@ -453,12 +428,12 @@ export async function seedDatabase(
     if (!repos.assignments.findById('assign-fs-1')) {
       repos.assignments.create({
         id: 'assign-fs-1',
-        courseId: 'fullstack-web-mastery',
+        courseId: 'abacus-kids',
         batchId: 'batch-fs-weekend-1',
         teacherId: 'user-teacher-arun',
-        title: 'Build a Type-Safe REST Controller & Zod Validator',
+        title: 'Abacus Practice Sheet: 2-Digit Addition with Small Friends',
         description:
-          'Implement an Express router with Zod input validation, pagination meta, and proper HTTP error status codes.',
+          'Complete 20 mental sums using the Virtual Abacus and note your completion time.',
         dueDate: '2026-12-20',
         maxPoints: 100,
       });
@@ -467,12 +442,12 @@ export async function seedDatabase(
     if (!repos.assignments.findById('assign-ai-1')) {
       repos.assignments.create({
         id: 'assign-ai-1',
-        courseId: 'applied-ai-bootcamp',
+        courseId: 'jolly-phonics-kids',
         batchId: 'batch-ai-evening-1',
         teacherId: 'user-teacher-sharma',
-        title: 'Implement Scaled Dot-Product Attention in PyTorch',
+        title: 'Phonics Blending Practice: Consonant-Vowel-Consonant Words',
         description:
-          'Write batched multi-head attention from scratch and verify gradient flow across sequence lengths.',
+          'Read aloud 15 blending words and record your tricky-word spelling practice.',
         dueDate: '2026-12-22',
         maxPoints: 100,
       });
@@ -483,8 +458,7 @@ export async function seedDatabase(
         id: 'sub-rohan-fs-1',
         assignmentId: 'assign-fs-1',
         studentId: 'user-student-rohan',
-        contentText:
-          'Completed the Zod-validated Express router with shared TypeScript DTOs and repository interfaces: https://github.com/rohan/d2-rest-lab',
+        contentText: 'Completed all 20 Abacus small-friends sums cleanly.',
         fileId: null,
       });
     }
@@ -496,14 +470,14 @@ export async function seedDatabase(
         fullName: 'Rohan Mehta',
         phone: '+91 98333 44556',
         email: 'rohan.student@d2learning.in',
-        track: 'Full-Stack Software Engineering',
-        topic: 'System design capstone preparation & backend portfolio review',
-        preferredSlot: 'Tomorrow · 5:00 PM IST',
+        track: 'Abacus & Mental Math',
+        topic: 'Level 2 speed drill readiness',
+        preferredSlot: 'Tomorrow · 4:30 PM IST',
       });
       repos.counseling.update('cns-demo-1', {
         counselorId: 'user-teacher-arun',
         status: 'scheduled',
-        notes: 'Assigned to Arun Kumar for capstone architecture walkthrough.',
+        notes: 'Demo / check-in scheduled.',
       });
     }
 
@@ -513,9 +487,8 @@ export async function seedDatabase(
         fullName: 'Karthik Rao',
         email: 'karthik.rao@example.com',
         phone: '+91 99001 12233',
-        subject: 'corporate',
-        message:
-          'Looking to onboard 12 junior embedded engineers onto your ESP32 & FreeRTOS cohort next quarter.',
+        subject: 'Abacus & Vedic Maths',
+        message: 'Looking for weekend Abacus and Finger Math batch timings for age 8.',
         whatsappConsent: true,
       });
     }
@@ -524,8 +497,8 @@ export async function seedDatabase(
       repos.announcements.create({
         id: 'ann-demo-1',
         authorId: 'user-admin-root',
-        title: 'December 2026 Live Cohorts Kickoff Schedule',
-        body: 'Welcome to the December 2026 term! Please verify your batch timings in your Student Portal and book a 1-on-1 counseling slot if you need track guidance.',
+        title: 'Admissions Open 2026–2027 · New Batch Started',
+        body: 'Admissions are open for 2026–2027! Join our ongoing Abacus, Vedic Maths, Finger Math, Phonics, and Rubik’s Cube sessions online or offline.',
         targetRole: 'all',
         courseId: null,
       });
@@ -539,7 +512,7 @@ export async function seedDatabase(
         id: 'notif-rohan-1',
         userId: 'user-student-rohan',
         title: 'Enrollment Approved',
-        body: 'Your seat in Full-Stack Web Engineering Mastery (Weekend Live Cohort) is confirmed.',
+        body: 'Your seat in Abacus Mastery (Weekend Batch) is confirmed.',
         link: '/student/dashboard',
       });
     }
@@ -550,15 +523,14 @@ export async function seedDatabase(
         userId: 'user-student-rohan',
         rollNo: 'D2L-2026-001',
         levelLabel: 'Level 2',
-        courseId: 'fullstack-web-mastery',
+        courseId: 'abacus-kids',
         teacherId: 'user-teacher-arun',
-        currentModule: 'Type-Safe REST Controllers & SQLite Repositories',
-        completedModules: 13,
-        totalModules: 42,
-        focusTopics: 'Express Middleware, Zod Input Validation, SQLite Parameterized Queries',
-        practiceTasks: 'Implement pagination meta & verify RBAC test suite in Vitest',
-        homeSupportTip:
-          'Ask your student to walk through how they structured API error handling this week.',
+        currentModule: 'Small Friends & Mental Bead Visualization',
+        completedModules: 8,
+        totalModules: 24,
+        focusTopics: 'Small friends (+4, +3), 2-digit mental addition',
+        practiceTasks: '10 minutes of daily Virtual Abacus bead visualization',
+        homeSupportTip: 'Call out 5 single-digit numbers slowly for mental bead recall.',
       });
     }
 
@@ -567,15 +539,14 @@ export async function seedDatabase(
         userId: 'user-student-ananya',
         rollNo: 'D2L-2026-002',
         levelLabel: 'Level 1',
-        courseId: 'applied-ai-bootcamp',
+        courseId: 'jolly-phonics-kids',
         teacherId: 'user-teacher-sharma',
-        currentModule: 'Linear Algebra & PyTorch Autograd Basics',
-        completedModules: 9,
-        totalModules: 42,
-        focusTopics: 'Matrix Broadcasting, Gradient Flow, Tensor Shapes',
-        practiceTasks: 'Complete Notebook Lab 03 and submit benchmark timings',
-        homeSupportTip:
-          'Encourage 30 minutes of daily tensor debugging practice before evening session.',
+        currentModule: 'Group 2 & 3 Letter Sounds and Blending',
+        completedModules: 6,
+        totalModules: 24,
+        focusTopics: 'Short vowel sounds, consonant blends, tricky words',
+        practiceTasks: 'Read 10 CVC words aloud each evening',
+        homeSupportTip: 'Ask your child to sound out short story words before reading fast.',
       });
     }
 
@@ -601,11 +572,11 @@ export async function seedDatabase(
         studentName: 'Aarav Menon',
         email: 'suresh.menon@example.com',
         phone: '+91 98450 11223',
-        programLevel: 'LEVEL_1',
-        courseId: 'fullstack-web-mastery',
+        programLevel: 'Ages 7–10',
+        courseId: 'abacus-kids',
         batchPreference: 'Weekend Morning (Sat & Sun)',
         status: 'pending',
-        notes: 'Requested trial evaluation before onboarding.',
+        notes: 'Requested free demo class before onboarding.',
       });
       repos.registrations.create({
         id: 'reg-demo-2',
@@ -613,8 +584,8 @@ export async function seedDatabase(
         studentName: 'Diya Nair',
         email: 'deepa.nair@example.com',
         phone: '+91 98450 33445',
-        programLevel: 'LEVEL_2',
-        courseId: 'applied-ai-bootcamp',
+        programLevel: 'Ages 6–10',
+        courseId: 'jolly-phonics-kids',
         batchPreference: 'Weekday Evening (Tue & Thu)',
         status: 'approved',
         notes: 'Ready for batch allocation.',
@@ -626,20 +597,20 @@ export async function seedDatabase(
         id: 'timing-1',
         dayOfWeek: 'Sat & Sun',
         startTime: '10:00 AM',
-        endTime: '12:30 PM',
-        courseId: 'fullstack-web-mastery',
+        endTime: '11:30 AM',
+        courseId: 'abacus-kids',
         teacherId: 'user-teacher-arun',
-        capacity: 35,
+        capacity: 20,
         isActive: true,
       });
       repos.classTimings.create({
         id: 'timing-2',
         dayOfWeek: 'Tue & Thu',
-        startTime: '07:30 PM',
-        endTime: '09:30 PM',
-        courseId: 'applied-ai-bootcamp',
+        startTime: '05:30 PM',
+        endTime: '06:30 PM',
+        courseId: 'jolly-phonics-kids',
         teacherId: 'user-teacher-sharma',
-        capacity: 30,
+        capacity: 15,
         isActive: true,
       });
     }
@@ -649,10 +620,10 @@ export async function seedDatabase(
         id: 'inv-demo-1',
         receiptNo: 'D2R-2026-1001',
         studentId: 'user-student-rohan',
-        courseId: 'fullstack-web-mastery',
-        amountInr: 18500,
+        courseId: 'abacus-kids',
+        amountInr: 1500,
         status: 'paid',
-        description: 'Full-Stack Web Engineering Mastery · Term 1 Tuition',
+        description: 'Abacus Mastery · Monthly Tuition',
         dueDate: '2026-12-01',
         paidAt: new Date(Date.now() - 10 * 86_400_000).toISOString(),
       });
@@ -660,10 +631,10 @@ export async function seedDatabase(
         id: 'inv-demo-2',
         receiptNo: 'D2R-2026-1002',
         studentId: 'user-student-ananya',
-        courseId: 'applied-ai-bootcamp',
-        amountInr: 22000,
+        courseId: 'jolly-phonics-kids',
+        amountInr: 1200,
         status: 'pending',
-        description: 'Applied AI & Data Intelligence · Term 1 Tuition',
+        description: 'Jolly Phonics · Monthly Tuition',
         dueDate: '2026-12-15',
         paidAt: null,
       });
@@ -676,11 +647,11 @@ export async function seedDatabase(
         fullName: 'Meenakshi Iyer',
         phone: '+91 98100 55443',
         email: 'meenakshi@example.com',
-        track: 'Core STEM Foundations',
-        topic: 'Weekend batch enquiry',
-        preferredSlot: 'Tomorrow · 11:00 AM IST',
+        track: 'Finger Math',
+        topic: 'Online workshop timing inquiry',
+        preferredSlot: 'Afternoon · 4:30 PM IST',
         studentName: 'Kavya Iyer',
-        levelCode: 'LEVEL_1',
+        levelCode: 'Ages 6–10',
         source: 'demo',
       });
       repos.counseling.create({
@@ -689,67 +660,67 @@ export async function seedDatabase(
         fullName: 'Siddharth Joshi',
         phone: '+91 98200 77889',
         email: 'siddharth.j@example.com',
-        track: 'Embedded Systems & IoT',
-        topic: 'Admission call for January batch',
-        preferredSlot: 'Saturday · 10:30 AM IST',
+        track: "Rubik's Cube & Pyraminx",
+        topic: 'Offline 11:00 AM workshop inquiry',
+        preferredSlot: 'Saturday · 11:00 AM IST',
         studentName: 'Siddharth Joshi',
-        levelCode: 'LEVEL_2',
+        levelCode: 'Ages 8–14',
         source: 'admission',
       });
     }
 
     if (repos.documents.list({ page: 1, limit: 1 }).meta.total === 0) {
       const worksheetBuf = buildMinimalPdfBuffer([
-        'D2 Learning Root Academy - Engineering Worksheet',
-        'Topic: Type-Safe REST Controllers & Zod Validation',
-        '1. Define shared request/response DTO contracts.',
-        '2. Validate query, body, and route params cleanly.',
-        '3. Enforce role & object ownership on every route.',
+        'D2 Learning Root Academy - Abacus Practice Worksheet',
+        'Topic: Small Friends Addition (+4 = +5 - 1, +3 = +5 - 2)',
+        '1. Practice 10 rounds of single-digit flash sums.',
+        '2. Keep thumb for lower beads and index finger for upper beads.',
+        '3. Visualize the bead row cleanly before writing the answer.',
       ]);
       const publicGuideBuf = buildMinimalPdfBuffer([
-        'D2 Learning Root Academy - Public Study Notes',
-        'Guide: Clean Layered Architecture in TypeScript',
-        'Layer 1: Express Routes & Middleware Guards',
-        'Layer 2: Domain Services & Validation',
-        'Layer 3: Swappable Storage Repositories',
+        'D2 Learning Root Academy - Open Study Notes',
+        'Guide: Abacus, Vedic Maths & Phonics Foundations',
+        '1. Abacus: Visual place value and mental calculation',
+        '2. Vedic Trick: Multiply any 2-digit number by 11 mentally',
+        '3. Phonics: Blend 42 sounds smoothly into fluent reading',
       ]);
 
       const wsStored = await container.services.storage.saveFile({
-        originalName: 'module-13-rest-controllers-worksheet.pdf',
+        originalName: 'abacus-small-friends-worksheet.pdf',
         mimeType: 'application/pdf',
         buffer: worksheetBuf,
       });
       const wsFile = repos.files.create({
         id: 'file-ws-1',
-        originalName: 'module-13-rest-controllers-worksheet.pdf',
+        originalName: 'abacus-small-friends-worksheet.pdf',
         storedName: wsStored.storedName,
         mimeType: 'application/pdf',
         sizeBytes: wsStored.sizeBytes,
         visibility: 'enrolled',
-        courseId: 'fullstack-web-mastery',
+        courseId: 'abacus-kids',
         uploadedBy: 'user-teacher-arun',
       });
       const wsDoc = repos.documents.create({
         id: 'doc-ws-1',
-        title: 'Module 13: REST Controller & Zod Practice Worksheet',
-        description: 'Weekly worksheet distributed by Mentor Arun Kumar (Web View Only).',
+        title: 'Abacus Level 2: Small Friends Practice Worksheet',
+        description: 'Weekly practice worksheet assigned by D2 Faculty (Web View Only).',
         docType: 'WORKSHEET',
         visibility: 'selected',
         webViewOnly: true,
-        courseId: 'fullstack-web-mastery',
+        courseId: 'abacus-kids',
         fileId: wsFile.id,
         uploadedBy: 'user-teacher-arun',
       });
       repos.documents.sendToStudents(wsDoc.id, ['user-student-rohan'], 'user-teacher-arun');
 
       const pubStored = await container.services.storage.saveFile({
-        originalName: 'd2-clean-architecture-notes.pdf',
+        originalName: 'd2-abacus-vedic-phonics-notes.pdf',
         mimeType: 'application/pdf',
         buffer: publicGuideBuf,
       });
       const pubFile = repos.files.create({
         id: 'file-pub-1',
-        originalName: 'd2-clean-architecture-notes.pdf',
+        originalName: 'd2-abacus-vedic-phonics-notes.pdf',
         storedName: pubStored.storedName,
         mimeType: 'application/pdf',
         sizeBytes: pubStored.sizeBytes,
@@ -759,9 +730,8 @@ export async function seedDatabase(
       });
       repos.documents.create({
         id: 'doc-pub-1',
-        title: 'Clean TypeScript & Repository Architecture Study Notes',
-        description:
-          'Open access architecture reference guide for students and professionals.',
+        title: 'Abacus, Vedic Maths & Phonics Starter Notes',
+        description: 'Open-access starter guide for students and parents (Web View Only).',
         docType: 'NOTE',
         visibility: 'public',
         webViewOnly: true,

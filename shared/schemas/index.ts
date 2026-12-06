@@ -5,6 +5,10 @@ export const userRoleSchema = z.enum(['admin', 'teacher', 'student', 'parent']);
 export const courseAudienceSchema = z.enum(['students', 'professionals']);
 
 export const courseCategorySchema = z.enum([
+  'Math',
+  'Language',
+  'Brain Games',
+  'Teacher Training',
   'Programming & Dev',
   'Data Science & AI',
   'Electronics & IoT',

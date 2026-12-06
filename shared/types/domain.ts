@@ -7,6 +7,10 @@ export type DocumentVisibility = 'public' | 'enrolled' | 'selected';
 export type RegistrationStatus = 'pending' | 'approved' | 'rejected' | 'converted';
 
 export type CourseCategory =
+  | 'Math'
+  | 'Language'
+  | 'Brain Games'
+  | 'Teacher Training'
   | 'Programming & Dev'
   | 'Data Science & AI'
   | 'Electronics & IoT'

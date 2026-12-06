@@ -81,15 +81,20 @@ export function createPlatformRouter(container: AppContainer): Router {
     }
   }
 
-  // Public runtime platform config (includes parent portal flag + hero slides)
+  // Public runtime platform config (includes parent portal flag + hero slides + public announcements)
   router.get('/public/config', (_req, res) => {
     const settings = container.repos.settings.getSiteSettings();
+    const publicAnnouncements = container.repos.announcements
+      .list({ page: 1, limit: 20 })
+      .data.filter((a) => a.targetRole === 'all' && a.courseId === null)
+      .slice(0, 5);
     res.json({
       data: {
         enableParentPortal:
           container.env.ENABLE_PARENT_PORTAL && (settings.enableParentPortal ?? true),
         settings,
         heroSlides: container.repos.heroSlides.list(false),
+        publicAnnouncements,
       },
     });
   });
