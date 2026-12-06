@@ -1,545 +1,321 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useOutletContext, useSearchParams } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import {
-  ArrowRight,
-  Award,
-  Clock,
-  Headset,
-  Home,
-  LayoutGrid,
-  List,
-  PlayCircle,
-  Search,
-  SlidersHorizontal,
-  Star,
-} from 'lucide-react';
-import type {
-  CourseCategory,
-  CourseDTO,
-  PaginatedResponse,
-  SkillLevel,
-} from '@shared/types/domain';
-import type { PublicOutletContext } from '../layouts/PublicLayout';
+import { GraduationCap, MessageCircle, Search, Sparkles } from 'lucide-react';
 import { api } from '../lib/api';
-import { formatInr } from '../lib/format';
-import { AdvisoryBanner } from '../components/AdvisoryBanner';
+import type { CourseDTO } from '@shared/types/domain';
+import {
+  ACADEMY_CONFIG,
+  buildAcademyWhatsAppLink,
+  getCourseCatalogMeta,
+  type CourseGroup,
+} from '../config/academy';
+import type { PublicOutletContext } from '../layouts/PublicLayout';
 import { PageMeta } from '../components/PageMeta';
-import { ResilientImage } from '../components/ResilientImage';
+import { MathCourseCard } from '../components/MathCourseCard';
+import { MathPlayground } from '../components/MathPlayground';
+import { ChalkEquation, NumberLineDivider } from '../components/MathMotifs';
 import { EmptyState } from '../components/ui/EmptyState';
-import { Pagination } from '../components/ui/Pagination';
-import { CardGridSkeleton } from '../components/ui/Skeleton';
+import { Button } from '../components/ui/Button';
 
-const ALL_CATEGORIES: CourseCategory[] = [
-  'Programming & Dev',
-  'Data Science & AI',
-  'Electronics & IoT',
-  'Academic Foundation',
-  'Skill & Career Dev',
+type GroupFilter = 'All' | Exclude<CourseGroup, 'Teacher Training'>;
+type AgeFilter = 'All Ages' | '6–10' | '8–14' | '10–14';
+type ModeFilter = 'All' | 'online' | 'offline';
+
+const GROUP_FILTERS: GroupFilter[] = ['All', 'Math', 'Language', 'Brain Games'];
+const AGE_FILTERS: AgeFilter[] = ['All Ages', '6–10', '8–14', '10–14'];
+const MODE_FILTERS: { id: ModeFilter; label: string }[] = [
+  { id: 'All', label: 'All Modes' },
+  { id: 'online', label: 'Online' },
+  { id: 'offline', label: 'Offline' },
 ];
 
-const SKILL_LEVELS: SkillLevel[] = ['Beginner', 'Intermediate', 'Advanced', 'All Levels'];
+function matchesAgeFilter(ageRange: string, filter: AgeFilter): boolean {
+  if (filter === 'All Ages') return true;
+  const text = ageRange.toLowerCase();
+  if (filter === '6–10') {
+    return (
+      text.includes('6') ||
+      text.includes('7–10') ||
+      text.includes('5–12') ||
+      text.includes('6–15')
+    );
+  }
+  if (filter === '8–14') {
+    return text.includes('8–14') || text.includes('6–15') || text.includes('10–14');
+  }
+  return text.includes('10–14') || text.includes('6–15') || text.includes('10');
+}
 
-export const CoursesPage: React.FC = () => {
+interface CoursesPageProps {
+  canonicalPath?: string;
+}
+
+export const CoursesPage: React.FC<CoursesPageProps> = () => {
   const { openCounseling } = useOutletContext<PublicOutletContext>();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const initialCat = searchParams.get('category') as CourseCategory | null;
+  const [groupFilter, setGroupFilter] = useState<GroupFilter>('All');
+  const [ageFilter, setAgeFilter] = useState<AgeFilter>('All Ages');
+  const [modeFilter, setModeFilter] = useState<ModeFilter>('All');
+  const [searchTerm, setSearchTerm] = useState('');
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategories, setSelectedCategories] = useState<CourseCategory[]>(
-    initialCat && ALL_CATEGORIES.includes(initialCat) ? [initialCat] : ALL_CATEGORIES
-  );
-  const [selectedLevels, setSelectedLevels] = useState<SkillLevel[]>(SKILL_LEVELS);
-  const [duration, setDuration] = useState<string>('all');
-  const [minRating, setMinRating] = useState<number>(4.0);
-  const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest' | 'price-asc'>(
-    'popular'
-  );
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const [page, setPage] = useState(1);
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-
-  const queryString = useMemo(() => {
-    const params = new URLSearchParams();
-    params.set('page', String(page));
-    params.set('limit', '6');
-    params.set('sort', sortBy);
-    params.set('minRating', String(minRating));
-    if (searchQuery.trim()) params.set('search', searchQuery.trim());
-    if (selectedCategories.length > 0 && selectedCategories.length < ALL_CATEGORIES.length) {
-      params.set('category', selectedCategories.join(','));
-    }
-    if (selectedLevels.length > 0 && selectedLevels.length < SKILL_LEVELS.length) {
-      params.set('level', selectedLevels.join(','));
-    }
-    if (duration !== 'all') {
-      params.set('durationBucket', duration);
-    }
-    return params.toString();
-  }, [page, sortBy, minRating, searchQuery, selectedCategories, selectedLevels, duration]);
-
-  const { data: coursesRes, isLoading } = useQuery({
-    queryKey: ['courses', queryString],
-    queryFn: () => api.get<PaginatedResponse<CourseDTO>>(`/courses?${queryString}`),
+  const { data: courses = [], isLoading } = useQuery<CourseDTO[]>({
+    queryKey: ['public-courses-kids'],
+    queryFn: async () => {
+      const res = await api.get<{ data: CourseDTO[] }>('/courses?audience=students&limit=50');
+      return res.data;
+    },
   });
 
-  const courses = coursesRes?.data ?? [];
-  const meta = coursesRes?.meta ?? { page: 1, limit: 6, total: 0, totalPages: 1 };
+  const filtered = useMemo(() => {
+    const q = searchTerm.trim().toLowerCase();
+    return courses.filter((course) => {
+      const meta = getCourseCatalogMeta(course.slug);
+      if (groupFilter !== 'All' && meta.group !== groupFilter) return false;
+      if (!matchesAgeFilter(meta.ageRange, ageFilter)) return false;
+      if (modeFilter !== 'All' && meta.mode !== 'both' && meta.mode !== modeFilter)
+        return false;
+      if (q) {
+        const hay =
+          `${course.title} ${course.description} ${course.category} ${course.syllabus.join(' ')} ${course.outcomes.join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [courses, groupFilter, ageFilter, modeFilter, searchTerm]);
 
-  const toggleCategory = (cat: CourseCategory) => {
-    setSelectedCategories((prev) =>
-      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
-    );
-    setPage(1);
-    setSearchParams({});
-  };
-
-  const toggleLevel = (lvl: SkillLevel) => {
-    setSelectedLevels((prev) =>
-      prev.includes(lvl) ? prev.filter((l) => l !== lvl) : [...prev, lvl]
-    );
-    setPage(1);
-  };
-
-  const resetAllFilters = () => {
-    setSearchQuery('');
-    setSelectedCategories(ALL_CATEGORIES);
-    setSelectedLevels(SKILL_LEVELS);
-    setDuration('all');
-    setMinRating(4.0);
-    setSortBy('popular');
-    setPage(1);
-    setSearchParams({});
+  const resetFilters = () => {
+    setGroupFilter('All');
+    setAgeFilter('All Ages');
+    setModeFilter('All');
+    setSearchTerm('');
   };
 
   return (
-    <div className="flex-1 flex flex-col">
+    <div className="min-h-screen bg-[#FFFDF7] dark:bg-[#04140d] pb-20">
       <PageMeta
-        title="Courses Catalog"
-        description="Browse D2 Learning Root Academy courses across Full-Stack Software, AI & Data Science, Embedded IoT, STEM, and Career Placement."
+        title="Kids Courses — Abacus, Vedic Maths, Rubik's Cube & Phonics | D2 Learning Root Academy"
+        description="Explore D2 Learning Root Academy skill courses for ages 6–15: Abacus, Vedic Maths, Finger Math, US Curriculum Math, Rubik's Cube, Jolly Phonics, Grammar, Tamil, Hindi & Handwriting."
       />
 
-      <section className="relative bg-gradient-to-r from-[#0a3826] via-[#0d4530] to-[#0a3826] text-white overflow-hidden py-9 border-b border-emerald-900/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="max-w-2xl">
-            <nav
-              aria-label="Breadcrumb"
-              className="flex items-center gap-2 text-xs font-medium text-emerald-200/90 mb-2.5"
-            >
-              <Link
-                to="/"
-                className="hover:text-white inline-flex items-center gap-1.5 min-h-11 sm:min-h-0"
-              >
-                <Home className="w-3.5 h-3.5" />
-                <span>Home</span>
-              </Link>
-              <span>/</span>
-              <span className="text-amber-300 font-semibold">Courses</span>
-            </nav>
+      <section className="relative math-grid-bg border-b border-amber-200/70 dark:border-emerald-900 pt-10 pb-12 sm:pt-14 sm:pb-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF9E6] dark:bg-emerald-950 border border-[#F8B91E] text-xs font-extrabold uppercase tracking-wider text-[#9A6B00] dark:text-amber-300">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Kids Skill Programs · Ages 6–15 · Online &amp; Offline</span>
+              </div>
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#172347] dark:text-white leading-tight">
+                {ACADEMY_CONFIG.posterMottos[2]}
+              </h1>
+              <p className="text-base sm:text-lg text-slate-700 dark:text-emerald-100/85 max-w-2xl leading-relaxed">
+                Structured math, brain games, and phonics classes taught in{' '}
+                <strong>English and Tamil</strong> in small groups or one-on-one coaching —
+                designed for learners ages 6–15 in India and abroad.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <Button
+                  type="button"
+                  onClick={() => openCounseling('Kids Math & Phonics Demo')}
+                  className="bg-[#F26A21] hover:bg-[#d85813] text-white font-extrabold rounded-2xl px-6 py-3"
+                >
+                  Book a Free Demo
+                </Button>
+                <a
+                  href={buildAcademyWhatsAppLink()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-2xl bg-[#2E7D32] hover:bg-[#236327] text-white text-sm font-extrabold transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <span>WhatsApp {ACADEMY_CONFIG.contact.phoneDisplay}</span>
+                </a>
+                <Link
+                  to="/teacher-training"
+                  className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-2xl border-2 border-[#172347]/20 dark:border-emerald-700 bg-white dark:bg-[#071e15] text-[#172347] dark:text-emerald-100 text-sm font-bold hover:border-[#172347] transition-colors"
+                >
+                  <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                  <span>Adult Teacher Training</span>
+                </Link>
+              </div>
+            </div>
 
-            <h1 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-white mb-2.5">
-              Explore Our <span className="text-amber-300">Courses</span>
-            </h1>
-
-            <p className="text-sm md:text-base text-emerald-100/90 leading-relaxed">
-              Practical, mentor-backed cohorts designed by senior engineers in software, AI,
-              hardware, and core STEM.
-            </p>
-          </div>
-
-          <div className="relative shrink-0 w-full max-w-xs md:w-80">
-            <div className="relative bg-white dark:bg-[#071e15] rounded-2xl p-2 shadow-xl overflow-hidden">
-              <ResilientImage
-                src="/media/course_fullstack_ai"
-                alt="D2 Learning Root Academy Course Universe"
-                priority
-                sizes="320px"
-                className="w-full h-40 object-cover rounded-xl"
+            <div className="lg:col-span-4 space-y-3">
+              <ChalkEquation
+                equation="2 + 2 = 4 · 9 × 8 = 72"
+                caption="Abacus, Finger Math & Vedic Speed"
               />
-              <div className="mt-2 px-2 py-1 flex items-center justify-between text-slate-800 dark:text-emerald-100 text-xs font-semibold">
-                <span className="flex items-center gap-1.5">
-                  <Award className="w-3.5 h-3.5 text-[#ea580c]" />
-                  Certified Credentials
-                </span>
-                <span className="text-[11px] text-emerald-800 dark:text-emerald-300 font-bold">
-                  100% Practical
-                </span>
+              <div className="rounded-2xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-4 text-xs text-slate-600 dark:text-emerald-100/80 space-y-1.5 shadow-xs">
+                <p className="font-extrabold text-[#172347] dark:text-amber-300 uppercase tracking-wider">
+                  From Our Workshop Posters
+                </p>
+                <p>
+                  <strong>Finger Math (Online):</strong> 2 classes/week · ₹500/month
+                </p>
+                <p>
+                  <strong>Rubik&apos;s Cube (Offline):</strong> Ages 8–14 · 2 cubes provided ·
+                  11:00 AM
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 w-full flex-1">
-        <div className="mb-4 lg:hidden flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => setMobileFiltersOpen((prev) => !prev)}
-            aria-expanded={mobileFiltersOpen}
-            className="inline-flex items-center gap-2 min-h-11 px-4 py-2.5 rounded-xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-800 text-sm font-bold text-slate-900 dark:text-white shadow-xs"
-          >
-            <SlidersHorizontal className="w-4 h-4 text-[#05623e] dark:text-emerald-400" />
-            <span>{mobileFiltersOpen ? 'Hide Filters' : 'Filters & Categories'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={resetAllFilters}
-            className="min-h-11 px-3 text-xs font-semibold text-[#c2410c] dark:text-orange-300 hover:underline"
-          >
-            Reset All
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8 items-start">
-          {/* Sidebar Filters */}
-          <aside
-            className={`${
-              mobileFiltersOpen ? 'block' : 'hidden lg:block'
-            } lg:col-span-1 bg-white dark:bg-[#071e15] rounded-2xl p-5 sm:p-6 border border-slate-200/90 dark:border-emerald-900 shadow-xs lg:sticky lg:top-24`}
-          >
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-emerald-900 mb-5">
-              <div className="flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-[#05623e] dark:text-emerald-400" />
-                <h2 className="font-bold text-slate-900 dark:text-white text-base">
-                  Filter Courses
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={resetAllFilters}
-                className="min-h-11 sm:min-h-0 px-2 text-xs font-semibold text-[#c2410c] dark:text-orange-300 hover:underline"
-              >
-                Reset All
-              </button>
-            </div>
-
-            <div className="mb-6">
-              <label
-                htmlFor="sidebar-course-search"
-                className="block text-xs font-bold text-slate-700 dark:text-emerald-200 mb-2"
-              >
-                Search Keywords
-              </label>
-              <div className="relative">
-                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  id="sidebar-course-search"
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="e.g. Python, Arduino..."
-                  className="w-full min-h-11 bg-slate-50 dark:bg-[#051a11] border border-slate-200 dark:border-emerald-800 rounded-xl pl-10 pr-3 py-2 text-base md:text-sm text-slate-800 dark:text-white focus:outline-none focus:border-[#05623e]"
-                />
-              </div>
-            </div>
-
-            <div className="mb-6">
-              <h3 className="text-xs font-bold text-slate-700 dark:text-emerald-200 mb-2">
-                Categories
-              </h3>
-              <div className="space-y-1">
-                {ALL_CATEGORIES.map((cat) => (
-                  <label
-                    key={cat}
-                    className="flex items-center gap-2.5 min-h-11 sm:min-h-9 px-2 py-1.5 rounded-xl hover:bg-emerald-50/70 dark:hover:bg-emerald-900/30 cursor-pointer text-sm sm:text-xs font-medium text-slate-700 dark:text-emerald-100"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={selectedCategories.includes(cat)}
-                      onChange={() => toggleCategory(cat)}
-                      className="w-4 h-4 rounded accent-[#05623e] shrink-0"
-                    />
-                    <span>{cat}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div className="mb-6 pt-5 border-t border-slate-100 dark:border-emerald-900">
-              <h3 className="text-xs font-bold text-slate-700 dark:text-emerald-200 mb-2">
-                Skill Level
-              </h3>
-              <div className="space-y-1">
-                {SKILL_LEVELS.map((lvl) => (
-                  <label
-                    key={lvl}
-                    className="flex items-center gap-2.5 min-h-11 sm:min-h-8 px-1 text-sm sm:text-xs text-slate-700 dark:text-emerald-100 cursor-pointer"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={selectedLevels.includes(lvl)}
-                      onChange={() => toggleLevel(lvl)}
-                      className="w-4 h-4 rounded accent-[#05623e] shrink-0"
-                    />
-                    <span>{lvl}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div className="mb-6 pt-5 border-t border-slate-100 dark:border-emerald-900">
-              <h3 className="text-xs font-bold text-slate-700 dark:text-emerald-200 mb-3">
-                Duration
-              </h3>
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                {[
-                  { id: 'all', label: 'All Lengths' },
-                  { id: '1-4 Weeks', label: '1-4 Weeks' },
-                  { id: '1-3 Months', label: '1-3 Months' },
-                  { id: '3+ Months', label: '3+ Months' },
-                ].map((item) => (
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-10 space-y-6">
+        <div className="rounded-3xl bg-white dark:bg-[#071e15] border-2 border-slate-200/90 dark:border-emerald-900 p-5 sm:p-6 shadow-xs space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div
+              className="flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Course group"
+            >
+              {GROUP_FILTERS.map((group) => {
+                const active = groupFilter === group;
+                return (
                   <button
-                    key={item.id}
+                    key={group}
                     type="button"
-                    onClick={() => {
-                      setDuration(item.id);
-                      setPage(1);
-                    }}
-                    className={`min-h-11 sm:min-h-9 py-2 px-2.5 rounded-xl border text-center transition-colors ${
-                      duration === item.id
-                        ? 'border-[#05623e] bg-[#eaf5ee] dark:bg-emerald-900 text-[#0a3826] dark:text-white font-semibold'
-                        : 'border-slate-200 dark:border-emerald-800 text-slate-600 dark:text-emerald-200'
+                    aria-pressed={active}
+                    onClick={() => setGroupFilter(group)}
+                    className={`min-h-10 px-4 py-2 rounded-xl text-xs font-extrabold transition-colors ${
+                      active
+                        ? 'bg-[#172347] text-white dark:bg-amber-400 dark:text-[#172347]'
+                        : 'bg-slate-100 dark:bg-emerald-950/70 text-[#172347] dark:text-emerald-100 hover:bg-amber-100/70'
                     }`}
                   >
-                    {item.label}
+                    {group}
                   </button>
-                ))}
-              </div>
+                );
+              })}
             </div>
 
-            <div className="pt-5 border-t border-slate-100 dark:border-emerald-900">
-              <h3 className="text-xs font-bold text-slate-700 dark:text-emerald-200 mb-2">
-                Minimum Rating
-              </h3>
-              <div className="space-y-1">
-                {[4.9, 4.5, 4.0].map((val) => (
-                  <label
-                    key={val}
-                    className="flex items-center gap-2.5 min-h-11 sm:min-h-8 text-sm sm:text-xs cursor-pointer"
-                  >
-                    <input
-                      type="radio"
-                      name="rating_filter"
-                      checked={minRating === val}
-                      onChange={() => {
-                        setMinRating(val);
-                        setPage(1);
-                      }}
-                      className="w-4 h-4 accent-[#c2410c]"
-                    />
-                    <span className="flex items-center gap-1.5 font-semibold text-slate-800 dark:text-emerald-100 tabular-nums">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
-                      {val.toFixed(1)} &amp; up
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-7 p-4 rounded-xl bg-emerald-50/70 dark:bg-[#051a11] border border-emerald-200 dark:border-emerald-900 text-center">
-              <div className="w-9 h-9 mx-auto rounded-full bg-[#063a23] text-white flex items-center justify-center mb-2">
-                <Headset className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm font-bold text-[#0a3826] dark:text-white">
-                Unsure which course?
-              </h3>
-              <p className="text-sm text-slate-600 dark:text-emerald-200/75 mt-1 mb-3">
-                Speak with our academic counselors for a tailored roadmap.
-              </p>
-              <button
-                type="button"
-                onClick={() => openCounseling()}
-                className="w-full min-h-11 py-2.5 px-3 rounded-lg bg-[#0a3826] hover:bg-[#06261a] text-white text-sm font-bold transition-colors"
-              >
-                Book Free Counseling
-              </button>
-            </div>
-          </aside>
-
-          {/* Main List */}
-          <section className="lg:col-span-3 space-y-6">
-            <div className="bg-white dark:bg-[#071e15] rounded-2xl p-4 border border-slate-200/90 dark:border-emerald-900 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
-              <div className="relative flex-1 md:max-w-md">
-                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  aria-label="Search courses"
-                  value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="Search by topic, skill, or mentor..."
-                  className="w-full min-h-11 bg-slate-50 dark:bg-[#051a11] border border-slate-200 dark:border-emerald-800 rounded-xl pl-10 pr-4 py-2 text-base md:text-sm text-slate-800 dark:text-white focus:outline-none focus:border-[#05623e]"
-                />
-              </div>
-
-              <div className="flex items-center justify-between md:justify-end flex-wrap gap-3">
-                <select
-                  aria-label="Sort courses"
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                  className="min-h-11 flex-1 sm:flex-initial bg-slate-50 dark:bg-[#051a11] border border-slate-200 dark:border-emerald-800 rounded-xl px-3 py-2 text-base md:text-sm font-semibold text-slate-700 dark:text-emerald-100"
-                >
-                  <option value="popular">Most Popular</option>
-                  <option value="rating">Highest Rated</option>
-                  <option value="newest">Newest First</option>
-                  <option value="price-asc">Price: Low to High</option>
-                </select>
-
-                <div className="flex items-center p-1 bg-slate-100 dark:bg-emerald-950 rounded-xl border border-slate-200 dark:border-emerald-800">
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('grid')}
-                    aria-label="Grid View"
-                    className={`w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center ${
-                      viewMode === 'grid'
-                        ? 'bg-white dark:bg-emerald-800 text-[#05623e] dark:text-white shadow-xs'
-                        : 'text-slate-500 dark:text-emerald-300'
-                    }`}
-                  >
-                    <LayoutGrid className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('list')}
-                    aria-label="List View"
-                    className={`w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center ${
-                      viewMode === 'list'
-                        ? 'bg-white dark:bg-emerald-800 text-[#05623e] dark:text-white shadow-xs'
-                        : 'text-slate-500 dark:text-emerald-300'
-                    }`}
-                  >
-                    <List className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {isLoading ? (
-              <CardGridSkeleton count={6} />
-            ) : courses.length === 0 ? (
-              <EmptyState
-                title="No courses match your filters"
-                description="Try widening your skill level or duration filters, or reset to view the full catalog."
-                action={
-                  <button
-                    type="button"
-                    onClick={resetAllFilters}
-                    className="px-4 py-2 rounded-xl bg-[#063a23] text-white text-xs font-bold"
-                  >
-                    Reset All Filters
-                  </button>
-                }
+            <div className="relative w-full lg:w-72">
+              <Search
+                className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
               />
-            ) : (
-              <div
-                className={
-                  viewMode === 'grid'
-                    ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6'
-                    : 'space-y-4'
-                }
-              >
-                {courses.map((course) => (
-                  <article
-                    key={course.id}
-                    className={`bg-white dark:bg-[#071e15] rounded-2xl border border-slate-200/90 dark:border-emerald-900 overflow-hidden shadow-xs hover:shadow-lg transition-all flex group ${
-                      viewMode === 'list' ? 'flex-col sm:flex-row' : 'flex-col'
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search Abacus, Phonics, Rubik's..."
+                aria-label="Search kids courses"
+                className="w-full min-h-10 pl-10 pr-3 py-2 rounded-xl border border-slate-200 dark:border-emerald-800 bg-[#FFFDF7] dark:bg-[#04140d] text-sm text-[#172347] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F8B91E]"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-100 dark:border-emerald-900">
+            <div
+              className="flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Age group"
+            >
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300 mr-1">
+                Age:
+              </span>
+              {AGE_FILTERS.map((age) => {
+                const active = ageFilter === age;
+                return (
+                  <button
+                    key={age}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setAgeFilter(age)}
+                    className={`min-h-9 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
+                      active
+                        ? 'bg-[#F8B91E] text-[#172347] border-[#F8B91E]'
+                        : 'bg-white dark:bg-[#082419] text-slate-700 dark:text-emerald-100 border-slate-200 dark:border-emerald-800 hover:border-[#F8B91E]'
                     }`}
                   >
-                    <div
-                      className={`relative overflow-hidden bg-slate-100 dark:bg-emerald-950 shrink-0 ${
-                        viewMode === 'list' ? 'sm:w-64 h-44 sm:h-auto' : 'h-44 w-full'
-                      }`}
-                    >
-                      <ResilientImage
-                        src={course.imageUrl}
-                        alt={course.title}
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
+                    {age}
+                  </button>
+                );
+              })}
+            </div>
 
-                    <div className="p-5 flex-1 flex flex-col">
-                      <div className="text-xs font-medium text-slate-500 dark:text-emerald-300/80 mb-1.5">
-                        <span className="font-semibold text-[#05623e] dark:text-emerald-400">
-                          {course.category}
-                        </span>
-                        <span className="mx-1.5">·</span>
-                        <span>{course.level}</span>
-                      </div>
-
-                      <h3 className="font-extrabold text-slate-900 dark:text-white text-base leading-snug mb-1.5">
-                        <Link to={`/courses/${course.slug}`} className="hover:underline">
-                          {course.title}
-                        </Link>
-                      </h3>
-
-                      <p className="text-sm text-slate-600 dark:text-emerald-100/75 line-clamp-2 leading-relaxed mb-4">
-                        {course.description}
-                      </p>
-
-                      <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-emerald-200 bg-slate-50 dark:bg-[#051a11] p-2.5 rounded-xl mb-4 font-medium tabular-nums">
-                        <span className="flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5 text-[#05623e] dark:text-emerald-400" />
-                          {course.durationLabel}
-                        </span>
-                        <span className="flex items-center gap-1.5">
-                          <PlayCircle className="w-3.5 h-3.5 text-[#05623e] dark:text-emerald-400" />
-                          {course.lessonsLabel}
-                        </span>
-                      </div>
-
-                      <div className="mt-auto pt-2 flex items-center justify-between gap-2">
-                        <div className="tabular-nums">
-                          {course.originalPriceInr && (
-                            <span className="text-xs text-slate-600 dark:text-emerald-200/70 line-through block">
-                              {formatInr(course.originalPriceInr)}
-                            </span>
-                          )}
-                          <div className="text-base font-extrabold text-[#0a3826] dark:text-emerald-300">
-                            {formatInr(course.priceInr, course.isFree)}
-                          </div>
-                        </div>
-
-                        <Link
-                          to={`/courses/${course.slug}`}
-                          className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-9 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950 hover:bg-[#063a23] dark:hover:bg-emerald-600 text-[#063a23] dark:text-emerald-200 hover:text-white font-bold text-xs transition-colors"
-                        >
-                          <span>View Course</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-
-            <Pagination
-              page={meta.page}
-              totalPages={meta.totalPages}
-              total={meta.total}
-              visibleCount={courses.length}
-              onPageChange={setPage}
-              label="courses"
-            />
-          </section>
+            <div
+              className="flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Class mode"
+            >
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300 mr-1">
+                Mode:
+              </span>
+              {MODE_FILTERS.map((mode) => {
+                const active = modeFilter === mode.id;
+                return (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setModeFilter(mode.id)}
+                    className={`min-h-9 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
+                      active
+                        ? 'bg-[#3AA6F0] text-white border-[#3AA6F0]'
+                        : 'bg-white dark:bg-[#082419] text-slate-700 dark:text-emerald-100 border-slate-200 dark:border-emerald-800 hover:border-[#3AA6F0]'
+                    }`}
+                  >
+                    {mode.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
-      </div>
 
-      <AdvisoryBanner
-        title="Not sure which learning program fits your goals?"
-        subtitle="Speak with an academic mentor to map your background to the right cohort and career timeline."
-        secondaryLabel="Compare Programs"
-        onScheduleCall={() => openCounseling()}
-        onSecondaryAction={() => {
-          window.location.assign('/programs');
-        }}
-      />
+        <div className="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-emerald-200/80 px-1">
+          <span>
+            Showing {filtered.length} {filtered.length === 1 ? 'program' : 'programs'}
+          </span>
+          {(groupFilter !== 'All' ||
+            ageFilter !== 'All Ages' ||
+            modeFilter !== 'All' ||
+            searchTerm) && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="text-[#F26A21] dark:text-amber-300 hover:underline font-extrabold"
+            >
+              Reset Filters
+            </button>
+          )}
+        </div>
+
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 6 }, (_, i) => (
+              <div
+                key={i}
+                className="h-96 rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 animate-pulse"
+              />
+            ))}
+          </div>
+        ) : filtered.length === 0 ? (
+          <EmptyState
+            title="No courses match these filters"
+            description="Try clearing the age, group, or mode filter — or ask us directly on WhatsApp for custom 1-on-1 timing."
+            action={
+              <Button type="button" onClick={resetFilters}>
+                Show All Kids Courses
+              </Button>
+            }
+          />
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map((course) => (
+              <MathCourseCard key={course.id} course={course} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <NumberLineDivider label="Interactive math playground" />
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-8">
+        <MathPlayground />
+      </section>
     </div>
   );
 };

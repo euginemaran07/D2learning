@@ -20,6 +20,9 @@ const AudienceCoursesPage = lazy(() =>
 const CoursesPage = lazy(() =>
   import('./pages/CoursesPage').then((m) => ({ default: m.CoursesPage }))
 );
+const TeacherTrainingPage = lazy(() =>
+  import('./pages/TeacherTrainingPage').then((m) => ({ default: m.TeacherTrainingPage }))
+);
 const CourseDetailPage = lazy(() =>
   import('./pages/CourseDetailPage').then((m) => ({ default: m.CourseDetailPage }))
 );
@@ -109,6 +112,11 @@ export function App() {
                           element={<AudienceCoursesPage audience="professionals" />}
                         />
                         <Route path="/courses" element={<CoursesPage />} />
+                        <Route
+                          path="/courses/kids"
+                          element={<CoursesPage canonicalPath="/courses/kids" />}
+                        />
+                        <Route path="/teacher-training" element={<TeacherTrainingPage />} />
                         <Route path="/courses/:slug" element={<CourseDetailPage />} />
                         <Route path="/programs" element={<ProgramsPage />} />
                         <Route path="/resources" element={<ResourcesPage />} />

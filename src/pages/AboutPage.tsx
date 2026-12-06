@@ -1,48 +1,31 @@
-import React, { useState } from 'react';
-import { Link, useNavigate, useOutletContext } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import React from 'react';
+import { Link, useOutletContext } from 'react-router-dom';
 import {
-  ArrowRight,
-  Briefcase,
-  Check,
-  Code2,
+  Award,
+  CheckCircle2,
+  Globe,
   Home,
-  ShieldCheck,
-  Star,
-  Users,
+  MessageCircle,
+  Sparkles,
+  Trees,
 } from 'lucide-react';
-import type { MentorDTO, PaginatedResponse } from '@shared/types/domain';
+import { ACADEMY_CONFIG, buildAcademyWhatsAppLink } from '../config/academy';
 import type { PublicOutletContext } from '../layouts/PublicLayout';
-import { api } from '../lib/api';
-import { AdvisoryBanner } from '../components/AdvisoryBanner';
 import { PageMeta } from '../components/PageMeta';
-import { ResilientImage } from '../components/ResilientImage';
-import { Avatar } from '../components/ui/Avatar';
-import { CardGridSkeleton } from '../components/ui/Skeleton';
-import { MentorDialog } from '../features/modals/MentorDialog';
+import { ChalkEquation, NumberLineDivider } from '../components/MathMotifs';
+import { Button } from '../components/ui/Button';
 
 export const AboutPage: React.FC = () => {
   const { openCounseling } = useOutletContext<PublicOutletContext>();
-  const navigate = useNavigate();
-  const [showAllMentors, setShowAllMentors] = useState(false);
-  const [selectedMentor, setSelectedMentor] = useState<MentorDTO | null>(null);
-
-  const { data, isLoading } = useQuery({
-    queryKey: ['mentors'],
-    queryFn: () => api.get<PaginatedResponse<MentorDTO>>('/mentors?limit=50'),
-  });
-
-  const allMentors = data?.data ?? [];
-  const displayedMentors = showAllMentors ? allMentors : allMentors.filter((m) => m.featured);
 
   return (
-    <div className="flex-grow">
+    <div className="min-h-screen bg-[#FFFDF7] dark:bg-[#04140d] pb-20">
       <PageMeta
-        title="About Us & Faculty Mentors"
-        description="Meet D2 Learning Root Academy educators and discover our hands-on, root-first engineering methodology."
+        title={`About Us | ${ACADEMY_CONFIG.names.primary}`}
+        description="Learn the story behind D2 Learning Root Academy (D2 Tuition Center / Devaraj Dhana Lakshmi Tuition) — Learn, Explore, Grow, Achieve in math, brain games & languages."
       />
 
-      <section className="pt-8 pb-12 bg-gradient-to-b from-[#f4fbf7] to-white dark:from-[#071e15] dark:to-[#04140d] border-b border-emerald-50 dark:border-emerald-900">
+      <section className="pt-8 pb-12 math-grid-bg border-b border-amber-200/60 dark:border-emerald-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <nav
             aria-label="Breadcrumb"
@@ -50,228 +33,204 @@ export const AboutPage: React.FC = () => {
           >
             <Link
               to="/"
-              className="hover:text-emerald-700 inline-flex items-center gap-1.5 min-h-11 sm:min-h-0"
+              className="hover:text-[#172347] inline-flex items-center gap-1.5 min-h-11 sm:min-h-0"
             >
-              <Home className="w-3.5 h-3.5" />
+              <Home className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Home</span>
             </Link>
             <span>/</span>
-            <span className="text-[#c2410c] dark:text-orange-300 font-bold">About Us</span>
+            <span className="text-[#F26A21] dark:text-amber-300 font-bold">About Us</span>
           </nav>
 
-          <div className="text-center max-w-3xl mx-auto">
-            <p className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-3">
-              About D2 Learning Root Academy
-            </p>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#042f2e] dark:text-white tracking-tight leading-tight">
-              Learning That Builds <span className="text-[#ea580c]">Confidence</span>
+          <div className="max-w-3xl mx-auto text-center space-y-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF9E6] dark:bg-emerald-950 border border-[#F8B91E] text-xs font-extrabold uppercase tracking-wider text-[#9A6B00] dark:text-amber-300">
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{ACADEMY_CONFIG.tagline}</span>
+            </span>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#172347] dark:text-white leading-tight">
+              {ACADEMY_CONFIG.posterMottos[0]}
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-emerald-100/80 leading-relaxed">
-              Empowering curious minds and aspiring engineers with mentor-led practical
-              training, conceptual depth, and industry capstones.
+            <p className="text-base sm:text-lg text-slate-700 dark:text-emerald-100/85 leading-relaxed">
+              <strong>{ACADEMY_CONFIG.names.primary}</strong> (formerly featured on posters as{' '}
+              <em>{ACADEMY_CONFIG.names.legacyPoster}</em> · Instagram:{' '}
+              <em>{ACADEMY_CONFIG.names.instagramDisplay}</em>) builds strong foundations in
+              math, memory skills, and reading fluency for learners ages 6–15 — alongside
+              certified Teacher Training for adults.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-snug">
-              When roots are strong, branches flourish naturally.
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12 space-y-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#2E7D32] dark:text-emerald-300">
+              <Trees className="w-4 h-4" aria-hidden="true" />
+              <span>Our Root Emblem Story</span>
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#172347] dark:text-white">
+              {ACADEMY_CONFIG.logoStory.title}
             </h2>
-            <p className="text-slate-600 dark:text-emerald-100/80 leading-relaxed text-sm sm:text-base">
-              Founded by veteran educators and engineering leads, D2 Learning bridges the
-              divide between abstract academic textbooks and real-world engineering execution.
+            <p className="text-sm sm:text-base text-slate-700 dark:text-emerald-100/85 leading-relaxed">
+              {ACADEMY_CONFIG.logoStory.summary}
             </p>
 
-            <div className="space-y-4">
-              <div className="flex items-start gap-3.5 p-4 rounded-xl bg-emerald-50/70 dark:bg-[#071e15] border border-emerald-100 dark:border-emerald-900">
-                <div className="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0">
-                  <Check className="w-4 h-4 stroke-[3]" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">
-                    Active, Problem-Based Learning
-                  </h3>
-                  <p className="text-sm text-slate-600 dark:text-emerald-100/75 mt-1 leading-relaxed">
-                    Every concept is validated with code repositories, embedded labs, and
-                    pull-request reviews.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5 p-4 rounded-xl bg-orange-50/70 dark:bg-[#1a1109] border border-orange-100 dark:border-orange-900/50">
-                <div className="w-8 h-8 rounded-lg bg-[#c2410c] text-white flex items-center justify-center shrink-0">
-                  <Star className="w-4 h-4 fill-white" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">
-                    Quarterly Updated Curriculums
-                  </h3>
-                  <p className="text-sm text-slate-600 dark:text-emerald-100/75 mt-1 leading-relaxed">
-                    Covering modern TypeScript systems, PyTorch &amp; LLMs, real-time IoT, and
-                    foundational math.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="p-2.5 rounded-3xl bg-gradient-to-tr from-emerald-100 via-white to-orange-100 dark:from-emerald-950 dark:via-[#071e15] dark:to-orange-950/40 shadow-xl">
-              <div className="overflow-hidden rounded-2xl">
-                <ResilientImage
-                  src="/media/campus_mentorship_hub"
-                  alt="D2 Learning mentors and students collaborating around project table"
-                  className="w-full h-56 sm:h-72 lg:h-[360px] object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 bg-[#f8fdfa] dark:bg-[#051810] border-y border-emerald-100/60 dark:border-emerald-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-[#c2410c] dark:text-orange-300 font-bold text-xs uppercase tracking-widest mb-2">
-              Our Pillars
-            </p>
-            <h2 className="font-display text-3xl font-bold text-[#042f2e] dark:text-white">
-              What Makes D2 Different
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                icon: Users,
-                title: '1-on-1 Expert Mentors',
-                desc: 'Weekly code reviews and guidance from seasoned practitioners.',
-              },
-              {
-                icon: Code2,
-                title: 'Hands-on Learning',
-                desc: 'Cloud sandboxes, hardware kits, and realistic lab exercises.',
-              },
-              {
-                icon: ShieldCheck,
-                title: 'Real Industry Projects',
-                desc: 'Capstones benchmarked against production engineering quality.',
-              },
-              {
-                icon: Briefcase,
-                title: 'Career Guidance',
-                desc: 'Mock interviews, portfolio reviews, and hiring partner prep.',
-              },
-            ].map((pillar) => {
-              const Icon = pillar.icon;
-              return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              {ACADEMY_CONFIG.logoStory.symbols.map((sym) => (
                 <div
-                  key={pillar.title}
-                  className="bg-white dark:bg-[#071e15] p-6 rounded-2xl border border-emerald-100 dark:border-emerald-900 shadow-xs"
+                  key={sym.name}
+                  className="p-4 rounded-2xl bg-white dark:bg-[#071e15] border-2 border-slate-200 dark:border-emerald-900 space-y-1"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-[#063a23] dark:text-emerald-300 flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 dark:text-emerald-100/75 leading-relaxed">
-                    {pillar.desc}
+                  <p className="font-display font-bold text-[#172347] dark:text-amber-300 text-base">
+                    {sym.name}
+                  </p>
+                  <p className="text-xs text-slate-600 dark:text-emerald-100/80 leading-relaxed">
+                    {sym.meaning}
                   </p>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <div>
-              <p className="text-[#c2410c] dark:text-orange-300 font-bold text-xs uppercase tracking-widest mb-2">
-                Our Educators
-              </p>
-              <h2 className="font-display text-3xl font-bold text-[#042f2e] dark:text-white">
-                Meet Our Lead Mentors
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowAllMentors((p) => !p)}
-              className="inline-flex items-center min-h-11 sm:min-h-0 text-sm font-bold text-[#042f2e] dark:text-emerald-300 hover:text-[#c2410c]"
-            >
-              <span>
-                {showAllMentors
-                  ? 'Show Featured Mentors'
-                  : `View All (${allMentors.length}) Mentors`}
-              </span>
-              <ArrowRight className="w-4 h-4 ml-1.5" />
-            </button>
-          </div>
-
-          {isLoading ? (
-            <CardGridSkeleton count={3} />
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-              {displayedMentors.map((mentor) => (
-                <article
-                  key={mentor.id}
-                  className="bg-white dark:bg-[#071e15] rounded-2xl border border-slate-200 dark:border-emerald-900 overflow-hidden hover:shadow-lg transition-all flex flex-col p-6 space-y-4"
-                >
-                  <div className="flex items-center gap-4">
-                    <Avatar initials={mentor.initials} size="lg" tone={mentor.accentTone} />
-                    <div>
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                        {mentor.name}
-                      </h3>
-                      <p className="text-xs font-semibold text-[#c2410c] dark:text-orange-300">
-                        {mentor.role}
-                      </p>
-                      <p className="text-[11px] text-slate-500 dark:text-emerald-300/80 mt-0.5">
-                        {mentor.badge} · {mentor.studentsMentored}
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed flex-1">
-                    {mentor.bio}
-                  </p>
-
-                  <div className="pt-4 border-t border-slate-100 dark:border-emerald-900 flex items-center justify-between text-xs gap-2">
-                    <span className="text-slate-500 dark:text-emerald-300/80 truncate mr-2">
-                      Core: {mentor.coreSkills}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedMentor(mentor)}
-                      className="min-h-11 sm:min-h-9 px-3 sm:px-1 text-emerald-800 dark:text-emerald-300 font-bold hover:underline inline-flex items-center gap-1 shrink-0"
-                    >
-                      <span>Profile</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </article>
               ))}
             </div>
-          )}
+          </div>
+
+          <div className="lg:col-span-5 rounded-3xl bg-white dark:bg-[#071e15] border-2 border-[#F8B91E] p-6 sm:p-8 text-center space-y-5 shadow-sm">
+            <img
+              src="/assets/d2_logo_icon.png"
+              alt="D2 Learning Root Academy Emblem — Tree, Book, Abacus and Cube"
+              className="w-36 h-36 mx-auto object-contain"
+            />
+            <ChalkEquation
+              equation="Learn · Explore · Grow · Achieve"
+              caption={ACADEMY_CONFIG.posterMottos[1]}
+            />
+          </div>
+        </div>
+
+        <NumberLineDivider label="Our learning focus" />
+
+        <div className="space-y-6">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#F26A21] dark:text-amber-300">
+              Our Learning Focus
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#172347] dark:text-white">
+              Four Pillars Every Class Nurtures
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {ACADEMY_CONFIG.learningFocus.map((pillar) => (
+              <div
+                key={pillar.id}
+                className="rounded-3xl bg-white dark:bg-[#071e15] border-2 border-slate-200 dark:border-emerald-900 p-6 space-y-3"
+                style={{ borderTopColor: pillar.accent, borderTopWidth: 5 }}
+              >
+                <h3 className="font-display text-xl font-extrabold text-[#172347] dark:text-white">
+                  {pillar.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed">
+                  {pillar.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-6 rounded-3xl bg-[#FFF9E6] dark:bg-[#092117] border-2 border-[#F8B91E] p-6 sm:p-7 space-y-4">
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#9A6B00] dark:text-amber-300">
+              <Globe className="w-4 h-4" aria-hidden="true" />
+              <span>How Classes Work</span>
+            </div>
+            <h2 className="font-display text-2xl font-extrabold text-[#172347] dark:text-white">
+              Online &amp; Offline · English &amp; Tamil
+            </h2>
+            <ul className="space-y-3 text-sm text-[#172347] dark:text-emerald-100">
+              {ACADEMY_CONFIG.deliveryHighlights.map((item) => (
+                <li key={item} className="flex items-center gap-2.5 font-semibold">
+                  <CheckCircle2
+                    className="w-4 h-4 text-[#5A9E3B] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-slate-600 dark:text-emerald-200/80 leading-relaxed pt-1">
+              From local students attending offline batches to diaspora learners joining live
+              online sessions from abroad (including the USA), every child progresses at an
+              encouraging pace.
+            </p>
+          </div>
+
+          <div className="lg:col-span-6 rounded-3xl bg-white dark:bg-[#071e15] border-2 border-slate-200 dark:border-emerald-900 p-6 sm:p-7 space-y-4">
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#6B33D6] dark:text-purple-300">
+              <Award className="w-4 h-4" aria-hidden="true" />
+              <span>Bilingual Literacy Support</span>
+            </div>
+            <h2 className="font-display text-2xl font-extrabold text-[#172347] dark:text-white">
+              English, Tamil &amp; Hindi Foundations
+            </h2>
+            <div className="space-y-3">
+              <div className="p-4 rounded-2xl bg-[#FFFDF7] dark:bg-[#082419] border border-slate-200 dark:border-emerald-900">
+                <p className="text-xs font-bold text-[#F26A21] dark:text-amber-300 mb-1">
+                  {ACADEMY_CONFIG.multilingualSamples.tamilLabel}
+                </p>
+                <p
+                  className="font-tamil text-base font-bold text-[#172347] dark:text-white"
+                  lang="ta"
+                >
+                  {ACADEMY_CONFIG.multilingualSamples.tamilSample}
+                </p>
+              </div>
+              <div className="p-4 rounded-2xl bg-[#FFFDF7] dark:bg-[#082419] border border-slate-200 dark:border-emerald-900">
+                <p className="text-xs font-bold text-[#3AA6F0] dark:text-sky-300 mb-1">
+                  {ACADEMY_CONFIG.multilingualSamples.hindiLabel}
+                </p>
+                <p
+                  className="font-devanagari text-base font-bold text-[#172347] dark:text-white"
+                  lang="hi"
+                >
+                  {ACADEMY_CONFIG.multilingualSamples.hindiSample}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-3xl bg-[#172347] text-white p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b-4 border-[#F8B91E]">
+          <div className="space-y-2 max-w-2xl">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#F8B91E]">
+              Faculty &amp; Coaching
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold">
+              Led by Experienced Abacus &amp; Phonics Educators
+            </h2>
+            <p className="text-sm text-slate-200 leading-relaxed">
+              {/* TODO: Owner can expand individual faculty bios & photos here once confirmed */}
+              Personal attention in small batches, gentle guidance in English and Tamil, and
+              parent-friendly updates after classes.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Button
+              type="button"
+              onClick={() => openCounseling('Free Trial Class')}
+              className="bg-[#F8B91E] hover:bg-[#e5a610] text-[#172347] font-extrabold rounded-2xl px-6 py-3"
+            >
+              Book a Free Demo
+            </Button>
+            <a
+              href={buildAcademyWhatsAppLink()}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-2xl bg-[#2E7D32] hover:bg-[#236327] text-white text-sm font-extrabold transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>WhatsApp {ACADEMY_CONFIG.contact.phoneDisplay}</span>
+            </a>
+          </div>
         </div>
       </section>
-
-      <AdvisoryBanner
-        onScheduleCall={() => openCounseling()}
-        onSecondaryAction={() => navigate('/courses')}
-      />
-
-      <MentorDialog
-        mentor={selectedMentor}
-        onClose={() => setSelectedMentor(null)}
-        onBookCall={() => openCounseling()}
-      />
     </div>
   );
 };

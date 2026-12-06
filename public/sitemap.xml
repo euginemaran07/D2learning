@@ -11,12 +11,17 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://d2learning.in/programs</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://d2learning.in/courses/kids</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://d2learning.in/teacher-training</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://d2learning.in/resources</loc>
+    <loc>https://d2learning.in/notes</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

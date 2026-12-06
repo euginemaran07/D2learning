@@ -11,10 +11,10 @@ test.describe('D2 Learning Root Academy — Reference Platform E2E', () => {
   test('1. Auth guards, role redirects, 403 cross-role protection & password toggle', async ({
     page,
   }) => {
-    // Public homepage loads with D2 branding & Hero Carousel
+    // Public homepage loads with D2 Learning Root Academy math branding
     await page.goto('/');
-    await expect(page.getByRole('link', { name: /Find a Course/i }).first()).toBeVisible();
-    await expect(page.getByText('Ready to start learning?')).toBeVisible();
+    await expect(page.getByRole('link', { name: /Explore Courses/i }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Learn the easy way\./i })).toBeVisible();
 
     // Unauthenticated portal visit redirects to /login?next=...
     await page.goto('/admin/dashboard');
@@ -172,5 +172,43 @@ test.describe('D2 Learning Root Academy — Reference Platform E2E', () => {
 
     await page.getByRole('button', { name: /Open portal navigation/i }).click();
     await expect(page.getByRole('link', { name: /Course Registrations/i })).toBeVisible();
+  });
+
+  test('7. Redesigned math public site: interactive abacus, Tamil/Hindi scripts, course detail & demo form', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+
+    // Interactive abacus readout & controls work even under reduced-motion SVG fallback
+    const readout = page.getByTestId('hero-abacus-value').first();
+    await expect(readout).toBeVisible();
+    await page.getByRole('button', { name: 'Reset abacus to zero' }).first().click();
+    await expect(readout).toHaveText('0');
+    await page.getByRole('button', { name: 'Increase abacus value by 1' }).first().click();
+    await expect(readout).toHaveText('1');
+
+    // Tamil & Hindi sample sections render
+    await expect(page.locator('[lang="ta"]').first()).toBeVisible();
+    await expect(page.locator('[lang="hi"]').first()).toBeVisible();
+
+    // Kids courses & course detail
+    await page.goto('/courses/kids');
+    await expect(page.getByText('From Our Workshop Posters')).toBeVisible();
+    await page.goto('/courses/abacus-kids');
+    await expect(page.getByRole('heading', { name: /Abacus/i }).first()).toBeVisible();
+    await expect(page.getByText('Contact us for fees').first()).toBeVisible();
+
+    // Teacher training
+    await page.goto('/teacher-training');
+    await expect(page.getByText('Teachers & Tutors')).toBeVisible();
+
+    // Demo booking form submits to /api/v1/counseling
+    await page.goto('/contact');
+    await page.locator('#demo-parent-name').fill('Lakshmi Narayanan');
+    await page.locator('#demo-phone').fill('9486092626');
+    await page.locator('#demo-child-name').fill('Kavin');
+    await page.getByRole('button', { name: /Request Free Demo Class/i }).click();
+    await expect(page.getByText(/Thank you, Lakshmi Narayanan!/i)).toBeVisible();
   });
 });
