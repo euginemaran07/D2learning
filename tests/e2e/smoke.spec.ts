@@ -257,4 +257,105 @@ test.describe('D2 Learning Root Academy — Reference Platform E2E', () => {
     await page.getByRole('button', { name: /Request Free Demo Class/i }).click();
     await expect(page.getByText(/Thank you, Lakshmi Narayanan!/i)).toBeVisible();
   });
+
+  test('8. Hero Virtual Abacus: bead slide, roving keyboard, responsive rods, light/dark & reduced motion', async ({
+    page,
+  }) => {
+    const rodExpectations = [
+      { width: 1440, expectedRods: 13 },
+      { width: 1024, expectedRods: 13 },
+      { width: 768, expectedRods: 9 },
+      { width: 390, expectedRods: 7 },
+    ];
+
+    for (const { width, expectedRods } of rodExpectations) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/');
+
+      const abacusGroup = page.getByRole('group', { name: 'Abacus' });
+      await expect(abacusGroup).toBeVisible();
+      await expect(abacusGroup.locator('.rod')).toHaveCount(expectedRods);
+
+      // Zero horizontal scroll in the hero (and overall viewport)
+      const heroSection = page.locator('section').first();
+      const overflowInfo = await heroSection.evaluate((sec) => ({
+        heroOverflow: sec.scrollWidth > sec.clientWidth + 1,
+        docDelta: document.documentElement.scrollWidth - window.innerWidth,
+      }));
+      expect(overflowInfo.heroOverflow).toBe(false);
+      expect(overflowInfo.docDelta).toBeLessThanOrEqual(width === 1024 ? 2 : 1);
+
+      // No old display box or "Clear" text in hero
+      await expect(heroSection.locator('.readout, .num')).toHaveCount(0);
+      await expect(heroSection).not.toContainText('Clear');
+      await expect(heroSection).not.toContainText('Virtual abacus');
+      await expect(heroSection).not.toContainText('Tap a bead');
+
+      // No overlap between left CTAs, abacus, and running ticker bar
+      const ctaRect = await page
+        .getByRole('link', { name: /Explore Courses/i })
+        .first()
+        .boundingBox();
+      const abacusRect = await abacusGroup.boundingBox();
+      const tickerRect = await page
+        .getByRole('region', { name: 'Course Highlights' })
+        .boundingBox();
+      expect(ctaRect).not.toBeNull();
+      expect(abacusRect).not.toBeNull();
+      expect(tickerRect).not.toBeNull();
+      if (ctaRect && abacusRect && tickerRect) {
+        const horizDisjoint =
+          ctaRect.x + ctaRect.width <= abacusRect.x + 2 ||
+          abacusRect.x + abacusRect.width <= ctaRect.x + 2;
+        const vertDisjoint =
+          ctaRect.y + ctaRect.height <= abacusRect.y + 2 ||
+          abacusRect.y + abacusRect.height <= ctaRect.y + 2;
+        expect(horizDisjoint || vertDisjoint).toBe(true);
+        expect(abacusRect.y + abacusRect.height).toBeLessThanOrEqual(tickerRect.y + 4);
+      }
+    }
+
+    // Desktop click + roving keyboard + hidden aria-live value + dark mode
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const abacus = page.getByRole('group', { name: 'Abacus' });
+
+    const firstOneBead = abacus.getByRole('button', { name: 'One bead 1, rod 13' });
+    const beforeStyle = await firstOneBead.getAttribute('style');
+    await firstOneBead.click();
+    const afterStyle = await firstOneBead.getAttribute('style');
+    expect(afterStyle).not.toEqual(beforeStyle);
+    await expect(firstOneBead).toHaveAttribute('aria-pressed', 'true');
+
+    const srVal = page.getByTestId('hero-abacus-sr-value');
+    await expect(srVal).toHaveText('1');
+    const srBox = await srVal.boundingBox();
+    expect(srBox?.width ?? 0).toBeLessThanOrEqual(2);
+
+    // Roving tabindex: single Tab stop
+    await expect(abacus.locator('[tabindex="0"]')).toHaveCount(1);
+    await firstOneBead.focus();
+    await page.keyboard.press('ArrowLeft');
+    const rod12OneBead = abacus.getByRole('button', { name: 'One bead 1, rod 12' });
+    await expect(rod12OneBead).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(rod12OneBead).toHaveAttribute('aria-pressed', 'true');
+
+    // Toggle Dark mode via navbar theme button and confirm dark frame variable updates
+    await page.getByRole('button', { name: /Switch to dark mode/i }).click();
+    const darkFrameVar = await abacus.evaluate((el) =>
+      getComputedStyle(el).getPropertyValue('--ha-frame').trim()
+    );
+    expect(darkFrameVar).toBe('#7a604b');
+
+    // Reduced motion removes bead & board transitions
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const reducedDur = await page
+      .getByRole('group', { name: 'Abacus' })
+      .locator('.bead')
+      .first()
+      .evaluate((el) => Number.parseFloat(getComputedStyle(el).transitionDuration));
+    expect(reducedDur).toBeLessThanOrEqual(0.001);
+  });
 });

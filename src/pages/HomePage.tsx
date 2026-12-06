@@ -24,6 +24,7 @@ import { ACADEMY_CONFIG, buildAcademyWhatsAppLink } from '../config/academy';
 import { AdvisoryBanner } from '../components/AdvisoryBanner';
 import { KidsCoursesCatalog } from '../components/KidsCoursesCatalog';
 import { HeroRoamingShapes } from '../components/HeroRoamingShapes';
+import { HeroAbacus } from '../components/home/HeroAbacus';
 import { PageMeta } from '../components/PageMeta';
 
 const TICKER_ITEMS = [
@@ -69,11 +70,11 @@ export const HomePage: React.FC = () => {
       />
 
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-20 math-grid-bg border-b border-amber-200/80 dark:border-emerald-900">
+      <section className="relative overflow-hidden pt-8 pb-10 sm:pt-14 sm:pb-16 math-grid-bg border-b border-amber-200/80 dark:border-emerald-900">
         <HeroRoamingShapes />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-5 space-y-5">
               <div className="inline-flex items-center gap-2 bg-[#FFF9E6] dark:bg-amber-950/60 text-[#9A6B00] dark:text-amber-300 border border-[#F8B91E] px-3.5 py-1.5 rounded-full text-xs font-extrabold">
                 <Calculator className="w-4 h-4 text-[#F26A21]" aria-hidden="true" />
                 <span>{ACADEMY_CONFIG.publicCopy.heroEyebrow}</span>
@@ -136,7 +137,9 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="hidden lg:block lg:col-span-6 min-h-[300px]" aria-hidden="true" />
+            <div className="lg:col-span-7 min-w-0 w-full flex items-center justify-center">
+              <HeroAbacus />
+            </div>
           </div>
         </div>
       </section>

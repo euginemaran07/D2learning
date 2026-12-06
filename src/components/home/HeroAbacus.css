@@ -1,0 +1,179 @@
+.hero-abacus {
+  --ha-frame: #6a5240;
+  --ha-frame-side: #4a392c;
+  --ha-beam: #3d2f25;
+  --ha-rod: #bdb5a8;
+  --ha-bead: #c0583b;
+  --ha-bead-lit: #cf6c4e;
+  --ha-bead-dark: #9e452d;
+  --ha-bead-up: #2f6f6a;
+  --ha-bead-up-lit: #3f8580;
+  --ha-bead-up-dark: #235854;
+  width: 100%;
+  overflow-x: clip;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.dark .hero-abacus,
+:root[data-theme='dark'] .hero-abacus {
+  --ha-frame: #7a604b;
+  --ha-frame-side: #54402f;
+  --ha-beam: #33271e;
+  --ha-rod: #8f887c;
+}
+
+.hero-abacus .stage {
+  perspective: 1400px;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  height: var(--ha-stage-h, 360px);
+}
+
+.hero-abacus .scaled-box {
+  position: relative;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.hero-abacus .scale {
+  transform-origin: top left;
+}
+
+.hero-abacus .board {
+  position: relative;
+  height: 420px;
+  transform-style: preserve-3d;
+  transform: rotateX(18deg) rotateY(var(--ha-ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+.hero-abacus .frame {
+  position: absolute;
+  inset: 0;
+  background: var(--ha-frame);
+  border-radius: 14px;
+  border: 22px solid var(--ha-frame-side);
+  box-shadow:
+    0 26px 0 #0000002e,
+    inset 0 0 0 4px var(--ha-frame);
+  pointer-events: none;
+}
+
+.hero-abacus .beam {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 140px;
+  height: 30px;
+  background: var(--ha-beam);
+  z-index: 3;
+  box-shadow: 0 5px 0 #00000040;
+  pointer-events: none;
+}
+
+.hero-abacus .beam-dot {
+  position: absolute;
+  top: 11px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ha-rod);
+  transform: translateX(-4px);
+  display: block;
+}
+
+.hero-abacus .rod {
+  position: absolute;
+  top: 22px;
+  width: 6px;
+  height: 376px;
+  background: var(--ha-rod);
+  margin-left: -3px;
+  z-index: 1;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.hero-abacus .bead {
+  position: absolute;
+  top: 0;
+  width: 56px;
+  height: 32px;
+  margin-left: -28px;
+  z-index: 2;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: transform 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Lightweight shadow replacing filter: drop-shadow for smooth mobile rendering */
+.hero-abacus .bead::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.27);
+  clip-path: polygon(0 50%, 20% 0, 80% 0, 100% 50%, 80% 100%, 20% 100%);
+  transform: translateY(5px);
+  pointer-events: none;
+}
+
+.hero-abacus .bead.is-moving {
+  will-change: transform;
+}
+
+.hero-abacus .bead:focus-visible {
+  outline: 3px solid var(--ha-bead-up);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.hero-abacus .bead b {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 50%, 20% 0, 80% 0, 100% 50%, 80% 100%, 20% 100%);
+  pointer-events: none;
+}
+
+.hero-abacus .bead .t {
+  background: var(--ha-bead-lit);
+  clip-path: polygon(0 50%, 20% 0, 80% 0, 100% 50%);
+}
+
+.hero-abacus .bead .m {
+  background: var(--ha-bead);
+  clip-path: polygon(0 50%, 20% 0, 80% 0, 100% 50%, 80% 100%, 20% 100%);
+  transform: scaleY(0.6);
+}
+
+.hero-abacus .bead .d {
+  background: var(--ha-bead-dark);
+  clip-path: polygon(0 50%, 100% 50%, 80% 100%, 20% 100%);
+}
+
+.hero-abacus .bead.up .t {
+  background: var(--ha-bead-up-lit);
+}
+
+.hero-abacus .bead.up .m {
+  background: var(--ha-bead-up);
+}
+
+.hero-abacus .bead.up .d {
+  background: var(--ha-bead-up-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-abacus .bead,
+  .hero-abacus .board {
+    transition: none !important;
+  }
+}
