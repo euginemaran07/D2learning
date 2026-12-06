@@ -11,10 +11,12 @@ import {
 } from 'lucide-react';
 import type {
   AnnouncementDTO,
+  CourseDTO,
   InvoiceDTO,
   PaginatedResponse,
   StudentProfileDTO,
 } from '@shared/types/domain';
+import { useAuth } from '../../app/AuthContext';
 import { api, getErrorMessage } from '../../lib/api';
 import { CONTENT_CONFIG, formatCurrencyInr } from '../../config/content';
 import { formatDateShort } from '../../lib/format';
@@ -49,7 +51,7 @@ export const TeacherStudentsSection: React.FC = () => {
     queryKey: ['teacher', 'student-profiles', search],
     queryFn: () =>
       api.get<PaginatedResponse<StudentProfileDTO>>(
-        `/student-profiles?limit=100${search ? `&q=${encodeURIComponent(search)}` : ''}`
+        `/student-profiles?limit=100${search ? `&search=${encodeURIComponent(search)}` : ''}`
       ),
   });
 
@@ -311,11 +313,26 @@ export const TeacherParentsSection: React.FC = () => {
 
 /* Notices */
 export const TeacherNoticesSection: React.FC = () => {
+  const { user } = useAuth();
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
+  const [courseId, setCourseId] = useState('');
   const [targetRole, setTargetRole] = useState<'student' | 'parent' | 'all'>('student');
+
+  const { data: coursesRes } = useQuery({
+    queryKey: ['teacher', 'courses', 'notices', user?.id],
+    queryFn: () =>
+      api.get<PaginatedResponse<CourseDTO>>(
+        user?.role === 'teacher' && user.id
+          ? `/courses?limit=50&instructorId=${encodeURIComponent(user.id)}`
+          : '/courses?limit=50'
+      ),
+  });
+
+  const assignedCourses = coursesRes?.data ?? [];
+  const activeCourseId = courseId || assignedCourses[0]?.id || '';
 
   const { data: res, isLoading } = useQuery({
     queryKey: ['teacher', 'announcements'],
@@ -323,15 +340,22 @@ export const TeacherNoticesSection: React.FC = () => {
   });
 
   const postMutation = useMutation({
-    mutationFn: () =>
-      api.post('/announcements', {
+    mutationFn: () => {
+      if (!activeCourseId) {
+        throw new Error('Assign at least one course before posting a class notice.');
+      }
+      return api.post('/announcements', {
         title,
         body,
         targetRole,
+        courseId: activeCourseId,
         pinned: false,
-      }),
+      });
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['teacher'] });
+      queryClient.invalidateQueries({ queryKey: ['student'] });
+      queryClient.invalidateQueries({ queryKey: ['parent'] });
       setTitle('');
       setBody('');
       showToast('Notice published.');
@@ -350,7 +374,7 @@ export const TeacherNoticesSection: React.FC = () => {
             Post Class Notice
           </h3>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
           <Input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
@@ -358,6 +382,22 @@ export const TeacherNoticesSection: React.FC = () => {
             className="md:col-span-2"
           />
           <Select
+            aria-label="Course for notice"
+            value={activeCourseId}
+            onChange={(e) => setCourseId(e.target.value)}
+          >
+            {assignedCourses.length === 0 ? (
+              <option value="">No assigned courses</option>
+            ) : (
+              assignedCourses.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.title}
+                </option>
+              ))
+            )}
+          </Select>
+          <Select
+            aria-label="Notice audience"
             value={targetRole}
             onChange={(e) => setTargetRole(e.target.value as 'student' | 'parent' | 'all')}
           >
@@ -376,7 +416,7 @@ export const TeacherNoticesSection: React.FC = () => {
           <Button
             variant="navy"
             loading={postMutation.isPending}
-            disabled={!title.trim() || !body.trim()}
+            disabled={!title.trim() || !body.trim() || !activeCourseId}
             onClick={() => postMutation.mutate()}
           >
             <Plus className="w-4 h-4" />

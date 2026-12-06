@@ -50,6 +50,7 @@ export const SendDocumentModal: React.FC<SendDocumentModalProps> = ({ document, 
     },
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['documents'] });
+      queryClient.invalidateQueries({ queryKey: ['teacher'] });
       queryClient.invalidateQueries({ queryKey: ['teacher-overview'] });
       showToast(`Document distributed to ${res.data.totalRecipients} student(s).`);
       setSelectedIds([]);

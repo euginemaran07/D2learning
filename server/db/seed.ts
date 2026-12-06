@@ -140,30 +140,44 @@ export async function seedDatabase(
     }
   }
 
-  // 2. Additional Demo Teachers & Students ONLY in development / test
-  if (appEnv.NODE_ENV === 'development' || appEnv.NODE_ENV === 'test') {
+  const seedDemoActivity =
+    appEnv.NODE_ENV === 'development' ||
+    appEnv.NODE_ENV === 'test' ||
+    process.env.VERCEL === '1';
+
+  // 2. Additional Demo Teachers & Students in development / test / Vercel ephemeral demo
+  if (seedDemoActivity) {
+    const teacherDemoPassword =
+      appEnv.MENTOR_PASSWORD ?? (appEnv.NODE_ENV === 'production' ? undefined : 'Mentor@2026');
+    const studentDemoPassword =
+      appEnv.STUDENT_PASSWORD ??
+      (appEnv.NODE_ENV === 'production' ? undefined : 'Student@2026');
     const demoUsers = [
-      {
-        id: 'user-teacher-sharma',
-        name: 'Dr. R. Sharma',
-        email: 'sharma.teacher@d2learning.in',
-        password: appEnv.MENTOR_PASSWORD ?? 'Mentor@2026',
-        role: 'teacher' as const,
-        phone: '+91 98222 33445',
-        track: 'Applied AI & Data Intelligence',
-        bio: 'AI Research Scientist teaching PyTorch, Transformers, and Analytical SQL.',
-      },
-      {
-        id: 'user-student-ananya',
-        name: 'Ananya Verma',
-        email: 'ananya.student@d2learning.in',
-        password: appEnv.STUDENT_PASSWORD ?? 'Student@2026',
-        role: 'student' as const,
-        phone: '+91 98444 55667',
-        track: 'Applied AI & Data Intelligence',
-        bio: 'Data analyst transitioning into applied deep learning and MLOps.',
-      },
-    ];
+      teacherDemoPassword
+        ? {
+            id: 'user-teacher-sharma',
+            name: 'Dr. R. Sharma',
+            email: 'sharma.teacher@d2learning.in',
+            password: teacherDemoPassword,
+            role: 'teacher' as const,
+            phone: '+91 98222 33445',
+            track: 'Applied AI & Data Intelligence',
+            bio: 'AI Research Scientist teaching PyTorch, Transformers, and Analytical SQL.',
+          }
+        : null,
+      studentDemoPassword
+        ? {
+            id: 'user-student-ananya',
+            name: 'Ananya Verma',
+            email: 'ananya.student@d2learning.in',
+            password: studentDemoPassword,
+            role: 'student' as const,
+            phone: '+91 98444 55667',
+            track: 'Applied AI & Data Intelligence',
+            bio: 'Data analyst transitioning into applied deep learning and MLOps.',
+          }
+        : null,
+    ].filter((u): u is NonNullable<typeof u> => Boolean(u));
 
     for (const u of demoUsers) {
       if (!repos.users.findByEmail(u.email)) {
@@ -312,8 +326,15 @@ export async function seedDatabase(
     }
   }
 
-  // 5. Seed development academic activity (batches, sessions, enrollments, assignments, etc.)
-  if (appEnv.NODE_ENV === 'development' || appEnv.NODE_ENV === 'test') {
+  // 5. Seed demo academic activity (batches, sessions, enrollments, assignments, etc.)
+  if (
+    seedDemoActivity &&
+    repos.users.findById('user-teacher-arun') &&
+    repos.users.findById('user-student-rohan') &&
+    repos.users.findById('user-teacher-sharma') &&
+    repos.users.findById('user-student-ananya') &&
+    repos.users.findById('user-parent-priya')
+  ) {
     if (!repos.batches.findById('batch-fs-weekend-1')) {
       repos.batches.create({
         id: 'batch-fs-weekend-1',

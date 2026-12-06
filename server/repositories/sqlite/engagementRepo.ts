@@ -749,23 +749,27 @@ export class SqliteAnnouncementRepository implements AnnouncementRepository {
   constructor(private readonly db: Database.Database) {}
 
   list(
-    filter: ListQuery & { role?: UserRole; courseIds?: string[] }
+    filter: ListQuery & { role?: UserRole; courseIds?: string[]; authorId?: string }
   ): PaginatedResponse<AnnouncementDTO> {
     const conditions: string[] = [];
     const params: unknown[] = [];
 
     if (filter.role && filter.role !== 'admin') {
+      const authorClause = filter.authorId ? ' OR a.author_id = ?' : '';
       if (filter.courseIds && filter.courseIds.length > 0) {
         const placeholders = filter.courseIds.map(() => '?').join(',');
         conditions.push(
-          `((a.target_role = 'all' OR a.target_role = ?) AND (a.course_id IS NULL OR a.course_id IN (${placeholders})))`
+          `(((a.target_role = 'all' OR a.target_role = ?) AND (a.course_id IS NULL OR a.course_id IN (${placeholders})))${authorClause})`
         );
         params.push(filter.role, ...filter.courseIds);
       } else {
         conditions.push(
-          "((a.target_role = 'all' OR a.target_role = ?) AND a.course_id IS NULL)"
+          `(((a.target_role = 'all' OR a.target_role = ?) AND a.course_id IS NULL)${authorClause})`
         );
         params.push(filter.role);
+      }
+      if (filter.authorId) {
+        params.push(filter.authorId);
       }
     }
 

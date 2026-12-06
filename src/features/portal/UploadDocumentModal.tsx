@@ -52,6 +52,7 @@ export const UploadDocumentModal: React.FC<UploadDocumentModalProps> = ({ open, 
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['documents'] });
+      queryClient.invalidateQueries({ queryKey: ['teacher'] });
       queryClient.invalidateQueries({ queryKey: ['teacher-overview'] });
       showToast('Document uploaded and added to the hub.');
       setTitle('');

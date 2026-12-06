@@ -365,7 +365,7 @@ export interface ContactRepository {
 
 export interface AnnouncementRepository {
   list(
-    filter: ListQuery & { role?: UserRole; courseIds?: string[] }
+    filter: ListQuery & { role?: UserRole; courseIds?: string[]; authorId?: string }
   ): PaginatedResponse<AnnouncementDTO>;
   create(input: {
     id: string;

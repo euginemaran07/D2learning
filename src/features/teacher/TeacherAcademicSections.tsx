@@ -56,7 +56,7 @@ export const TeacherRegistrationsSection: React.FC<{
     queryKey: ['teacher', 'registrations', search],
     queryFn: () =>
       api.get<PaginatedResponse<CourseRegistrationDTO>>(
-        `/registrations?limit=50${search ? `&q=${encodeURIComponent(search)}` : ''}`
+        `/registrations?limit=50${search ? `&search=${encodeURIComponent(search)}` : ''}`
       ),
     enabled: initialTab === 'registrations',
   });
@@ -518,7 +518,7 @@ export const TeacherDocumentsSection: React.FC<{
     queryKey: ['teacher', 'documents', search],
     queryFn: () =>
       api.get<PaginatedResponse<DocumentDTO>>(
-        `/documents?limit=50${search ? `&q=${encodeURIComponent(search)}` : ''}`
+        `/documents?limit=50${search ? `&search=${encodeURIComponent(search)}` : ''}`
       ),
   });
 
@@ -658,7 +658,7 @@ export const TeacherAttendanceSection: React.FC = () => {
   const { data: existingRes } = useQuery({
     queryKey: ['teacher', 'attendance', activeSession?.id],
     queryFn: () =>
-      api.get<{ data: AttendanceDTO[] }>(`/attendance?sessionId=${activeSession?.id ?? ''}`),
+      api.get<{ data: AttendanceDTO[] }>(`/attendance/session/${activeSession?.id ?? ''}`),
     enabled: Boolean(activeSession?.id),
   });
 
@@ -672,7 +672,7 @@ export const TeacherAttendanceSection: React.FC = () => {
   const saveMutation = useMutation({
     mutationFn: () => {
       if (!activeSession) throw new Error('Select a session first');
-      return api.post('/attendance', {
+      return api.post('/attendance/mark', {
         sessionId: activeSession.id,
         records: roster.map((r) => ({
           studentId: r.userId,

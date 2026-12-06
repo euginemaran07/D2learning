@@ -395,6 +395,7 @@ export function createEngagementRouter(container: AppContainer): Router {
           ...q,
           role: req.user!.role,
           courseIds: enrolledCourses,
+          authorId: req.user!.role === 'teacher' ? req.user!.sub : undefined,
         })
       );
     } catch (err) {
