@@ -20,18 +20,11 @@ import {
 import type { CourseDTO, PaginatedResponse } from '@shared/types/domain';
 import type { PublicOutletContext } from '../layouts/PublicLayout';
 import { api } from '../lib/api';
-import {
-  ACADEMY_CONFIG,
-  buildAcademyWhatsAppLink,
-  getCourseCatalogMeta,
-} from '../config/academy';
+import { ACADEMY_CONFIG, buildAcademyWhatsAppLink } from '../config/academy';
 import { AdvisoryBanner } from '../components/AdvisoryBanner';
-import { MathCourseCard } from '../components/MathCourseCard';
+import { KidsCoursesCatalog } from '../components/KidsCoursesCatalog';
 import { HeroRoamingShapes } from '../components/HeroRoamingShapes';
 import { PageMeta } from '../components/PageMeta';
-import { CardGridSkeleton } from '../components/ui/Skeleton';
-
-type CourseTab = 'All' | 'Math' | 'Languages' | 'Brain Games';
 
 const TICKER_ITEMS = [
   'Abacus Mastery',
@@ -54,7 +47,6 @@ export const HomePage: React.FC = () => {
   const { openCounseling, settings, publicAnnouncements } =
     useOutletContext<PublicOutletContext>();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<CourseTab>('All');
   const [openFaqId, setOpenFaqId] = useState<string>('faq-ages');
 
   const { data: coursesRes, isLoading: coursesLoading } = useQuery({
@@ -64,15 +56,6 @@ export const HomePage: React.FC = () => {
   });
 
   const kidsCourses = useMemo(() => coursesRes?.data ?? [], [coursesRes]);
-
-  const filteredCourses = useMemo(() => {
-    if (activeTab === 'All') return kidsCourses;
-    return kidsCourses.filter((c) => {
-      const meta = getCourseCatalogMeta(c.slug);
-      if (activeTab === 'Languages') return meta.group === 'Language';
-      return meta.group === activeTab;
-    });
-  }, [kidsCourses, activeTab]);
 
   const announcementBannerText = settings?.nextCohortLabel?.trim() || '';
   const visibleAnnouncements = publicAnnouncements ?? [];
@@ -176,59 +159,22 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. OUR COURSES (Grouped Tabs + Colored Cards) */}
+      {/* 3. COURSES FOR KIDS (Grouped, calm single-palette cards) */}
       <section className="py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <p className="text-xs font-extrabold uppercase tracking-widest text-[#F26A21]">
-                Courses for Kids (Ages 6–15)
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#172347] dark:text-white">
-                Explore Our Math, Language &amp; Brain Game Tracks
-              </h2>
-              <p className="text-sm text-slate-600 dark:text-emerald-100/80 max-w-2xl">
-                Small group batches and 1-on-1 training in English &amp; Tamil — including
-                Finger Math workshops (₹500/month) and Rubik&apos;s Cube sessions.
-              </p>
-            </div>
-
-            <div
-              className="flex flex-wrap gap-2"
-              role="tablist"
-              aria-label="Course Categories"
-            >
-              {(['All', 'Math', 'Languages', 'Brain Games'] as CourseTab[]).map((tab) => {
-                const active = activeTab === tab;
-                return (
-                  <button
-                    key={tab}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveTab(tab)}
-                    className={`min-h-11 px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
-                      active
-                        ? 'bg-[#172347] text-[#F8B91E] shadow-xs'
-                        : 'bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 text-[#172347] dark:text-emerald-100 hover:border-[#F8B91E]'
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="space-y-2">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-[#172347] dark:text-amber-300">
+              Courses for Kids (Ages 6–15)
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#172347] dark:text-white">
+              Math, Language &amp; Brain Game Courses
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-emerald-100/80 max-w-2xl">
+              Online &amp; offline · Group &amp; one-on-one · English &amp; Tamil
+            </p>
           </div>
 
-          {coursesLoading ? (
-            <CardGridSkeleton count={6} />
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredCourses.map((course) => (
-                <MathCourseCard key={course.id} course={course} />
-              ))}
-            </div>
-          )}
+          <KidsCoursesCatalog courses={kidsCourses} isLoading={coursesLoading} />
         </div>
       </section>
 
@@ -474,6 +420,10 @@ export const HomePage: React.FC = () => {
           <div className="space-y-3">
             {ACADEMY_CONFIG.faqs.map((faq) => {
               const isOpen = openFaqId === faq.id;
+              const answerText =
+                faq.id === 'faq-fees'
+                  ? 'Fees vary by course, format (group vs. one-on-one), and level. Please message us on WhatsApp at 94860 92626 for current batch details.'
+                  : faq.answer;
               return (
                 <div
                   key={faq.id}
@@ -497,7 +447,7 @@ export const HomePage: React.FC = () => {
                   </button>
                   {isOpen && (
                     <div className="px-5 pb-4 text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed border-t border-slate-100 dark:border-emerald-900 pt-3">
-                      {faq.answer}
+                      {answerText}
                     </div>
                   )}
                 </div>
