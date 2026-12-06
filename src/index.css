@@ -174,6 +174,66 @@
   animation: chalk-stroke 2.2s ease-out both;
 }
 
+@keyframes roam-orbit-a {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(18px, -16px, 0) rotate(6deg);
+  }
+  66% {
+    transform: translate3d(-14px, 12px, 0) rotate(-5deg);
+  }
+}
+
+@keyframes roam-orbit-b {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-20px, -14px, 0) rotate(-8deg);
+  }
+}
+
+@keyframes roam-orbit-c {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  40% {
+    transform: translate3d(14px, 18px, 0) rotate(7deg);
+  }
+  80% {
+    transform: translate3d(-12px, -10px, 0) rotate(-4deg);
+  }
+}
+
+.roam-drift-a {
+  animation-name: roam-orbit-a;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.roam-drift-b {
+  animation-name: roam-orbit-b;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.roam-drift-c {
+  animation-name: roam-orbit-c;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.roam-paused .roam-drift-a,
+.roam-paused .roam-drift-b,
+.roam-paused .roam-drift-c {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

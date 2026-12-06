@@ -30,12 +30,12 @@ import {
 import { GALLERY_POSTERS } from '../config/gallery';
 import { AdvisoryBanner } from '../components/AdvisoryBanner';
 import { MathCourseCard } from '../components/MathCourseCard';
-import { ChalkEquation, NumberLineDivider } from '../components/MathMotifs';
+import { NumberLineDivider } from '../components/MathMotifs';
+import { HeroRoamingShapes } from '../components/HeroRoamingShapes';
 import { MathPlayground } from '../components/MathPlayground';
 import { PageMeta } from '../components/PageMeta';
 import { CourseVisualSvg } from '../components/posters/CourseVisualSvg';
 import { CardGridSkeleton } from '../components/ui/Skeleton';
-import { HeroAbacusStage } from '../features/three/HeroAbacusStage';
 
 type CourseTab = 'All' | 'Math' | 'Languages' | 'Brain Games';
 
@@ -92,8 +92,9 @@ export const HomePage: React.FC = () => {
       />
 
       {/* 1. HERO SECTION */}
-      <section className="relative pt-8 pb-12 sm:pt-12 sm:pb-16 math-grid-bg border-b border-amber-200/80 dark:border-emerald-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+      <section className="relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-20 math-grid-bg border-b border-amber-200/80 dark:border-emerald-900">
+        <HeroRoamingShapes />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="inline-flex items-center gap-2 bg-[#FFF9E6] dark:bg-amber-950/60 text-[#9A6B00] dark:text-amber-300 border border-[#F8B91E] px-3.5 py-1.5 rounded-full text-xs font-extrabold">
@@ -156,18 +157,9 @@ export const HomePage: React.FC = () => {
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>
-
-              <div className="pt-1">
-                <ChalkEquation
-                  equation="2 + 2 = 4 · 34 × 11 = 374"
-                  caption="Finger Math & Vedic Mental Speed"
-                />
-              </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <HeroAbacusStage />
-            </div>
+            <div className="hidden lg:block lg:col-span-6 min-h-[300px]" aria-hidden="true" />
           </div>
         </div>
       </section>
