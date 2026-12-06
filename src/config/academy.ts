@@ -18,6 +18,8 @@ export interface CourseCatalogMeta {
   badgeTone: 'amber' | 'coral' | 'teal' | 'green' | 'purple' | 'navy';
   feeLabel?: string;
   posterTag?: string;
+  image?: string;
+  imageAlt?: string;
   sampleTitle: string;
   sampleSummary: string;
   sampleVisual:
@@ -264,6 +266,8 @@ export const COURSE_CATALOG_META: Record<string, CourseCatalogMeta> = {
     accentTextClass: 'text-[#9A6B00] dark:text-amber-300',
     badgeTone: 'amber',
     posterTag: 'Visual Mental Math',
+    image: '/images/courses/abacus-kids-800w.webp',
+    imageAlt: 'Colorful wooden beads on a ten-row rainbow abacus in warm window light',
     sampleTitle: 'Interactive 10-Row Rainbow Abacus',
     sampleSummary:
       'Children visualize bead positions mentally to add, subtract, multiply, and divide rapidly.',
@@ -284,6 +288,8 @@ export const COURSE_CATALOG_META: Record<string, CourseCatalogMeta> = {
     accentTextClass: 'text-[#B84307] dark:text-orange-300',
     badgeTone: 'coral',
     posterTag: 'Fast Calculation Sutras',
+    image: '/images/courses/vedic-maths-kids-800w.webp',
+    imageAlt: "Child's hands writing math calculations with a pencil in a grid notebook",
     sampleTitle: 'Vedic ×11 Shortcut',
     sampleSummary:
       'Multiply any 2-digit number by 11 in seconds: split the digits and place their sum in the middle.',
@@ -305,6 +311,8 @@ export const COURSE_CATALOG_META: Record<string, CourseCatalogMeta> = {
     badgeTone: 'teal',
     feeLabel: '₹500/month (Online Workshop)',
     posterTag: 'From Our Poster · 2 Classes/Week',
+    image: '/images/courses/finger-math-kids-800w.webp',
+    imageAlt: 'Two open hands showing ten fingers clearly against a soft plain background',
     sampleTitle: 'Two-Hand Finger Value Counting',
     sampleSummary:
       'Use fingers of both hands to master addition, subtraction, 2-digit numbers, and tables.',
@@ -325,6 +333,9 @@ export const COURSE_CATALOG_META: Record<string, CourseCatalogMeta> = {
     accentTextClass: 'text-[#172347] dark:text-sky-200',
     badgeTone: 'navy',
     posterTag: 'Global Time-Zone Friendly',
+    image: '/images/courses/us-curriculum-math-800w.webp',
+    imageAlt:
+      "Child's hand writing in a spiral notebook at a study desk beside a wooden ruler and pencil case",
     sampleTitle: 'Number Sense & Word Problems',
     sampleSummary:
       'Aligned to US grade-level standards with visual models, fractions, ratios, and pre-algebra.',
@@ -345,6 +356,8 @@ export const COURSE_CATALOG_META: Record<string, CourseCatalogMeta> = {
     accentTextClass: 'text-[#3B7022] dark:text-emerald-300',
     badgeTone: 'green',
     posterTag: '42 Letter Sounds',
+    image: '/images/courses/jolly-phonics-kids-800w.webp',
+    imageAlt: "Child's hand arranging colorful wooden alphabet letters in a sorting tray",
     sampleTitle: 'Blending & Segmenting Sounds',
     sampleSummary:
       'Children learn 42 letter sounds through stories, actions, and blending into independent reading.',
@@ -365,6 +378,9 @@ export const COURSE_CATALOG_META: Record<string, CourseCatalogMeta> = {
     accentTextClass: 'text-[#0F766E] dark:text-teal-300',
     badgeTone: 'teal',
     posterTag: 'Spelling & Sentence Craft',
+    image: '/images/courses/jolly-grammar-kids-800w.webp',
+    imageAlt:
+      'Textbooks and colored chalk pieces on a desk in front of a classroom chalkboard',
     sampleTitle: 'Parts of Speech & Spelling Rules',
     sampleSummary:
       'Color-coded grammar builds accurate punctuation, tenses, comprehension, and creative writing.',
@@ -385,6 +401,8 @@ export const COURSE_CATALOG_META: Record<string, CourseCatalogMeta> = {
     accentTextClass: 'text-[#B84307] dark:text-orange-300',
     badgeTone: 'coral',
     posterTag: 'Print & Cursive Fluency',
+    image: '/images/courses/handwriting-kids-800w.webp',
+    imageAlt: 'Close-up of a hand holding a yellow wooden pencil over lined notebook paper',
     sampleTitle: 'Stroke Spacing & Grip Alignment',
     sampleSummary:
       'Guided four-line drills improve neatness, letter proportion, and comfortable writing speed.',
@@ -405,6 +423,9 @@ export const COURSE_CATALOG_META: Record<string, CourseCatalogMeta> = {
     accentTextClass: 'text-[#5522B5] dark:text-purple-300',
     badgeTone: 'purple',
     posterTag: 'உயிர் & மெய் எழுத்துக்கள்',
+    image: '/images/courses/tamil-phonics-kids-800w.webp',
+    imageAlt:
+      "Child's finger pointing at colorful picture flashcards laid out on a wooden study table",
     sampleTitle: 'தமிழ் எழுத்து ஒலி இணைப்பு',
     sampleSummary:
       'Step-by-step Uyir, Mei, and Uyirmei sound blending for confident Tamil reading and writing.',
@@ -425,6 +446,8 @@ export const COURSE_CATALOG_META: Record<string, CourseCatalogMeta> = {
     accentTextClass: 'text-[#9A6B00] dark:text-amber-300',
     badgeTone: 'amber',
     posterTag: 'स्वर, व्यंजन & मात्राएँ',
+    image: '/images/courses/hindi-phonics-kids-800w.webp',
+    imageAlt: 'Classroom chalkboard with chalk sticks and eraser in warm natural light',
     sampleTitle: 'Swar, Vyanjan & Matra Reading',
     sampleSummary:
       'Sound-first Devanagari reading, conversational vocabulary, and clean sentence formation.',
@@ -445,6 +468,9 @@ export const COURSE_CATALOG_META: Record<string, CourseCatalogMeta> = {
     accentTextClass: 'text-[#0E69A8] dark:text-sky-300',
     badgeTone: 'teal',
     posterTag: 'Exam Readiness',
+    image: '/images/courses/pracharexam-hindi-kids-800w.webp',
+    imageAlt:
+      'Tidy wooden study desk with stacked notebooks, practice sheets, and a blue pencil case',
     sampleTitle: 'Structured Pracharexam Preparation',
     sampleSummary:
       'Guided prose, grammar, translation, and timed mock papers for Dakshina Bharat Hindi Prachar Sabha levels.',
@@ -465,6 +491,8 @@ export const COURSE_CATALOG_META: Record<string, CourseCatalogMeta> = {
     accentTextClass: 'text-[#5522B5] dark:text-purple-300',
     badgeTone: 'purple',
     posterTag: 'From Our Poster · Two Cubes Provided',
+    image: '/images/courses/rubiks-cube-kids-800w.webp',
+    imageAlt: 'Colorful 3x3 puzzle cube resting on a clean neutral surface',
     sampleTitle: '3D Layer-by-Layer & Pyraminx',
     sampleSummary:
       'Master cross, corners, middle layer, final orientation, and Pyraminx pattern solving.',
@@ -485,6 +513,9 @@ export const COURSE_CATALOG_META: Record<string, CourseCatalogMeta> = {
     accentTextClass: 'text-[#3B7022] dark:text-emerald-300',
     badgeTone: 'green',
     posterTag: 'All-in-One Holiday Track',
+    image: '/images/courses/kids-summer-camp-800w.webp',
+    imageAlt:
+      "Children's hands creating colorful craft projects together around a bright activity table",
     sampleTitle: 'Abacus · Phonics · Grammar · Hindi',
     sampleSummary:
       'Fun skill-building holiday camp combining mental math, reading fluency, grammar games, and Basic Hindi.',

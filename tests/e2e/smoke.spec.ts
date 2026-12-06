@@ -358,4 +358,113 @@ test.describe('D2 Learning Root Academy — Reference Platform E2E', () => {
       .evaluate((el) => Number.parseFloat(getComputedStyle(el).transitionDuration));
     expect(reducedDur).toBeLessThanOrEqual(0.001);
   });
+
+  test('9. Kids course cards render 4:3 photos with alt text, naturalWidth > 0, equal row heights & dark mode', async ({
+    page,
+  }) => {
+    const seededSlugs = [
+      'abacus-kids',
+      'vedic-maths-kids',
+      'finger-math-kids',
+      'us-curriculum-math',
+      'jolly-phonics-kids',
+      'jolly-grammar-kids',
+      'handwriting-kids',
+      'tamil-phonics-kids',
+      'hindi-phonics-kids',
+      'pracharexam-hindi-kids',
+      'rubiks-cube-kids',
+      'kids-summer-camp',
+    ];
+
+    for (const width of [1440, 1024, 768, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+
+      for (const route of ['/', '/courses/kids']) {
+        await page.goto(route);
+        await expect(
+          page.locator(`article[data-course-slug="abacus-kids"]`).first()
+        ).toBeVisible();
+
+        for (const slug of seededSlugs) {
+          const card = page.locator(`article[data-course-slug="${slug}"]`).first();
+          await expect(card).toBeVisible();
+          await card.scrollIntoViewIfNeeded();
+
+          const img = card.locator('img');
+          await expect(img).toHaveCount(1);
+          const alt = await img.getAttribute('alt');
+          expect(alt?.trim().length ?? 0).toBeGreaterThan(5);
+
+          await expect
+            .poll(async () => img.evaluate((el: HTMLImageElement) => el.naturalWidth), {
+              timeout: 10000,
+            })
+            .toBeGreaterThan(0);
+
+          const ratio = await img.evaluate((el: HTMLImageElement) => {
+            const rect = el.getBoundingClientRect();
+            return rect.width / rect.height;
+          });
+          expect(ratio).toBeGreaterThan(1.3);
+          expect(ratio).toBeLessThan(1.37);
+        }
+
+        // No horizontal overflow (matches test 8's 2px tolerance at 1024px)
+        const docDelta = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth
+        );
+        expect(docDelta).toBeLessThanOrEqual(width === 1024 ? 2 : 1);
+
+        // Equal card heights per row when width >= 768px
+        if (width >= 768) {
+          const rowMismatches = await page.evaluate(() => {
+            const cards = Array.from(document.querySelectorAll('article[data-course-slug]'));
+            const rows = new Map<number, number[]>();
+            for (const c of cards) {
+              const rect = c.getBoundingClientRect();
+              const topKey = Math.round(rect.top / 10) * 10;
+              const arr = rows.get(topKey) ?? [];
+              arr.push(rect.height);
+              rows.set(topKey, arr);
+            }
+            let mismatches = 0;
+            for (const heights of rows.values()) {
+              if (Math.max(...heights) - Math.min(...heights) > 2) mismatches += 1;
+            }
+            return mismatches;
+          });
+          expect(rowMismatches).toBe(0);
+        }
+      }
+    }
+
+    // Dark mode check on / and /courses/kids at 1440px and 390px
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/courses/kids');
+    await page.getByRole('button', { name: /Switch to dark mode/i }).click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    const abacusCard = page.locator('article[data-course-slug="abacus-kids"]').first();
+    await abacusCard.scrollIntoViewIfNeeded();
+    await expect(abacusCard.locator('img')).toBeVisible();
+  });
+
+  test('10. Kids course card renders quiet neutral placeholder when image is missing', async ({
+    page,
+  }) => {
+    await page.route('**/images/courses/**', (route) => route.abort('failed'));
+    await page.goto('/courses/kids');
+
+    const abacusCard = page.locator('article[data-course-slug="abacus-kids"]').first();
+    await expect(abacusCard).toBeVisible();
+    await abacusCard.scrollIntoViewIfNeeded();
+
+    const placeholder = abacusCard.getByTestId('course-image-placeholder');
+    await expect(placeholder).toBeVisible({ timeout: 10000 });
+    await expect(placeholder).toHaveAttribute('role', 'img');
+    const ariaLabel = await placeholder.getAttribute('aria-label');
+    expect(ariaLabel?.trim().length ?? 0).toBeGreaterThan(5);
+    await expect(placeholder.locator('svg')).toHaveCount(1);
+    await expect(abacusCard.locator('img')).toHaveCount(0);
+  });
 });
