@@ -174,27 +174,78 @@ test.describe('D2 Learning Root Academy — Reference Platform E2E', () => {
     await expect(page.getByRole('link', { name: /Course Registrations/i })).toBeVisible();
   });
 
-  test('7. Redesigned math public site: roaming shapes, Tamil/Hindi scripts, courses & demo form', async ({
+  test('7. Redesigned math public site: 1440px/390px layout, roaming shapes, grouped cards & copy checks', async ({
     page,
   }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    const bannedStrings = [
+      'abacus panel',
+      'Scramble',
+      'Play With Numbers',
+      'From our Instagram',
+      'Learn More',
+      'Ask on WhatsApp',
+      '₹500',
+      '2 + 2',
+    ];
 
-    // Hero displays headline, running ticker, and zero removed playground/abacus/Instagram copy
-    await expect(page.getByRole('heading', { name: /Learn the easy way\./i })).toBeVisible();
-    await expect(page.getByText('Play With Numbers, Beads & Cubes')).toHaveCount(0);
-    await expect(page.getByText(/From our Instagram/i)).toHaveCount(0);
-    await expect(page.locator('canvas')).toHaveCount(0);
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 844 });
 
-    // Tamil & Hindi sample sections render
-    await expect(page.locator('[lang="ta"]').first()).toBeVisible();
-    await expect(page.locator('[lang="hi"]').first()).toBeVisible();
+      // Home page checks
+      await page.goto('/');
+      await expect(page.getByRole('heading', { name: /Learn the easy way\./i })).toBeVisible();
+      await expect(page.locator('canvas')).toHaveCount(0);
 
-    // Kids courses page loads cleanly
-    await page.goto('/courses/kids');
-    await expect(page.getByText('Abacus Mastery').first()).toBeVisible();
+      const homeOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 1
+      );
+      expect(homeOverflow).toBe(false);
 
-    // Teacher training
+      // Running ticker bar is visible and animated
+      const tickerAnim = await page
+        .locator('.marquee-track')
+        .evaluate((el) => getComputedStyle(el).animationName);
+      expect(tickerAnim).toContain('marquee-scroll');
+
+      // Home body text has none of the removed strings
+      const homeText = await page.evaluate(() => document.body.innerText);
+      for (const s of bannedStrings) {
+        expect(homeText).not.toContain(s);
+      }
+
+      // Tamil & Hindi sample sections render
+      await expect(page.locator('[lang="ta"]').first()).toBeVisible();
+      await expect(page.locator('[lang="hi"]').first()).toBeVisible();
+
+      // Courses for Kids page checks (/courses/kids)
+      await page.goto('/courses/kids');
+      await expect(
+        page.getByRole('heading', { name: 'Courses for Kids (Ages 6–15)' })
+      ).toBeVisible();
+      await expect(page.getByText('Abacus Mastery').first()).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Math', exact: true })).toBeVisible();
+      await expect(
+        page.getByRole('heading', { name: 'Languages', exact: true })
+      ).toBeVisible();
+      await expect(
+        page.getByRole('heading', { name: 'Brain Games', exact: true })
+      ).toBeVisible();
+
+      const kidsOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 1
+      );
+      expect(kidsOverflow).toBe(false);
+
+      // Kids course cards are non-clickable (no links/buttons inside cards)
+      await expect(page.locator('article a, article button')).toHaveCount(0);
+
+      const kidsText = await page.evaluate(() => document.body.innerText);
+      for (const s of bannedStrings) {
+        expect(kidsText).not.toContain(s);
+      }
+    }
+
+    // Teacher training untouched
     await page.goto('/teacher-training');
     await expect(page.getByText('Teachers & Tutors')).toBeVisible();
 
