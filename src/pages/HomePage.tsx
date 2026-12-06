@@ -1,383 +1,604 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight,
-  BarChart3,
-  BookOpenCheck,
+  Award,
+  BookOpen,
+  Brain,
+  Calculator,
   Check,
-  Cpu,
+  ExternalLink,
+  Globe,
   GraduationCap,
-  Star,
-  UserCheck,
+  Instagram,
+  Megaphone,
+  MessageCircle,
+  Minus,
+  Plus,
+  Sparkles,
   Users,
 } from 'lucide-react';
 import type { CourseDTO, PaginatedResponse } from '@shared/types/domain';
 import type { PublicOutletContext } from '../layouts/PublicLayout';
 import { api } from '../lib/api';
-import { formatInr } from '../lib/format';
+import {
+  ACADEMY_CONFIG,
+  buildAcademyWhatsAppLink,
+  getCourseCatalogMeta,
+} from '../config/academy';
+import { GALLERY_POSTERS } from '../config/gallery';
 import { AdvisoryBanner } from '../components/AdvisoryBanner';
+import { MathCourseCard } from '../components/MathCourseCard';
+import { ChalkEquation, NumberLineDivider } from '../components/MathMotifs';
+import { MathPlayground } from '../components/MathPlayground';
 import { PageMeta } from '../components/PageMeta';
-import { ResilientImage } from '../components/ResilientImage';
+import { CourseVisualSvg } from '../components/posters/CourseVisualSvg';
 import { CardGridSkeleton } from '../components/ui/Skeleton';
+import { HeroAbacusStage } from '../features/three/HeroAbacusStage';
 
-const PROGRAM_CARDS = [
-  {
-    id: 'prog-dev',
-    category: 'Programming & Dev',
-    title: 'Programming & Development',
-    description: 'Build real-world software, TypeScript APIs, and production cloud systems.',
-    cardBg: 'bg-[#f0faf5] dark:bg-[#082419] border-emerald-100 dark:border-emerald-900',
-    iconColor: 'text-emerald-700 dark:text-emerald-300',
-    btnBg: 'bg-[#063a23] dark:bg-emerald-600',
-    iconType: 'code' as const,
-  },
-  {
-    id: 'prog-ai',
-    category: 'Data Science & AI',
-    title: 'Data Science & AI',
-    description: 'Learn neural networks, analytical SQL, and applied LLM engineering.',
-    cardBg: 'bg-[#fff7ee] dark:bg-[#1e150c] border-amber-100 dark:border-amber-900/50',
-    iconColor: 'text-amber-600 dark:text-amber-300',
-    btnBg: 'bg-[#ea580c]',
-    iconType: 'chart' as const,
-  },
-  {
-    id: 'prog-iot',
-    category: 'Electronics & IoT',
-    title: 'Electronics & IoT',
-    description: 'Explore microcontrollers, FreeRTOS firmware, PCB layout, and telemetry.',
-    cardBg: 'bg-[#f0f9f9] dark:bg-[#082022] border-cyan-100 dark:border-teal-900/60',
-    iconColor: 'text-teal-700 dark:text-teal-300',
-    btnBg: 'bg-teal-700',
-    iconType: 'chip' as const,
-  },
-  {
-    id: 'prog-stem',
-    category: 'Academic Foundation',
-    title: 'Academic Foundation',
-    description: 'Strengthen core calculus, linear algebra, and mechanics intuition.',
-    cardBg: 'bg-[#f2faf3] dark:bg-[#082419] border-emerald-100 dark:border-emerald-900',
-    iconColor: 'text-emerald-700 dark:text-emerald-300',
-    btnBg: 'bg-[#063a23] dark:bg-emerald-600',
-    iconType: 'cap' as const,
-  },
-  {
-    id: 'prog-career',
-    category: 'Skill & Career Dev',
-    title: 'Skill & Career Development',
-    description: 'Sharpen system design interviews, communication, and placement readiness.',
-    cardBg: 'bg-[#fef8f0] dark:bg-[#1e150c] border-amber-100 dark:border-amber-900/50',
-    iconColor: 'text-orange-600 dark:text-orange-300',
-    btnBg: 'bg-[#ea580c]',
-    iconType: 'career' as const,
-  },
+type CourseTab = 'All' | 'Math' | 'Languages' | 'Brain Games';
+
+const TICKER_ITEMS = [
+  'Abacus Mastery',
+  'Vedic Maths',
+  'Finger Math',
+  "Rubik's Cube & Pyraminx",
+  'US Curriculum Math',
+  'Jolly Phonics',
+  'Jolly Grammar',
+  'Handwriting',
+  'Tamil Phonics',
+  'Hindi Phonics & Basic Hindi',
+  'Pracharexam Preparation',
+  'Kids Summer Camp',
 ];
 
-export const HomePage: React.FC = () => {
-  const { openCounseling, settings } = useOutletContext<PublicOutletContext>();
-  const navigate = useNavigate();
+const FOCUS_ICONS = [Brain, BookOpen, Sparkles, GraduationCap];
 
-  const { data: coursesRes, isLoading } = useQuery({
-    queryKey: ['courses', 'featured'],
-    queryFn: () => api.get<PaginatedResponse<CourseDTO>>('/courses?limit=3&sort=popular'),
+export const HomePage: React.FC = () => {
+  const { openCounseling, settings, publicAnnouncements } =
+    useOutletContext<PublicOutletContext>();
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState<CourseTab>('All');
+  const [openFaqId, setOpenFaqId] = useState<string>('faq-ages');
+
+  const { data: coursesRes, isLoading: coursesLoading } = useQuery({
+    queryKey: ['courses', 'kids-home'],
+    queryFn: () =>
+      api.get<PaginatedResponse<CourseDTO>>('/courses?audience=students&limit=50'),
   });
 
-  const featuredCourses = coursesRes?.data ?? [];
-  const highlights = settings?.highlights ?? [
-    { label: 'Active Learners', value: '5,000+' },
-    { label: 'Expert Mentors', value: '50+' },
-    { label: 'Structured Courses', value: '100+' },
-    { label: 'Learner Satisfaction', value: '95%' },
-  ];
+  const kidsCourses = useMemo(() => coursesRes?.data ?? [], [coursesRes]);
 
-  const renderProgramIcon = (
-    iconType: 'code' | 'chart' | 'chip' | 'cap' | 'career',
-    iconColor: string
-  ) => {
-    switch (iconType) {
-      case 'code':
-        return <span className={`font-mono font-bold text-base ${iconColor}`}>&lt;/&gt;</span>;
-      case 'chart':
-        return <BarChart3 className={`w-5 h-5 ${iconColor}`} />;
-      case 'chip':
-        return <Cpu className={`w-5 h-5 ${iconColor}`} />;
-      case 'cap':
-        return <GraduationCap className={`w-5 h-5 ${iconColor}`} />;
-      case 'career':
-        return <UserCheck className={`w-5 h-5 ${iconColor}`} />;
-    }
-  };
+  const filteredCourses = useMemo(() => {
+    if (activeTab === 'All') return kidsCourses;
+    return kidsCourses.filter((c) => {
+      const meta = getCourseCatalogMeta(c.slug);
+      if (activeTab === 'Languages') return meta.group === 'Language';
+      return meta.group === activeTab;
+    });
+  }, [kidsCourses, activeTab]);
+
+  const announcementBannerText = settings?.nextCohortLabel?.trim() || '';
+  const visibleAnnouncements = publicAnnouncements ?? [];
+  const hasAnnouncements = Boolean(announcementBannerText) || visibleAnnouncements.length > 0;
 
   return (
     <div className="relative overflow-x-clip">
       <PageMeta
-        title="D2 Learning — Root Academy | Learn, Practice, Grow"
-        description="Build strong technical roots with D2 Learning Root Academy through structured courses, mentor-led programs, and hands-on engineering labs."
+        title="D2 Learning Root Academy — Abacus, Vedic Maths, Phonics & Brain Games"
+        description="Learn · Explore · Grow · Achieve with D2 Learning Root Academy. Online and offline Abacus, Vedic Maths, Finger Math, Rubik's Cube, Jolly Phonics, Tamil & Hindi classes for ages 6–15 and adult Teacher Training."
       />
 
-      {/* Hero Section */}
-      <section className="relative pt-8 pb-12 sm:pt-12">
-        <div
-          className="absolute -left-14 top-12 pointer-events-none opacity-40 select-none hidden md:block"
-          aria-hidden="true"
-        >
-          <div className="w-24 h-40 bg-emerald-400/25 leaf-shape rotate-45" />
-          <div className="w-16 h-28 bg-emerald-300/35 leaf-shape -rotate-12 -mt-10 ml-8" />
-        </div>
-
+      {/* 1. HERO SECTION */}
+      <section className="relative pt-8 pb-12 sm:pt-12 sm:pb-16 math-grid-bg border-b border-amber-200/80 dark:border-emerald-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 bg-emerald-50 dark:bg-emerald-950 text-[#0c462e] dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 px-3.5 py-1.5 rounded-full text-xs font-bold mb-5">
-                <GraduationCap
-                  className="w-4 h-4 text-emerald-700 dark:text-emerald-400"
-                  aria-hidden="true"
-                />
-                <span>Next-Gen Root Academy</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="inline-flex items-center gap-2 bg-[#FFF9E6] dark:bg-amber-950/60 text-[#9A6B00] dark:text-amber-300 border border-[#F8B91E] px-3.5 py-1.5 rounded-full text-xs font-extrabold">
+                <Calculator className="w-4 h-4 text-[#F26A21]" aria-hidden="true" />
+                <span>{ACADEMY_CONFIG.publicCopy.heroEyebrow}</span>
               </div>
 
-              <h1 className="font-display text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[56px] leading-[1.1] font-bold text-slate-900 dark:text-white tracking-tight mb-5">
-                Learn <span className="text-[#063a23] dark:text-emerald-400">·</span> Practice{' '}
-                <span className="text-[#063a23] dark:text-emerald-400">·</span>{' '}
-                <span className="text-[#c2410c] dark:text-orange-400">Grow</span>
-                <br />
-                with D2 Learning
+              <h1 className="font-display text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[54px] leading-[1.1] font-extrabold text-[#172347] dark:text-white tracking-tight">
+                Learn the easy way. <span className="text-[#F26A21]">Fear no math.</span>
               </h1>
 
-              <p className="text-slate-600 dark:text-emerald-100/80 text-sm sm:text-base leading-relaxed max-w-xl mb-7">
-                Build strong conceptual roots, gain practical engineering skills, and prepare
-                for a future-ready career with mentor-led cohorts and real-world labs.
+              <p className="text-sm sm:text-base text-slate-700 dark:text-emerald-100/85 leading-relaxed max-w-xl">
+                <strong className="text-[#172347] dark:text-[#F8B91E]">
+                  {ACADEMY_CONFIG.tagline}
+                </strong>{' '}
+                — joyful Abacus, Vedic Maths, Finger Math, Rubik&apos;s Cube, US Curriculum
+                Math, Jolly Phonics, Tamil, and Hindi classes taught in English &amp; Tamil.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 mb-7">
+              {/* Delivery Badges */}
+              <div className="flex flex-wrap gap-2">
+                {[
+                  'Online & Offline',
+                  'Group & One-on-One',
+                  'English & Tamil',
+                  'Ages 6–15',
+                  'Certificates Provided',
+                ].map((badge) => (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-800 text-xs font-bold text-[#172347] dark:text-emerald-100 shadow-2xs"
+                  >
+                    <Check
+                      className="w-3.5 h-3.5 text-[#5A9E3B] stroke-[3]"
+                      aria-hidden="true"
+                    />
+                    <span>{badge}</span>
+                  </span>
+                ))}
+              </div>
+
+              {/* Hero CTAs */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={buildAcademyWhatsAppLink(
+                    'Hello D2 Learning Root Academy! I would like to book a free demo class.'
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 bg-[#2E7D32] hover:bg-[#236327] text-white px-6 py-3 rounded-xl text-sm font-bold shadow-md transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <span>{ACADEMY_CONFIG.publicCopy.demoCtaLabel}</span>
+                </a>
                 <Link
                   to="/courses"
-                  className="inline-flex items-center justify-center gap-2 min-h-12 bg-[#063a23] hover:bg-emerald-900 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white px-7 py-3.5 rounded-xl text-sm font-bold shadow-md transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 bg-[#172347] hover:bg-[#223466] dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white px-6 py-3 rounded-xl text-sm font-bold shadow-md transition-colors"
                 >
-                  <span>Explore Courses</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>{ACADEMY_CONFIG.publicCopy.exploreCtaLabel}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-y-2 gap-x-5 text-xs sm:text-sm font-semibold text-slate-700 dark:text-emerald-200">
-                <span className="flex items-center gap-1.5">
-                  <Check className="w-4 h-4 text-[#ea580c] stroke-[3]" aria-hidden="true" />
-                  Expert Mentors
-                </span>
-                <span
-                  className="text-slate-300 dark:text-emerald-800 hidden sm:inline"
-                  aria-hidden="true"
-                >
-                  |
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Check className="w-4 h-4 text-[#ea580c] stroke-[3]" aria-hidden="true" />
-                  Hands-on Labs
-                </span>
-                <span
-                  className="text-slate-300 dark:text-emerald-800 hidden sm:inline"
-                  aria-hidden="true"
-                >
-                  |
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Check className="w-4 h-4 text-[#ea580c] stroke-[3]" aria-hidden="true" />
-                  Real Capstones
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 relative">
-              <div className="relative overflow-hidden rounded-3xl lg:rounded-l-[140px] lg:rounded-r-2xl border-4 lg:border-l-[6px] border-amber-400/90 shadow-2xl bg-white dark:bg-[#071e15] aspect-[16/9]">
-                <ResilientImage
-                  src="/media/hero_academy_workspace"
-                  alt="D2 Learning Root Academy Engineering Desk Workspace"
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="w-full h-full object-cover object-center"
+              <div className="pt-1">
+                <ChalkEquation
+                  equation="2 + 2 = 4 · 34 × 11 = 374"
+                  caption="Finger Math & Vedic Mental Speed"
                 />
               </div>
             </div>
-          </div>
 
-          {/* Key Stats Ribbon */}
-          <div className="mt-10 sm:mt-12 bg-[#063a23] text-white rounded-2xl lg:rounded-full py-5 px-5 sm:px-8 lg:px-10 shadow-xl border border-emerald-800">
-            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-4 lg:divide-x divide-emerald-800/80">
-              {highlights.slice(0, 4).map((item, idx) => {
-                const Icons = [Users, GraduationCap, BookOpenCheck, BarChart3];
-                const Icon = Icons[idx] ?? Users;
+            <div className="lg:col-span-6">
+              <HeroAbacusStage />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. COURSE TICKER MARQUEE */}
+      <section
+        aria-label="Course Highlights"
+        className="bg-[#172347] text-white py-3.5 border-b-4 border-[#F8B91E] overflow-hidden marquee-wrap"
+      >
+        <div className="marquee-track items-center gap-6">
+          {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
+            <span
+              key={`${item}-${idx}`}
+              className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold whitespace-nowrap text-slate-100"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#F8B91E]" aria-hidden="true" />
+              <span>{item}</span>
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. OUR COURSES (Grouped Tabs + Colored Cards) */}
+      <section className="py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <p className="text-xs font-extrabold uppercase tracking-widest text-[#F26A21]">
+                Courses for Kids (Ages 6–15)
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#172347] dark:text-white">
+                Explore Our Math, Language &amp; Brain Game Tracks
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-emerald-100/80 max-w-2xl">
+                Small group batches and 1-on-1 training in English &amp; Tamil — including
+                Finger Math workshops (₹500/month) and Rubik&apos;s Cube sessions.
+              </p>
+            </div>
+
+            <div
+              className="flex flex-wrap gap-2"
+              role="tablist"
+              aria-label="Course Categories"
+            >
+              {(['All', 'Math', 'Languages', 'Brain Games'] as CourseTab[]).map((tab) => {
+                const active = activeTab === tab;
                 return (
-                  <div
-                    key={item.label}
-                    className="flex items-center gap-3.5 lg:px-5 lg:first:pl-0"
+                  <button
+                    key={tab}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveTab(tab)}
+                    className={`min-h-11 px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+                      active
+                        ? 'bg-[#172347] text-[#F8B91E] shadow-xs'
+                        : 'bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 text-[#172347] dark:text-emerald-100 hover:border-[#F8B91E]'
+                    }`}
                   >
-                    <div className="w-11 h-11 rounded-full bg-emerald-800/70 flex items-center justify-center shrink-0 text-amber-300">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <div className="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-none tabular-nums">
-                        {item.value}
-                      </div>
-                      <div className="text-xs text-emerald-200/90 font-medium mt-1">
-                        {item.label}
-                      </div>
-                    </div>
-                  </div>
+                    {tab}
+                  </button>
                 );
               })}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Our Learning Programs 5-Column Grid */}
-      <section className="py-12 border-t border-slate-100 dark:border-emerald-900/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-7 h-1.5 bg-[#ea580c] rounded-full" aria-hidden="true" />
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-                Our Learning Programs
-              </h2>
-            </div>
-
-            <Link
-              to="/programs"
-              className="inline-flex items-center gap-1.5 min-h-11 md:min-h-0 text-sm font-bold text-[#063a23] dark:text-emerald-300 hover:text-[#c2410c] transition-colors"
-            >
-              <span>View All Programs</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
-            {PROGRAM_CARDS.map((prog) => (
-              <Link
-                key={prog.id}
-                to={`/courses?category=${encodeURIComponent(prog.category)}`}
-                className={`${prog.cardBg} rounded-2xl p-5 flex flex-col justify-between border shadow-xs hover:shadow-md transition-all group focus-visible:outline-2 focus-visible:outline-orange-500`}
-              >
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#051a11] flex items-center justify-center shadow-xs border border-white/80 dark:border-emerald-900 shrink-0">
-                      {renderProgramIcon(prog.iconType, prog.iconColor)}
-                    </div>
-                    <h3 className="font-bold text-slate-900 dark:text-white text-sm leading-snug">
-                      {prog.title}
-                    </h3>
-                  </div>
-                  <p className="text-sm text-slate-600 dark:text-emerald-100/75 leading-relaxed mb-5">
-                    {prog.description}
-                  </p>
-                </div>
-
-                <div className="flex justify-end">
-                  <span
-                    aria-hidden="true"
-                    className={`w-8 h-8 rounded-full ${prog.btnBg} text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5`}
-                  >
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Courses */}
-      <section className="py-12 border-t border-slate-100 dark:border-emerald-900/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4">
-            <div>
-              <p className="text-xs font-extrabold text-[#c2410c] dark:text-orange-300 uppercase tracking-widest mb-1.5">
-                Popular Cohorts
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-                Featured Practical Courses
-              </h2>
-            </div>
-            <Link
-              to="/courses"
-              className="inline-flex items-center gap-1.5 min-h-11 md:min-h-0 text-sm font-bold text-[#063a23] dark:text-emerald-300 hover:text-[#c2410c] transition-colors"
-            >
-              <span>Explore Full Catalog</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          {isLoading ? (
-            <CardGridSkeleton count={3} />
+          {coursesLoading ? (
+            <CardGridSkeleton count={6} />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featuredCourses.map((course) => (
-                <article
-                  key={course.id}
-                  className="bg-white dark:bg-[#071e15] rounded-2xl border border-slate-200/90 dark:border-emerald-900 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col group"
-                >
-                  <div className="relative h-44 w-full overflow-hidden bg-slate-100 dark:bg-emerald-950">
-                    <ResilientImage
-                      src={course.imageUrl}
-                      alt={course.title}
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-
-                  <div className="p-5 flex-1 flex flex-col">
-                    <div className="text-xs font-medium text-slate-500 dark:text-emerald-300/80 mb-1.5">
-                      <span>{course.category}</span>
-                      <span className="mx-1.5" aria-hidden="true">
-                        ·
-                      </span>
-                      <span>{course.level}</span>
-                      <span className="mx-1.5" aria-hidden="true">
-                        ·
-                      </span>
-                      <span>{course.durationLabel}</span>
-                    </div>
-
-                    <h3 className="font-extrabold text-slate-900 dark:text-white text-base group-hover:text-[#063a23] dark:group-hover:text-emerald-300 transition-colors leading-snug mb-2">
-                      <Link to={`/courses/${course.slug}`} className="hover:underline">
-                        {course.title}
-                      </Link>
-                    </h3>
-
-                    <p className="text-sm text-slate-600 dark:text-emerald-100/75 line-clamp-2 leading-relaxed mb-4">
-                      {course.description}
-                    </p>
-
-                    <div className="mt-auto pt-3 border-t border-slate-100 dark:border-emerald-900 flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-xs text-slate-700 dark:text-emerald-100">
-                        <span className="font-semibold">{course.instructorName}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="inline-flex items-center gap-1 font-bold text-amber-700 dark:text-amber-300 tabular-nums">
-                          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
-                          {course.rating}
-                        </span>
-                      </div>
-
-                      <Link
-                        to={`/courses/${course.slug}`}
-                        className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-9 px-3.5 py-2 rounded-lg bg-emerald-50 dark:bg-emerald-950 hover:bg-[#063a23] dark:hover:bg-emerald-600 text-[#063a23] dark:text-emerald-200 hover:text-white text-xs font-bold transition-colors"
-                      >
-                        <span>{formatInr(course.priceInr, course.isFree)}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
+              {filteredCourses.map((course) => (
+                <MathCourseCard key={course.id} course={course} />
               ))}
             </div>
           )}
         </div>
       </section>
 
+      <NumberLineDivider label="Number line divider before Math Playground" />
+
+      {/* 4. MATH PLAYGROUND */}
+      <MathPlayground />
+
+      {/* 5. WHY D2 / OUR LEARNING FOCUS */}
+      <section className="py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-[#5A9E3B]">
+              Our Learning Focus
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#172347] dark:text-white">
+              {ACADEMY_CONFIG.posterMottos[1]}
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-emerald-100/80">
+              Four core pillars woven into every math, phonics, handwriting, and brain-game
+              class.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {ACADEMY_CONFIG.learningFocus.map((item, idx) => {
+              const Icon = FOCUS_ICONS[idx] ?? Sparkles;
+              return (
+                <div
+                  key={item.id}
+                  className="rounded-3xl bg-white dark:bg-[#071e15] border-2 p-6 shadow-sm space-y-3"
+                  style={{ borderColor: item.accent }}
+                >
+                  <div
+                    className="w-12 h-12 rounded-2xl flex items-center justify-center text-[#172347]"
+                    style={{ backgroundColor: `${item.accent}28` }}
+                  >
+                    <Icon className="w-6 h-6" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[#172347] dark:text-white">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Delivery Highlights & Multilingual Script Preview */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-3xl bg-[#F1F4FA] dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 sm:p-8">
+            <div className="lg:col-span-6 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#172347] dark:text-amber-300">
+                <Globe className="w-4 h-4 text-[#3AA6F0]" aria-hidden="true" />
+                <span>Flexible Delivery · India &amp; Abroad (USA)</span>
+              </div>
+              <h3 className="font-display text-2xl font-bold text-[#172347] dark:text-white">
+                English &amp; Tamil Instruction · Online &amp; Offline
+              </h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm font-semibold text-slate-700 dark:text-emerald-100">
+                {ACADEMY_CONFIG.deliveryHighlights.map((hl) => (
+                  <li key={hl} className="flex items-center gap-2">
+                    <Award className="w-4 h-4 text-[#F26A21] shrink-0" aria-hidden="true" />
+                    <span>{hl}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="rounded-2xl bg-white dark:bg-[#082419] border border-[#6B33D6]/40 p-4 space-y-1.5">
+                <p className="text-[11px] font-extrabold text-[#6B33D6] dark:text-purple-300">
+                  {ACADEMY_CONFIG.multilingualSamples.tamilLabel}
+                </p>
+                <p
+                  lang="ta"
+                  className="text-sm font-bold text-[#172347] dark:text-white leading-relaxed"
+                >
+                  {ACADEMY_CONFIG.multilingualSamples.tamilSample}
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white dark:bg-[#082419] border border-[#F8B91E]/60 p-4 space-y-1.5">
+                <p className="text-[11px] font-extrabold text-[#B84307] dark:text-amber-300">
+                  {ACADEMY_CONFIG.multilingualSamples.hindiLabel}
+                </p>
+                <p
+                  lang="hi"
+                  className="text-sm font-bold text-[#172347] dark:text-white leading-relaxed"
+                >
+                  {ACADEMY_CONFIG.multilingualSamples.hindiSample}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. ADMIN-EDITABLE ANNOUNCEMENTS BANNER (hidden when empty) */}
+      {hasAnnouncements && (
+        <section aria-label="Academy Announcements" className="py-4">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8">
+            <div className="rounded-3xl bg-gradient-to-r from-[#FFF9E6] via-[#FFF3EC] to-[#EEF8FF] dark:from-[#082419] dark:to-[#071e15] border-2 border-[#F8B91E] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+              <div className="flex items-start gap-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-[#F8B91E] text-[#172347] flex items-center justify-center shrink-0">
+                  <Megaphone className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#B84307] dark:text-amber-300">
+                    Latest Academy Notice
+                  </p>
+                  {announcementBannerText && (
+                    <p className="font-display text-lg font-bold text-[#172347] dark:text-white">
+                      {announcementBannerText}
+                    </p>
+                  )}
+                  {visibleAnnouncements.slice(0, 2).map((ann) => (
+                    <p
+                      key={ann.id}
+                      className="text-xs sm:text-sm text-slate-700 dark:text-emerald-100/85"
+                    >
+                      <strong>{ann.title}:</strong> {ann.body}
+                    </p>
+                  ))}
+                </div>
+              </div>
+              <Link
+                to="/contact"
+                className="shrink-0 min-h-11 px-5 py-2.5 rounded-xl bg-[#172347] hover:bg-[#223466] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>Join Ongoing Session</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 7. TEACHER TRAINING TEASER */}
+      <section className="py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="rounded-3xl border-2 border-[#172347] dark:border-emerald-800 bg-white dark:bg-[#071e15] p-6 sm:p-10 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF3EC] dark:bg-orange-950/60 text-[#B84307] dark:text-orange-300 text-xs font-extrabold uppercase tracking-wider">
+                <Users className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>For Adults · Online &amp; Offline · Certificate Provided</span>
+              </span>
+
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#172347] dark:text-white">
+                {ACADEMY_CONFIG.teacherTraining.headline}
+              </h2>
+
+              <p className="text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed">
+                {ACADEMY_CONFIG.teacherTraining.subheadline}
+              </p>
+
+              <div className="space-y-2">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300">
+                  Who Can Join
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {ACADEMY_CONFIG.teacherTraining.whoCanJoin.map((role) => (
+                    <span
+                      key={role}
+                      className="px-3 py-1 rounded-full bg-[#F1F4FA] dark:bg-[#082419] text-[#172347] dark:text-emerald-100 text-xs font-bold"
+                    >
+                      {role}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  to="/teacher-training"
+                  className="min-h-11 px-5 py-2.5 rounded-xl bg-[#172347] hover:bg-[#223466] dark:bg-emerald-600 text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
+                >
+                  <span>Explore All 9 Programs</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <a
+                  href={buildAcademyWhatsAppLink(
+                    'Hello! I would like to enquire about Adult Teacher Training certification.'
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="min-h-11 px-5 py-2.5 rounded-xl bg-[#F26A21] hover:bg-[#d85814] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <span>Enquire</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {ACADEMY_CONFIG.teacherTraining.courses.map((title) => (
+                <div
+                  key={title}
+                  className="p-3 rounded-2xl bg-[#FFFDF7] dark:bg-[#082419] border border-slate-200 dark:border-emerald-900 flex items-center gap-2 text-xs font-bold text-[#172347] dark:text-emerald-100"
+                >
+                  <Check className="w-4 h-4 text-[#5A9E3B] shrink-0" aria-hidden="true" />
+                  <span>{title}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. FROM OUR INSTAGRAM / CURATED POSTERS */}
+      <section className="py-14 sm:py-16 bg-[#FFF9E6]/60 dark:bg-[#051810] border-y border-amber-200/70 dark:border-emerald-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <p className="text-xs font-extrabold uppercase tracking-widest text-[#F26A21]">
+                From Our Posters &amp; Instagram
+              </p>
+              <h2 className="font-display text-3xl font-bold text-[#172347] dark:text-white">
+                {ACADEMY_CONFIG.names.instagramDisplay}
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-emerald-100/80">
+                Poster highlights and batch updates shared at{' '}
+                <strong>{ACADEMY_CONFIG.contact.instagramHandle}</strong>.
+              </p>
+            </div>
+            <a
+              href={ACADEMY_CONFIG.contact.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="min-h-11 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F26A21] to-[#6B33D6] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-opacity"
+            >
+              <Instagram className="w-4 h-4" aria-hidden="true" />
+              <span>Follow {ACADEMY_CONFIG.contact.instagramHandle}</span>
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {GALLERY_POSTERS.map((poster) => (
+              <a
+                key={poster.id}
+                href={poster.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="group rounded-3xl bg-white dark:bg-[#071e15] border-2 p-4 space-y-3 shadow-xs hover:shadow-lg transition-all"
+                style={{ borderColor: poster.accentHex }}
+              >
+                {poster.imageUrl ? (
+                  <img
+                    src={poster.imageUrl}
+                    alt={poster.title}
+                    loading="lazy"
+                    className="w-full h-44 object-cover rounded-2xl"
+                  />
+                ) : (
+                  <CourseVisualSvg
+                    kind={poster.visual}
+                    accentHex={poster.accentHex}
+                    className="rounded-2xl"
+                  />
+                )}
+                <div className="space-y-1 px-1">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300">
+                    {poster.tag}
+                  </span>
+                  <h3 className="font-display text-base font-bold text-[#172347] dark:text-white group-hover:underline">
+                    {poster.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-emerald-100/80 leading-relaxed">
+                    {poster.caption}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. TESTIMONIALS (Hidden until real owner-supplied entries exist) */}
+      {ACADEMY_CONFIG.testimonials.length > 0 && (
+        <section className="py-14 sm:py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
+            <h2 className="font-display text-3xl font-bold text-[#172347] dark:text-white text-center">
+              Parent &amp; Educator Feedback
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {ACADEMY_CONFIG.testimonials.map((t) => (
+                <blockquote
+                  key={t.id}
+                  className="rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 space-y-3 shadow-xs"
+                >
+                  <p className="text-sm text-slate-700 dark:text-emerald-100 leading-relaxed">
+                    &ldquo;{t.quote}&rdquo;
+                  </p>
+                  <footer className="text-xs font-bold text-[#172347] dark:text-amber-300">
+                    {t.author} · {t.role}
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 10. FAQ SECTION */}
+      <section className="py-14 sm:py-16">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-8">
+          <div className="text-center space-y-2">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-[#3AA6F0]">
+              Parents &amp; Educators FAQ
+            </p>
+            <h2 className="font-display text-3xl font-bold text-[#172347] dark:text-white">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            {ACADEMY_CONFIG.faqs.map((faq) => {
+              const isOpen = openFaqId === faq.id;
+              return (
+                <div
+                  key={faq.id}
+                  className="rounded-2xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 overflow-hidden shadow-2xs"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
+                    className="w-full px-5 py-4 min-h-12 flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base text-[#172347] dark:text-white hover:bg-amber-50/40 dark:hover:bg-emerald-950/40 transition-colors"
+                  >
+                    <span>{faq.question}</span>
+                    {isOpen ? (
+                      <Minus className="w-4 h-4 text-[#F26A21] shrink-0" aria-hidden="true" />
+                    ) : (
+                      <Plus
+                        className="w-4 h-4 text-[#172347] dark:text-amber-300 shrink-0"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed border-t border-slate-100 dark:border-emerald-900 pt-3">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. CTA BAND */}
       <AdvisoryBanner
         onScheduleCall={() => openCounseling()}
-        onSecondaryAction={() => navigate('/programs')}
-        secondaryLabel="Compare Programs"
+        onSecondaryAction={() => navigate('/contact')}
       />
     </div>
   );

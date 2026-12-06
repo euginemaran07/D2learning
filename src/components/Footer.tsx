@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, Phone } from 'lucide-react';
-import { CONTENT_CONFIG } from '../config/content';
+import { ExternalLink, Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ACADEMY_CONFIG, buildAcademyWhatsAppLink } from '../config/academy';
 import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
@@ -11,31 +11,46 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({
-  campusAddress = CONTENT_CONFIG.campusAddress,
-  supportPhone = CONTENT_CONFIG.supportPhone,
-  supportEmail = CONTENT_CONFIG.supportEmail,
+  campusAddress = ACADEMY_CONFIG.contact.addressPlaceholder,
+  supportPhone = ACADEMY_CONFIG.contact.phoneDisplay,
 }) => {
+  const whatsappUrl = buildAcademyWhatsAppLink();
+
   return (
-    <footer className="relative z-10 bg-[#063a23] dark:bg-[#04120c] text-emerald-100/90 border-t-4 border-amber-400 rounded-t-[2rem] sm:rounded-t-[2.75rem] pt-12 sm:pt-14 pb-8 pb-[max(2rem,env(safe-area-inset-bottom))] mt-auto">
+    <footer className="relative z-10 bg-[#172347] dark:bg-[#04120c] text-slate-200 border-t-4 border-[#F8B91E] rounded-t-[2rem] sm:rounded-t-[2.75rem] pt-12 sm:pt-14 pb-8 pb-[max(2rem,env(safe-area-inset-bottom))] mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-emerald-800/60">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-white/15">
           <div className="space-y-4">
             <BrandLogo variant="dark" to="/" />
-            <p className="text-sm text-emerald-100/80 leading-relaxed">
-              Structured engineering foundations, live mentor classrooms, interactive
-              assignments, and parent progress tracking built for serious learners.
+            <p className="text-sm text-slate-200/90 leading-relaxed">
+              {ACADEMY_CONFIG.posterMottos[0]}. Online &amp; offline classes in English and
+              Tamil for ages 6–15, plus adult Teacher Training.
             </p>
-            <p className="text-xs text-amber-300 font-semibold">
-              Rooted in clarity · Live online cohorts &amp; 1-on-1 tracks
+            <p className="text-xs text-[#F8B91E] font-bold tracking-wide">
+              {ACADEMY_CONFIG.tagline}
+            </p>
+            <p className="text-[11px] text-slate-300/80">
+              Also known on Instagram as {ACADEMY_CONFIG.names.instagramDisplay} ·{' '}
+              {ACADEMY_CONFIG.names.legacyPoster}
             </p>
           </div>
 
           <div>
-            <h3 className="text-sm font-bold text-amber-300 mb-4">Quick Links</h3>
-            <ul className="space-y-2.5 text-sm text-emerald-100/80">
+            <h3 className="text-sm font-bold text-[#F8B91E] mb-4">Quick Links</h3>
+            <ul className="space-y-2.5 text-sm text-slate-200/85">
               <li>
                 <Link to="/" className="hover:text-white transition-colors">
                   Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/courses" className="hover:text-white transition-colors">
+                  Courses for Kids
+                </Link>
+              </li>
+              <li>
+                <Link to="/teacher-training" className="hover:text-white transition-colors">
+                  Teacher Training (Adults)
                 </Link>
               </li>
               <li>
@@ -44,16 +59,13 @@ export const Footer: React.FC<FooterProps> = ({
                 </Link>
               </li>
               <li>
-                <Link to="/courses/students" className="hover:text-white transition-colors">
-                  {CONTENT_CONFIG.audienceStudentsLabel}
+                <Link to="/about" className="hover:text-white transition-colors">
+                  About Us
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/courses/professionals"
-                  className="hover:text-white transition-colors"
-                >
-                  {CONTENT_CONFIG.audienceProfessionalsLabel}
+                <Link to="/contact" className="hover:text-white transition-colors">
+                  Contact &amp; Free Demo
                 </Link>
               </li>
               <li>
@@ -65,95 +77,133 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div>
-            <h3 className="text-sm font-bold text-emerald-300 mb-4">Our Courses</h3>
+            <h3 className="text-sm font-bold text-[#3AA6F0] mb-4">Our Courses</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
-                  to="/courses/students"
-                  className="font-bold text-amber-300 hover:underline"
+                  to="/courses/abacus-kids"
+                  className="font-bold text-[#F8B91E] hover:underline"
                 >
-                  Full-Stack Engineering Mastery
+                  Abacus &amp; Vedic Maths
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/courses/professionals"
-                  className="font-bold text-orange-400 hover:underline"
+                  to="/courses/finger-math-kids"
+                  className="font-bold text-[#3AA6F0] hover:underline"
                 >
-                  Applied AI &amp; ML Systems
+                  Finger Math Workshop
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/courses/students"
-                  className="font-bold text-amber-400 hover:underline"
+                  to="/courses/rubiks-cube-kids"
+                  className="font-bold text-purple-300 hover:underline"
                 >
-                  Core STEM &amp; Algorithms
+                  Rubik&apos;s Cube &amp; Pyraminx
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/courses/students"
-                  className="text-emerald-100/80 hover:text-white transition-colors"
+                  to="/courses/jolly-phonics-kids"
+                  className="text-slate-200/85 hover:text-white transition-colors"
                 >
-                  Embedded Systems &amp; IoT Labs
+                  Jolly Phonics &amp; Grammar
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/courses/professionals"
-                  className="text-emerald-100/80 hover:text-white transition-colors"
+                  to="/courses/tamil-phonics-kids"
+                  className="text-slate-200/85 hover:text-white transition-colors"
                 >
-                  Career Readiness &amp; System Design
+                  Tamil, Hindi &amp; Pracharexam
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/courses/us-curriculum-math"
+                  className="text-slate-200/85 hover:text-white transition-colors"
+                >
+                  US Curriculum Math (Online)
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-sm font-bold text-orange-400 mb-4">Contact Us</h3>
-            <ul className="space-y-3 text-sm text-emerald-100/80">
+            <h3 className="text-sm font-bold text-[#F26A21] mb-4">Contact &amp; Social</h3>
+            <ul className="space-y-3 text-sm text-slate-200/90">
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-orange-400 shrink-0" aria-hidden="true" />
+                <MessageCircle
+                  className="w-4 h-4 text-[#5A9E3B] shrink-0"
+                  aria-hidden="true"
+                />
                 <a
-                  href={`mailto:${supportEmail}`}
-                  className="hover:text-white transition-colors break-all"
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-white font-bold transition-colors"
                 >
-                  {supportEmail}
+                  WhatsApp: {ACADEMY_CONFIG.contact.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
+                <Phone className="w-4 h-4 text-[#F8B91E] shrink-0" aria-hidden="true" />
                 <a
-                  href={`tel:${supportPhone.replace(/\s+/g, '')}`}
+                  href={ACADEMY_CONFIG.contact.phoneHref}
                   className="hover:text-white transition-colors tabular-nums"
                 >
-                  {supportPhone}
+                  Call: {supportPhone}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Instagram className="w-4 h-4 text-[#F26A21] shrink-0" aria-hidden="true" />
+                <a
+                  href={ACADEMY_CONFIG.contact.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-white inline-flex items-center gap-1 transition-colors"
+                >
+                  <span>{ACADEMY_CONFIG.contact.instagramHandle}</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin
-                  className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5"
+                  className="w-4 h-4 text-[#3AA6F0] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
-                <span className="text-xs leading-relaxed text-emerald-100/80">
-                  {campusAddress}
-                </span>
+                <span className="text-xs leading-relaxed text-slate-300">{campusAddress}</span>
+              </li>
+              <li className="text-xs text-slate-300/80">
+                Facebook:{' '}
+                {ACADEMY_CONFIG.contact.facebookUrl ? (
+                  <a
+                    href={ACADEMY_CONFIG.contact.facebookUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline hover:text-white"
+                  >
+                    D2 Learning Facebook
+                  </a>
+                ) : (
+                  <span>Page link to be added by owner</span>
+                )}
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-200/70">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300/80">
           <p>
-            © {new Date().getFullYear()} {CONTENT_CONFIG.brandName}. All rights reserved.
+            © {new Date().getFullYear()} {ACADEMY_CONFIG.names.primary}. All rights reserved.
           </p>
           <div className="flex items-center gap-5">
             <Link to="/about" className="hover:text-white transition-colors">
-              Privacy Policy
+              About &amp; Policies
             </Link>
             <Link to="/contact" className="hover:text-white transition-colors">
-              Terms of Service
+              Book Free Demo
             </Link>
           </div>
         </div>
