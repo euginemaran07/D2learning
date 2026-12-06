@@ -88,7 +88,7 @@ test.describe('D2 Learning Root Academy — Reference Platform E2E', () => {
       .click();
 
     // Verify class appears in Today's Live Classrooms on Teacher Overview
-    await expect(page.getByText('E2E Live React Walkthrough')).toBeVisible();
+    await expect(page.getByText('E2E Live React Walkthrough').first()).toBeVisible();
 
     // Teacher clicks "Send" on seeded worksheet and assigns to Rohan Mehta (if not already)
     await page
