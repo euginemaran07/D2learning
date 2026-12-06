@@ -132,41 +132,41 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7] dark:bg-[#04140d]">
+    <div className="min-h-screen bg-transparent">
       <PageMeta
         title={`Contact & Book a Free Demo | ${ACADEMY_CONFIG.names.primary}`}
         description="Call or WhatsApp 94860 92626 or book a free trial class for Abacus, Vedic Maths, Finger Math, Rubik's Cube, Phonics, and Teacher Training."
       />
 
-      <section className="math-grid-bg pt-8 pb-12 border-b border-amber-200/70 dark:border-emerald-900">
+      <section className="math-grid-bg pt-8 pb-12 border-b border-[var(--border-subtle)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center space-x-2 text-xs font-semibold text-slate-500 dark:text-emerald-300 mb-6"
+            className="flex items-center space-x-2 text-xs font-semibold text-[var(--text-muted)] mb-6"
           >
             <Link
               to="/"
-              className="hover:text-[#172347] inline-flex items-center gap-1.5 min-h-11 sm:min-h-0"
+              className="hover:text-[var(--text-primary)] inline-flex items-center gap-1.5 min-h-11 sm:min-h-0"
             >
               <Home className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Home</span>
             </Link>
             <span>/</span>
-            <span className="text-[#F26A21] dark:text-amber-300 font-bold">
+            <span className="text-[var(--accent-secondary)] font-bold">
               Contact &amp; Demo
             </span>
           </nav>
 
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <p className="text-xs font-extrabold tracking-wider uppercase text-[#2E7D32] dark:text-emerald-300">
+            <p className="text-xs font-extrabold tracking-wider uppercase text-[var(--accent-secondary)]">
               {ACADEMY_CONFIG.tagline}
             </p>
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#172347] dark:text-white tracking-tight">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[var(--text-primary)] tracking-tight">
               Book a Free Demo or Reach Us Directly
             </h1>
-            <p className="text-base text-slate-700 dark:text-emerald-100/85 leading-relaxed">
+            <p className="text-base text-[var(--text-body)] leading-relaxed">
               Call or WhatsApp{' '}
-              <strong className="text-[#172347] dark:text-amber-300">
+              <strong className="text-[var(--text-primary)]">
                 {ACADEMY_CONFIG.contact.phoneDisplay}
               </strong>{' '}
               for batch timings, online slots (India &amp; USA), and course fees.
@@ -177,25 +177,25 @@ export const ContactPage: React.FC = () => {
 
       <section className="py-12 sm:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-7 bg-white dark:bg-[#071e15] rounded-3xl p-6 sm:p-10 border-2 border-slate-200 dark:border-emerald-900 shadow-sm">
-            <div className="border-b border-slate-100 dark:border-emerald-900 pb-5 mb-7">
-              <h2 className="font-display text-2xl font-extrabold text-[#172347] dark:text-white">
+          <div className="lg:col-span-7 bg-[var(--surface-card)] rounded-3xl p-6 sm:p-10 border-2 border-[var(--border-subtle)] shadow-[var(--shadow-card)]">
+            <div className="border-b border-[var(--border-subtle)] pb-5 mb-7">
+              <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
                 Book a Free Demo Class
               </h2>
-              <p className="text-sm text-slate-500 dark:text-emerald-200/75 mt-1">
+              <p className="text-sm text-[var(--text-muted)] mt-1">
                 Tell us your child&apos;s age (or adult training interest) and preferred time.
               </p>
             </div>
 
             {submittedSummary ? (
-              <div className="py-8 px-4 text-center space-y-4 bg-[#EFF9EC] dark:bg-emerald-950/60 rounded-2xl border-2 border-[#5A9E3B]">
-                <div className="w-12 h-12 rounded-full bg-[#2E7D32] text-white flex items-center justify-center mx-auto">
+              <div className="py-8 px-4 text-center space-y-4 bg-[var(--surface-tint)] rounded-2xl border-2 border-[var(--border-strong)]">
+                <div className="w-12 h-12 rounded-full bg-[var(--accent-primary)] text-white flex items-center justify-center mx-auto">
                   <Check className="w-6 h-6" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-xl font-extrabold text-[#172347] dark:text-white">
+                <h3 className="font-display text-xl font-extrabold text-[var(--text-primary)]">
                   Thank you, {submittedSummary.parentName}!
                 </h3>
-                <p className="text-sm text-slate-700 dark:text-emerald-100/85 max-w-md mx-auto">
+                <p className="text-sm text-[var(--text-body)] max-w-md mx-auto">
                   Your demo request for <strong>{submittedSummary.course}</strong> (
                   {submittedSummary.slot}) has been received. We will contact you shortly!
                 </p>
@@ -209,7 +209,7 @@ export const ContactPage: React.FC = () => {
                     )}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2E7D32] text-white text-xs font-extrabold"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white text-xs font-extrabold"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>Message on WhatsApp Now</span>
@@ -221,7 +221,7 @@ export const ContactPage: React.FC = () => {
                 {formError && (
                   <div
                     role="alert"
-                    className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-xs font-bold text-rose-800 dark:text-rose-200"
+                    className="p-3.5 rounded-xl bg-[var(--danger-bg)] border border-[var(--danger-border)] text-xs font-bold text-[var(--danger-text)]"
                   >
                     {formError}
                   </div>
@@ -328,15 +328,15 @@ export const ContactPage: React.FC = () => {
                 <Button
                   type="submit"
                   loading={submitting}
-                  className="w-full bg-[#F26A21] hover:bg-[#d85813] text-white font-extrabold rounded-2xl py-3.5"
+                  className="w-full font-extrabold rounded-2xl py-3.5"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
                   <span>Request Free Demo Class</span>
                 </Button>
 
-                <p className="text-xs text-slate-500 dark:text-emerald-300/70 flex items-center justify-center gap-1.5">
+                <p className="text-xs text-[var(--text-muted)] flex items-center justify-center gap-1.5">
                   <Lock
-                    className="w-3.5 h-3.5 text-[#2E7D32] dark:text-emerald-400"
+                    className="w-3.5 h-3.5 text-[var(--accent-secondary)]"
                     aria-hidden="true"
                   />
                   <span>We only use your number to coordinate your trial class.</span>
@@ -346,22 +346,22 @@ export const ContactPage: React.FC = () => {
           </div>
 
           <aside className="lg:col-span-5 space-y-5">
-            <div className="bg-[#FFF9E6] dark:bg-[#071e15] rounded-3xl p-6 border-2 border-[#F8B91E] shadow-xs space-y-4">
+            <div className="bg-[var(--surface-tint)] rounded-3xl p-6 border-2 border-[var(--border-strong)] shadow-[var(--shadow-card)] space-y-4">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#2E7D32] text-white flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-[var(--accent-primary)] text-white flex items-center justify-center shrink-0">
                   <MessageCircle className="w-6 h-6" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#9A6B00] dark:text-amber-300">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-secondary)]">
                     WhatsApp &amp; Direct Call
                   </div>
                   <a
                     href={ACADEMY_CONFIG.contact.phoneHref}
-                    className="text-2xl font-extrabold text-[#172347] dark:text-white mt-0.5 block tabular-nums hover:underline"
+                    className="text-2xl font-extrabold text-[var(--text-primary)] mt-0.5 block tabular-nums hover:underline"
                   >
                     +91 {ACADEMY_CONFIG.contact.phoneDisplay}
                   </a>
-                  <p className="text-xs text-slate-600 dark:text-emerald-200/80 mt-1">
+                  <p className="text-xs text-[var(--text-muted)] mt-1">
                     Fastest way to check current batch timings, fees &amp; demo slots.
                   </p>
                 </div>
@@ -372,14 +372,14 @@ export const ContactPage: React.FC = () => {
                   href={buildAcademyWhatsAppLink()}
                   target="_blank"
                   rel="noreferrer"
-                  className="min-h-11 px-4 py-2.5 rounded-2xl bg-[#2E7D32] hover:bg-[#236327] text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
+                  className="min-h-11 px-4 py-2.5 rounded-2xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>Chat on WhatsApp</span>
                 </a>
                 <a
                   href={ACADEMY_CONFIG.contact.phoneHref}
-                  className="min-h-11 px-4 py-2.5 rounded-2xl bg-[#172347] hover:bg-[#223466] text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
+                  className="min-h-11 px-4 py-2.5 rounded-2xl bg-[var(--surface-card)] hover:bg-[var(--surface-tint-hover)] text-[var(--text-primary)] border border-[var(--border-default)] text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
                 >
                   <Phone className="w-4 h-4" aria-hidden="true" />
                   <span>Call Now</span>
@@ -387,24 +387,24 @@ export const ContactPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#071e15] rounded-3xl p-6 border-2 border-slate-200 dark:border-emerald-900 shadow-xs space-y-3">
+            <div className="bg-[var(--surface-card)] rounded-3xl p-6 border-2 border-[var(--border-subtle)] shadow-[var(--shadow-card)] space-y-3">
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-2xl bg-pink-50 dark:bg-pink-950/60 border border-pink-200 dark:border-pink-800 flex items-center justify-center text-pink-600 shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-default)] flex items-center justify-center text-[var(--accent-primary)] shrink-0">
                   <Instagram className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
                     Social Updates &amp; Posters
                   </div>
                   <a
                     href={ACADEMY_CONFIG.contact.instagramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sm font-extrabold text-[#172347] dark:text-white hover:underline block mt-0.5"
+                    className="text-sm font-extrabold text-[var(--text-primary)] hover:underline block mt-0.5"
                   >
                     {ACADEMY_CONFIG.contact.instagramHandle}
                   </a>
-                  <p className="text-xs text-slate-500 dark:text-emerald-200/75 mt-1">
+                  <p className="text-xs text-[var(--text-muted)] mt-1">
                     {ACADEMY_CONFIG.contact.facebookUrl
                       ? 'Also on Facebook'
                       : 'Facebook page link placeholder — ask us on WhatsApp for updates.'}
@@ -413,20 +413,20 @@ export const ContactPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#071e15] rounded-3xl p-6 border-2 border-slate-200 dark:border-emerald-900 shadow-xs space-y-3">
+            <div className="bg-[var(--surface-card)] rounded-3xl p-6 border-2 border-[var(--border-subtle)] shadow-[var(--shadow-card)] space-y-3">
               <div className="flex items-start gap-3">
                 <MapPin
-                  className="w-5 h-5 text-[#F26A21] shrink-0 mt-0.5"
+                  className="w-5 h-5 text-[var(--accent-secondary)] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <div className="space-y-1.5">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300 block">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)] block">
                     Offline Centre Address &amp; Map (Placeholder)
                   </span>
-                  <p className="text-sm text-slate-700 dark:text-emerald-100/85 leading-relaxed">
+                  <p className="text-sm text-[var(--text-body)] leading-relaxed">
                     {ACADEMY_CONFIG.contact.addressPlaceholder}
                   </p>
-                  <div className="p-3 rounded-xl bg-slate-100 dark:bg-emerald-950/60 border border-dashed border-slate-300 dark:border-emerald-800 text-xs text-slate-500 dark:text-emerald-200/75">
+                  <div className="p-3 rounded-xl bg-[var(--surface-subtle)] border border-dashed border-[var(--border-default)] text-xs text-[var(--text-muted)]">
                     TODO: Owner to add street address &amp; Google Maps embed link in{' '}
                     <code>src/config/academy.ts</code>.
                   </div>
@@ -439,11 +439,11 @@ export const ContactPage: React.FC = () => {
 
       <section
         id="faq-section"
-        className="py-14 bg-white dark:bg-[#051a11] border-t border-slate-200/80 dark:border-emerald-900"
+        className="py-14 bg-[var(--surface-subtle)] border-t border-[var(--border-subtle)]"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-8">
           <div className="text-center mb-8">
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#172347] dark:text-white">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
               Frequently Asked Questions
             </h2>
           </div>
@@ -454,16 +454,16 @@ export const ContactPage: React.FC = () => {
               return (
                 <div
                   key={faq.id}
-                  className="bg-[#FFFDF7] dark:bg-[#071e15] rounded-2xl border border-slate-200 dark:border-emerald-900 overflow-hidden"
+                  className="bg-[var(--surface-card)] rounded-2xl border border-[var(--border-subtle)] overflow-hidden shadow-[var(--shadow-card)]"
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggleFaq(faq.id)}
-                    className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 font-bold text-[#172347] dark:text-white text-sm sm:text-base"
+                    className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 font-bold text-[var(--text-primary)] text-sm sm:text-base"
                   >
                     <span>{faq.question}</span>
-                    <span className="w-7 h-7 rounded-full bg-white dark:bg-emerald-950 border border-slate-200 dark:border-emerald-800 flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-full bg-[var(--surface-tint)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
                       {isOpen ? (
                         <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                       ) : (
@@ -472,7 +472,7 @@ export const ContactPage: React.FC = () => {
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-5 text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed border-t border-slate-200/70 dark:border-emerald-900 pt-3">
+                    <div className="px-6 pb-5 text-sm text-[var(--text-muted)] leading-relaxed border-t border-[var(--border-subtle)] pt-3">
                       {faq.answer}
                     </div>
                   )}

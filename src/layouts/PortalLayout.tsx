@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Bell, LogOut, Menu, Moon, Sun } from 'lucide-react';
+import { ArrowLeft, Bell, LogOut, Menu } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useAuth } from '../app/AuthContext';
-import { useTheme } from '../app/ThemeContext';
 import { Avatar } from '../components/ui/Avatar';
 import { Badge } from '../components/ui/Badge';
 import { Drawer } from '../components/ui/Drawer';
@@ -40,7 +39,6 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
@@ -52,10 +50,10 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
 
   const renderSidebarContent = (onItemChosen?: () => void) => (
     <div className="flex flex-col h-full">
-      <div className="p-5 border-b border-slate-100 dark:border-emerald-900/70">
+      <div className="p-5 border-b border-[var(--border-subtle)]">
         <BrandLogo to="/" />
         <div className="mt-4 flex items-center justify-between">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-secondary)]">
             {portalTitle}
           </span>
           <Badge tone="emerald">{portalRoleLabel}</Badge>
@@ -79,8 +77,8 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
               }}
               className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
                 active
-                  ? 'bg-[#063a23] text-white dark:bg-emerald-600 shadow-xs'
-                  : 'text-slate-700 dark:text-emerald-100 hover:bg-emerald-50 dark:hover:bg-emerald-900/40'
+                  ? 'bg-[var(--accent-primary)] text-white shadow-[var(--shadow-card)]'
+                  : 'text-[var(--text-body)] hover:bg-[var(--surface-tint)] hover:text-[var(--text-primary)]'
               }`}
             >
               <span className="flex items-center gap-2.5">
@@ -92,7 +90,7 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
                   className={`px-2 py-0.5 rounded-full text-[11px] tabular-nums ${
                     active
                       ? 'bg-white/20 text-white'
-                      : 'bg-orange-100 text-orange-900 dark:bg-orange-950 dark:text-orange-200'
+                      : 'bg-[var(--surface-tint)] text-[var(--accent-primary)] border border-[var(--border-default)]'
                   }`}
                 >
                   {item.badgeCount}
@@ -103,10 +101,10 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
         })}
       </nav>
 
-      <div className="p-4 border-t border-slate-100 dark:border-emerald-900/70 space-y-2">
+      <div className="p-4 border-t border-[var(--border-subtle)] space-y-2">
         <Link
           to="/"
-          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-emerald-200 hover:bg-slate-100 dark:hover:bg-emerald-900/40"
+          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[var(--text-muted)] hover:bg-[var(--surface-tint)] hover:text-[var(--text-primary)]"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Public Site</span>
@@ -114,7 +112,7 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-red-700 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/50"
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[var(--danger-text)] hover:bg-[var(--danger-bg)]"
         >
           <LogOut className="w-3.5 h-3.5" />
           <span>Sign Out</span>
@@ -124,9 +122,9 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
   );
 
   return (
-    <div className="min-h-screen flex bg-[#f6faf7] dark:bg-[#04140d] text-slate-900 dark:text-emerald-50">
+    <div className="min-h-screen flex bg-transparent text-[var(--text-primary)]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-68 shrink-0 bg-white dark:bg-[#051a11] border-r border-slate-200 dark:border-emerald-900/70 sticky top-0 h-screen">
+      <aside className="hidden lg:block w-68 shrink-0 bg-[var(--surface-header)] backdrop-blur-md border-r border-[var(--border-subtle)] sticky top-0 h-screen">
         {renderSidebarContent()}
       </aside>
 
@@ -141,13 +139,13 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
 
       {/* Main Content Shell */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 h-16 bg-white/95 dark:bg-[#051a11]/95 backdrop-blur-md border-b border-slate-200 dark:border-emerald-900/70 px-4 sm:px-8 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-16 bg-[var(--surface-header)] backdrop-blur-md border-b border-[var(--border-subtle)] px-4 sm:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open portal navigation"
-              className="lg:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-emerald-800 flex items-center justify-center"
+              className="lg:hidden w-9 h-9 rounded-xl border border-[var(--border-default)] flex items-center justify-center text-[var(--text-primary)]"
             >
               <Menu className="w-4 h-4" />
             </button>
@@ -155,48 +153,34 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
               aria-label="Breadcrumb"
               className="flex items-center gap-2 text-xs font-semibold truncate"
             >
-              <NavLink to="/" className="text-slate-500 dark:text-emerald-300 hover:underline">
+              <NavLink to="/" className="text-[var(--text-muted)] hover:underline">
                 Academy
               </NavLink>
-              <span className="text-slate-400">/</span>
-              <span className="text-[#063a23] dark:text-emerald-100 font-extrabold truncate">
+              <span className="text-[var(--text-muted)]">/</span>
+              <span className="text-[var(--text-primary)] font-extrabold truncate">
                 {breadcrumb}
               </span>
             </nav>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="w-9 h-9 rounded-full hover:bg-slate-100 dark:hover:bg-emerald-900/50 flex items-center justify-center text-slate-600 dark:text-emerald-200"
-            >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-
             <div className="relative">
-              <Bell
-                className="w-4 h-4 text-slate-600 dark:text-emerald-200"
-                aria-hidden="true"
-              />
+              <Bell className="w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true" />
               {unreadNotifications > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#ea580c] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[var(--accent-secondary)] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
                   {unreadNotifications}
                 </span>
               )}
             </div>
 
             {user && (
-              <div className="flex items-center gap-2.5 pl-2 border-l border-slate-200 dark:border-emerald-800">
+              <div className="flex items-center gap-2.5 pl-2 border-l border-[var(--border-subtle)]">
                 <Avatar initials={user.avatarInitials} size="sm" />
                 <div className="hidden sm:block text-left">
-                  <p className="text-xs font-bold text-slate-900 dark:text-white leading-none">
+                  <p className="text-xs font-bold text-[var(--text-primary)] leading-none">
                     {user.name}
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-emerald-300/80 mt-0.5">
-                    {user.email}
-                  </p>
+                  <p className="text-[11px] text-[var(--text-muted)] mt-0.5">{user.email}</p>
                 </div>
               </div>
             )}

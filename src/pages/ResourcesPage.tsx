@@ -96,41 +96,41 @@ export const ResourcesPage: React.FC = () => {
         description="Download verified study guides, PyTorch notebooks, ESP32 hardware handbooks, and system design playbooks."
       />
 
-      <section className="bg-gradient-to-b from-[#F2FBF7] to-white dark:from-[#071e15] dark:to-[#04140d] pt-10 pb-12 border-b border-emerald-100/70 dark:border-emerald-900">
+      <section className="bg-[var(--surface-tint)] pt-10 pb-12 border-b border-[var(--border-subtle)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-emerald-300 mb-6"
+            className="flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)] mb-6"
           >
             <Link
               to="/"
-              className="hover:text-emerald-700 inline-flex items-center gap-1.5 min-h-11 sm:min-h-0"
+              className="hover:text-[var(--text-primary)] inline-flex items-center gap-1.5 min-h-11 sm:min-h-0"
             >
               <Home className="w-3.5 h-3.5" />
               <span>Home</span>
             </Link>
             <span>/</span>
-            <span className="text-[#063a23] dark:text-white font-bold">Resources</span>
+            <span className="text-[var(--text-primary)] font-bold">Resources</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 text-emerald-800 dark:text-emerald-300 text-xs font-semibold mb-3">
-                <BookOpen className="w-4 h-4 text-[#ea580c]" />
+              <div className="inline-flex items-center gap-2 text-[var(--accent-primary)] text-xs font-semibold mb-3">
+                <BookOpen className="w-4 h-4 text-[var(--accent-secondary)]" />
                 <span>Open &amp; Cohort Curriculum Repository</span>
               </div>
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B3B2C] dark:text-white tracking-tight leading-tight">
-                Learning <span className="text-[#EA580C]">Resources</span> &amp; Knowledge
-                Vault
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text-primary)] tracking-tight leading-tight">
+                Learning <span className="text-[var(--accent-secondary)]">Resources</span>{' '}
+                &amp; Knowledge Vault
               </h1>
-              <p className="mt-4 text-base text-slate-600 dark:text-emerald-100/80 leading-relaxed max-w-2xl">
+              <p className="mt-4 text-base text-[var(--text-body)] leading-relaxed max-w-2xl">
                 Curated study notes, code starter packs, and engineering cheat sheets
                 maintained by Root Academy faculty.
               </p>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white dark:border-emerald-900">
+              <div className="relative rounded-2xl overflow-hidden shadow-[var(--shadow-elevated)] border-4 border-[var(--surface-card)]">
                 <ResilientImage
                   src="/media/resources_study_desk"
                   alt="Study guides, engineering notebooks, and reference cards"
@@ -145,9 +145,9 @@ export const ResourcesPage: React.FC = () => {
 
       {/* Filter Bar */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 -mt-6 relative z-20 w-full">
-        <div className="bg-white dark:bg-[#071e15] rounded-2xl shadow-lg border border-emerald-100 dark:border-emerald-900 p-4 sm:p-5 space-y-4">
+        <div className="bg-[var(--surface-card)] rounded-2xl shadow-[var(--shadow-elevated)] border border-[var(--border-subtle)] p-4 sm:p-5 space-y-4">
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-emerald-700 dark:text-emerald-300" />
+            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[var(--accent-primary)]" />
             <input
               type="text"
               aria-label="Search study resources"
@@ -157,11 +157,11 @@ export const ResourcesPage: React.FC = () => {
                 setPage(1);
               }}
               placeholder="Search notes, tutorials, practice sets, or interview cheat sheets..."
-              className="w-full min-h-11 pl-11 pr-4 py-3 bg-slate-50 dark:bg-[#051a11] border border-slate-200 dark:border-emerald-800 rounded-xl text-base md:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full min-h-11 pl-11 pr-4 py-3 bg-[var(--surface-subtle)] border border-[var(--border-default)] rounded-xl text-base md:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-secondary)]"
             />
           </div>
 
-          <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 pt-2 border-t border-slate-100 dark:border-emerald-900">
+          <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 pt-2 border-t border-[var(--border-subtle)]">
             <div
               data-allow-x-scroll="true"
               className="flex items-center gap-1.5 overflow-x-auto pb-1.5 lg:pb-0 -mx-1 px-1"
@@ -176,8 +176,8 @@ export const ResourcesPage: React.FC = () => {
                   }}
                   className={`min-h-11 sm:min-h-9 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
                     activeCategory === cat
-                      ? 'bg-[#0B3B2C] dark:bg-emerald-600 text-white'
-                      : 'bg-slate-100 dark:bg-emerald-950 text-slate-700 dark:text-emerald-200'
+                      ? 'bg-[var(--accent-primary)] text-white'
+                      : 'bg-[var(--surface-tint)] text-[var(--text-body)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {cat}
@@ -187,7 +187,7 @@ export const ResourcesPage: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-2.5 justify-between sm:justify-end shrink-0">
               <div className="flex items-center gap-1.5 flex-1 sm:flex-initial">
-                <Filter className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                <Filter className="w-4 h-4 text-[var(--accent-secondary)] shrink-0" />
                 <select
                   aria-label="Filter by format"
                   value={formatFilter}
@@ -195,7 +195,7 @@ export const ResourcesPage: React.FC = () => {
                     setFormatFilter(e.target.value);
                     setPage(1);
                   }}
-                  className="w-full sm:w-auto min-h-11 sm:min-h-9 text-base md:text-xs font-bold border border-slate-200 dark:border-emerald-800 rounded-lg py-2 px-2.5 bg-slate-50 dark:bg-[#051a11] text-slate-700 dark:text-emerald-100"
+                  className="w-full sm:w-auto min-h-11 sm:min-h-9 text-base md:text-xs font-bold border border-[var(--border-default)] rounded-lg py-2 px-2.5 bg-[var(--surface-subtle)] text-[var(--text-primary)]"
                 >
                   <option value="All Formats">All Formats</option>
                   <option value="PDF Guide">PDF Guide</option>
@@ -208,7 +208,7 @@ export const ResourcesPage: React.FC = () => {
                 aria-label="Sort resources"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                className="flex-1 sm:flex-initial min-h-11 sm:min-h-9 text-base md:text-xs font-bold border border-slate-200 dark:border-emerald-800 rounded-lg py-2 px-2.5 bg-slate-50 dark:bg-[#051a11] text-slate-700 dark:text-emerald-100"
+                className="flex-1 sm:flex-initial min-h-11 sm:min-h-9 text-base md:text-xs font-bold border border-[var(--border-default)] rounded-lg py-2 px-2.5 bg-[var(--surface-subtle)] text-[var(--text-primary)]"
               >
                 <option value="downloads">Most Downloaded</option>
                 <option value="recent">Most Recent</option>
@@ -222,7 +222,7 @@ export const ResourcesPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 flex-grow w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <section className="lg:col-span-8 space-y-5">
-            <h2 className="text-lg font-bold text-[#0B3B2C] dark:text-white tabular-nums">
+            <h2 className="font-display text-lg font-bold text-[var(--text-primary)] tabular-nums">
               Curated Learning Materials ({meta.total})
             </h2>
 
@@ -241,7 +241,7 @@ export const ResourcesPage: React.FC = () => {
                       setFormatFilter('All Formats');
                       setPage(1);
                     }}
-                    className="px-4 py-2 rounded-xl bg-[#0B3B2C] text-white text-xs font-bold"
+                    className="px-4 py-2 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white text-xs font-bold"
                   >
                     Show All Resources
                   </button>
@@ -252,38 +252,38 @@ export const ResourcesPage: React.FC = () => {
                 {resources.map((res) => (
                   <article
                     key={res.id}
-                    className="bg-white dark:bg-[#071e15] rounded-2xl p-5 border border-emerald-100/90 dark:border-emerald-900 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                    className="bg-[var(--surface-card)] rounded-2xl p-5 border border-[var(--border-subtle)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elevated)] transition-all flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2.5 text-xs">
-                        <span className="font-bold text-emerald-800 dark:text-emerald-300">
+                        <span className="font-bold text-[var(--accent-primary)]">
                           {res.domain}
                         </span>
                         <div className="flex items-center gap-1.5">
                           {res.visibility === 'enrolled' && (
-                            <Badge tone="orange">
+                            <Badge tone="green">
                               <Lock className="w-3 h-3" /> Cohort
                             </Badge>
                           )}
-                          <span className="text-[11px] text-slate-500 dark:text-emerald-200/70">
+                          <span className="text-[11px] text-[var(--text-muted)]">
                             {res.formatLabel}
                           </span>
                         </div>
                       </div>
 
-                      <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
+                      <h3 className="text-base font-bold text-[var(--text-primary)] leading-snug">
                         {res.title}
                       </h3>
-                      <p className="mt-2 text-sm text-slate-600 dark:text-emerald-100/75 leading-relaxed">
+                      <p className="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">
                         {res.summary}
                       </p>
                     </div>
 
-                    <div className="mt-4 pt-3.5 border-t border-slate-100 dark:border-emerald-900">
-                      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-emerald-200/70 mb-3 tabular-nums">
+                    <div className="mt-4 pt-3.5 border-t border-[var(--border-subtle)]">
+                      <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-3 tabular-nums">
                         <span>Updated {formatDateShort(res.updatedAt)}</span>
-                        <span className="font-bold text-slate-700 dark:text-emerald-200 inline-flex items-center gap-1">
-                          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                        <span className="font-bold text-[var(--text-primary)] inline-flex items-center gap-1">
+                          <Star className="w-3.5 h-3.5 fill-[var(--accent-secondary)] text-[var(--accent-secondary)]" />
                           {res.rating} ({formatShortCount(res.downloadsCount)})
                         </span>
                       </div>
@@ -292,7 +292,7 @@ export const ResourcesPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setSelectedResource(res)}
-                          className="flex-1 min-h-11 sm:min-h-9 py-2 px-3 rounded-xl bg-emerald-50 dark:bg-emerald-950 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-900 dark:text-emerald-100 font-bold text-xs flex items-center justify-center gap-1.5"
+                          className="flex-1 min-h-11 sm:min-h-9 py-2 px-3 rounded-xl bg-[var(--surface-tint)] hover:bg-[var(--surface-tint-hover)] text-[var(--text-primary)] font-bold text-xs flex items-center justify-center gap-1.5"
                         >
                           <span>View Resource</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -301,7 +301,7 @@ export const ResourcesPage: React.FC = () => {
                           type="button"
                           onClick={() => handleDownload(res)}
                           aria-label={`Download ${res.title}`}
-                          className="w-11 h-11 sm:w-9 sm:h-9 rounded-xl border border-slate-200 dark:border-emerald-800 hover:border-emerald-600 text-slate-600 dark:text-emerald-200 flex items-center justify-center shrink-0"
+                          className="w-11 h-11 sm:w-9 sm:h-9 rounded-xl border border-[var(--border-default)] hover:border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-primary)] flex items-center justify-center shrink-0"
                         >
                           <Download className="w-4 h-4" />
                         </button>
@@ -323,26 +323,26 @@ export const ResourcesPage: React.FC = () => {
           </section>
 
           <aside className="lg:col-span-4 space-y-6">
-            <div className="bg-white dark:bg-[#071e15] rounded-2xl p-5 border border-emerald-100 dark:border-emerald-900 shadow-xs">
-              <h3 className="font-extrabold text-sm text-[#0B3B2C] dark:text-white flex items-center gap-2 mb-4 pb-2 border-b border-slate-100 dark:border-emerald-900">
-                <Flame className="w-4 h-4 text-[#EA580C]" />
+            <div className="bg-[var(--surface-card)] rounded-2xl p-5 border border-[var(--border-subtle)] shadow-[var(--shadow-card)]">
+              <h3 className="font-extrabold text-sm text-[var(--text-primary)] flex items-center gap-2 mb-4 pb-2 border-b border-[var(--border-subtle)]">
+                <Flame className="w-4 h-4 text-[var(--accent-secondary)]" />
                 <span>Popular Downloads</span>
               </h3>
               <div className="space-y-3.5">
                 {popularDownloads.map((item, idx) => (
                   <div key={item.id} className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-[#063a23] text-white flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5 tabular-nums">
+                    <span className="w-6 h-6 rounded-full bg-[var(--accent-primary)] text-white flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5 tabular-nums">
                       {idx + 1}
                     </span>
                     <div className="flex-1 min-w-0">
                       <button
                         type="button"
                         onClick={() => setSelectedResource(item)}
-                        className="text-xs font-bold text-slate-800 dark:text-emerald-100 hover:text-[#EA580C] text-left leading-snug"
+                        className="text-xs font-bold text-[var(--text-primary)] hover:text-[var(--accent-secondary)] text-left leading-snug"
                       >
                         {item.title}
                       </button>
-                      <p className="text-[11px] text-slate-500 dark:text-emerald-300/75 mt-1 tabular-nums">
+                      <p className="text-[11px] text-[var(--text-muted)] mt-1 tabular-nums">
                         {formatShortCount(item.downloadsCount)} downloads · {item.format}
                       </p>
                     </div>
@@ -351,18 +351,18 @@ export const ResourcesPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-[#F2FBF7] to-[#E6F4EA] dark:from-[#071e15] dark:to-[#0a2a1d] rounded-2xl p-6 border border-emerald-200 dark:border-emerald-800 text-center space-y-3">
-              <h3 className="font-extrabold text-sm text-[#0B3B2C] dark:text-white">
+            <div className="bg-[var(--surface-tint)] rounded-2xl p-6 border border-[var(--border-default)] text-center space-y-3">
+              <h3 className="font-extrabold text-sm text-[var(--text-primary)]">
                 Need Custom Study Materials?
               </h3>
-              <p className="text-sm text-slate-600 dark:text-emerald-200/80 leading-relaxed">
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                 Submit a request for a specific syllabus cheatsheet or lab starter to our
                 curriculum faculty.
               </p>
               <button
                 type="button"
                 onClick={() => setRequestOpen(true)}
-                className="w-full sm:w-auto min-h-11 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#0B3B2C] dark:bg-emerald-600 text-white text-xs font-bold rounded-xl"
+                className="w-full sm:w-auto min-h-11 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white text-xs font-bold rounded-xl"
               >
                 <span>Request Resource</span>
                 <Send className="w-3 h-3" />

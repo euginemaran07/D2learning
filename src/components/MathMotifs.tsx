@@ -30,17 +30,17 @@ export const NumberLineDivider: React.FC<{ label?: string }> = ({ label }) => {
   return (
     <div ref={trackRef} className="max-w-7xl mx-auto px-4 sm:px-8 py-4" aria-hidden="true">
       <div className="relative flex items-center justify-between h-8">
-        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-0.5 bg-[#172347]/20 dark:bg-emerald-700/60 rounded-full" />
+        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-0.5 bg-[var(--border-default)] rounded-full" />
         {Array.from({ length: 11 }, (_, n) => (
           <div key={n} className="relative z-10 flex flex-col items-center">
-            <span className="w-0.5 h-2.5 bg-[#172347]/40 dark:bg-emerald-400/50 rounded-full" />
-            <span className="text-[10px] font-mono font-bold text-[#172347]/55 dark:text-emerald-300/65 mt-0.5">
+            <span className="w-0.5 h-2.5 bg-[var(--accent-primary)]/45 rounded-full" />
+            <span className="text-[10px] font-mono font-bold text-[var(--text-muted)] mt-0.5">
               {n}
             </span>
           </div>
         ))}
         <div
-          className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-20 w-5 h-5 rounded-full bg-[#F8B91E] border-2 border-[#172347] shadow-sm transition-transform duration-150"
+          className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-20 w-5 h-5 rounded-full bg-[var(--accent-primary)] border-2 border-[var(--surface-card)] shadow-sm transition-transform duration-150"
           style={{ left: `${progress * 100}%` }}
         />
         {label && <span className="sr-only">{label}</span>}
@@ -59,23 +59,23 @@ export const ChalkEquation: React.FC<{
 }> = ({ equation = '2 + 2 = 4', caption = 'Finger Math · Easy & Visual', className = '' }) => {
   return (
     <div
-      className={`inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#172347] text-white border-2 border-[#F8B91E]/70 shadow-sm ${className}`}
+      className={`inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[var(--surface-dark)] text-white border border-[var(--border-strong)] shadow-sm ${className}`}
     >
       <svg width="34" height="24" viewBox="0 0 34 24" className="shrink-0" aria-hidden="true">
         <path
           d="M3 17 Q 9 4, 15 16 T 30 8"
           fill="none"
-          stroke="#F8B91E"
+          stroke="#7fbf98"
           strokeWidth="2.8"
           strokeLinecap="round"
           className="chalk-draw"
         />
       </svg>
       <div>
-        <p className="font-mono text-sm sm:text-base font-extrabold tracking-wide text-[#F8B91E]">
+        <p className="font-mono text-sm sm:text-base font-extrabold tracking-wide text-[var(--green-200)]">
           {equation}
         </p>
-        <p className="text-[11px] text-slate-200">{caption}</p>
+        <p className="text-[11px] text-[var(--text-on-dark-muted)]">{caption}</p>
       </div>
     </div>
   );
@@ -84,7 +84,7 @@ export const ChalkEquation: React.FC<{
 /**
  * Decorative geometric shapes (tangram triangle + squares + dotted bead pattern).
  */
-export const GeometricCornerDecor: React.FC<{ color?: string }> = ({ color = '#F8B91E' }) => (
+export const GeometricCornerDecor: React.FC<{ color?: string }> = ({ color = '#1a6839' }) => (
   <svg
     width="72"
     height="72"
@@ -93,7 +93,7 @@ export const GeometricCornerDecor: React.FC<{ color?: string }> = ({ color = '#F
     aria-hidden="true"
   >
     <polygon points="10,60 38,12 62,60" fill={color} />
-    <circle cx="56" cy="18" r="7" fill="#3AA6F0" />
-    <rect x="8" y="10" width="12" height="12" rx="3" fill="#5A9E3B" />
+    <circle cx="56" cy="18" r="7" fill="#7fbf98" />
+    <rect x="8" y="10" width="12" height="12" rx="3" fill="#268049" />
   </svg>
 );

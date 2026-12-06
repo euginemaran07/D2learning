@@ -17,27 +17,27 @@ export const Footer: React.FC<FooterProps> = ({
   const whatsappUrl = buildAcademyWhatsAppLink();
 
   return (
-    <footer className="relative z-10 bg-[#172347] dark:bg-[#04120c] text-slate-200 border-t-4 border-[#F8B91E] rounded-t-[2rem] sm:rounded-t-[2.75rem] pt-12 sm:pt-14 pb-8 pb-[max(2rem,env(safe-area-inset-bottom))] mt-auto">
+    <footer className="relative z-10 bg-[var(--surface-dark)] text-[var(--text-on-dark-muted)] border-t-4 border-[var(--green-500)] rounded-t-[2rem] sm:rounded-t-[2.75rem] pt-12 sm:pt-14 pb-8 pb-[max(2rem,env(safe-area-inset-bottom))] mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-white/15">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-[var(--border-on-dark)]">
           <div className="space-y-4">
             <BrandLogo variant="dark" to="/" />
-            <p className="text-sm text-slate-200/90 leading-relaxed">
+            <p className="text-sm text-[var(--text-on-dark-muted)] leading-relaxed">
               {ACADEMY_CONFIG.posterMottos[0]}. Online &amp; offline classes in English and
               Tamil for ages 6–15, plus adult Teacher Training.
             </p>
-            <p className="text-xs text-[#F8B91E] font-bold tracking-wide">
+            <p className="text-xs text-[var(--green-300)] font-bold tracking-wide">
               {ACADEMY_CONFIG.tagline}
             </p>
-            <p className="text-[11px] text-slate-300/80">
+            <p className="text-[11px] text-[var(--green-200)]/80">
               Also known on Instagram as {ACADEMY_CONFIG.names.instagramDisplay} ·{' '}
               {ACADEMY_CONFIG.names.legacyPoster}
             </p>
           </div>
 
           <div>
-            <h3 className="text-sm font-bold text-[#F8B91E] mb-4">Quick Links</h3>
-            <ul className="space-y-2.5 text-sm text-slate-200/85">
+            <h3 className="text-sm font-bold text-white mb-4">Quick Links</h3>
+            <ul className="space-y-2.5 text-sm text-[var(--text-on-dark-muted)]">
               <li>
                 <Link to="/" className="hover:text-white transition-colors">
                   Home
@@ -77,12 +77,12 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div>
-            <h3 className="text-sm font-bold text-[#3AA6F0] mb-4">Our Courses</h3>
-            <ul className="space-y-2.5 text-sm">
+            <h3 className="text-sm font-bold text-white mb-4">Our Courses</h3>
+            <ul className="space-y-2.5 text-sm text-[var(--text-on-dark-muted)]">
               <li>
                 <Link
                   to="/courses/abacus-kids"
-                  className="font-bold text-[#F8B91E] hover:underline"
+                  className="font-bold text-[var(--green-200)] hover:text-white hover:underline"
                 >
                   Abacus &amp; Vedic Maths
                 </Link>
@@ -90,7 +90,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <Link
                   to="/courses/finger-math-kids"
-                  className="font-bold text-[#3AA6F0] hover:underline"
+                  className="font-bold text-[var(--green-200)] hover:text-white hover:underline"
                 >
                   Finger Math Workshop
                 </Link>
@@ -98,7 +98,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <Link
                   to="/courses/rubiks-cube-kids"
-                  className="font-bold text-purple-300 hover:underline"
+                  className="font-bold text-[var(--green-200)] hover:text-white hover:underline"
                 >
                   Rubik&apos;s Cube &amp; Pyraminx
                 </Link>
@@ -106,7 +106,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <Link
                   to="/courses/jolly-phonics-kids"
-                  className="text-slate-200/85 hover:text-white transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Jolly Phonics &amp; Grammar
                 </Link>
@@ -114,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <Link
                   to="/courses/tamil-phonics-kids"
-                  className="text-slate-200/85 hover:text-white transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Tamil, Hindi &amp; Pracharexam
                 </Link>
@@ -122,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <Link
                   to="/courses/us-curriculum-math"
-                  className="text-slate-200/85 hover:text-white transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   US Curriculum Math (Online)
                 </Link>
@@ -131,11 +131,11 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div>
-            <h3 className="text-sm font-bold text-[#F26A21] mb-4">Contact &amp; Social</h3>
-            <ul className="space-y-3 text-sm text-slate-200/90">
+            <h3 className="text-sm font-bold text-white mb-4">Contact &amp; Social</h3>
+            <ul className="space-y-3 text-sm text-[var(--text-on-dark-muted)]">
               <li className="flex items-center gap-2.5">
                 <MessageCircle
-                  className="w-4 h-4 text-[#5A9E3B] shrink-0"
+                  className="w-4 h-4 text-[var(--green-300)] shrink-0"
                   aria-hidden="true"
                 />
                 <a
@@ -148,7 +148,10 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#F8B91E] shrink-0" aria-hidden="true" />
+                <Phone
+                  className="w-4 h-4 text-[var(--green-300)] shrink-0"
+                  aria-hidden="true"
+                />
                 <a
                   href={ACADEMY_CONFIG.contact.phoneHref}
                   className="hover:text-white transition-colors tabular-nums"
@@ -157,7 +160,10 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Instagram className="w-4 h-4 text-[#F26A21] shrink-0" aria-hidden="true" />
+                <Instagram
+                  className="w-4 h-4 text-[var(--green-300)] shrink-0"
+                  aria-hidden="true"
+                />
                 <a
                   href={ACADEMY_CONFIG.contact.instagramUrl}
                   target="_blank"
@@ -170,12 +176,14 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin
-                  className="w-4 h-4 text-[#3AA6F0] shrink-0 mt-0.5"
+                  className="w-4 h-4 text-[var(--green-300)] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
-                <span className="text-xs leading-relaxed text-slate-300">{campusAddress}</span>
+                <span className="text-xs leading-relaxed text-[var(--green-200)]/85">
+                  {campusAddress}
+                </span>
               </li>
-              <li className="text-xs text-slate-300/80">
+              <li className="text-xs text-[var(--green-200)]/75">
                 Facebook:{' '}
                 {ACADEMY_CONFIG.contact.facebookUrl ? (
                   <a
@@ -194,7 +202,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300/80">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--green-200)]/75">
           <p>
             © {new Date().getFullYear()} {ACADEMY_CONFIG.names.primary}. All rights reserved.
           </p>

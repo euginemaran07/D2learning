@@ -70,22 +70,26 @@ export const HomePage: React.FC = () => {
       />
 
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden pt-8 pb-10 sm:pt-14 sm:pb-16 math-grid-bg border-b border-amber-200/80 dark:border-emerald-900">
+      <section className="relative overflow-hidden pt-8 pb-10 sm:pt-14 sm:pb-16 math-grid-bg border-b border-[var(--border-subtle)]">
         <HeroRoamingShapes />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 bg-[#FFF9E6] dark:bg-amber-950/60 text-[#9A6B00] dark:text-amber-300 border border-[#F8B91E] px-3.5 py-1.5 rounded-full text-xs font-extrabold">
-                <Calculator className="w-4 h-4 text-[#F26A21]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 bg-[var(--surface-tint)] text-[var(--accent-primary)] border border-[var(--border-default)] px-3.5 py-1.5 rounded-full text-xs font-extrabold">
+                <Calculator
+                  className="w-4 h-4 text-[var(--accent-secondary)]"
+                  aria-hidden="true"
+                />
                 <span>{ACADEMY_CONFIG.publicCopy.heroEyebrow}</span>
               </div>
 
-              <h1 className="font-display text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[54px] leading-[1.1] font-extrabold text-[#172347] dark:text-white tracking-tight">
-                Learn the easy way. <span className="text-[#F26A21]">Fear no math.</span>
+              <h1 className="font-display text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[54px] leading-[1.1] font-extrabold text-[var(--text-primary)] tracking-tight">
+                Learn the easy way.{' '}
+                <span className="text-[var(--accent-secondary)]">Fear no math.</span>
               </h1>
 
-              <p className="text-sm sm:text-base text-slate-700 dark:text-emerald-100/85 leading-relaxed max-w-xl">
-                <strong className="text-[#172347] dark:text-[#F8B91E]">
+              <p className="text-sm sm:text-base text-[var(--text-body)] leading-relaxed max-w-xl">
+                <strong className="text-[var(--text-primary)]">
                   {ACADEMY_CONFIG.tagline}
                 </strong>{' '}
                 — joyful Abacus, Vedic Maths, Finger Math, Rubik&apos;s Cube, US Curriculum
@@ -103,10 +107,10 @@ export const HomePage: React.FC = () => {
                 ].map((badge) => (
                   <span
                     key={badge}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-800 text-xs font-bold text-[#172347] dark:text-emerald-100 shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] text-xs font-bold text-[var(--text-primary)] shadow-[var(--shadow-card)]"
                   >
                     <Check
-                      className="w-3.5 h-3.5 text-[#5A9E3B] stroke-[3]"
+                      className="w-3.5 h-3.5 text-[var(--accent-secondary)] stroke-[3]"
                       aria-hidden="true"
                     />
                     <span>{badge}</span>
@@ -122,14 +126,14 @@ export const HomePage: React.FC = () => {
                   )}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-12 bg-[#2E7D32] hover:bg-[#236327] text-white px-6 py-3 rounded-xl text-sm font-bold shadow-md transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white px-6 py-3 rounded-xl text-sm font-bold shadow-[var(--shadow-card)] transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>{ACADEMY_CONFIG.publicCopy.demoCtaLabel}</span>
                 </a>
                 <Link
                   to="/courses"
-                  className="inline-flex items-center justify-center gap-2 min-h-12 bg-[#172347] hover:bg-[#223466] dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white px-6 py-3 rounded-xl text-sm font-bold shadow-md transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 bg-[var(--surface-card)] hover:bg-[var(--surface-tint)] text-[var(--text-primary)] border border-[var(--border-default)] px-6 py-3 rounded-xl text-sm font-bold shadow-[var(--shadow-card)] transition-colors"
                 >
                   <span>{ACADEMY_CONFIG.publicCopy.exploreCtaLabel}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -149,15 +153,18 @@ export const HomePage: React.FC = () => {
       {/* 2. COURSE TICKER MARQUEE */}
       <section
         aria-label="Course Highlights"
-        className="bg-[#172347] text-white py-3.5 border-b-4 border-[#F8B91E] overflow-hidden marquee-wrap"
+        className="bg-[var(--surface-dark)] text-[var(--text-on-dark)] py-3.5 border-b-4 border-[var(--accent-highlight)] overflow-hidden marquee-wrap"
       >
         <div className="marquee-track items-center gap-6">
           {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
             <span
               key={`${item}-${idx}`}
-              className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold whitespace-nowrap text-slate-100"
+              className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold whitespace-nowrap text-[var(--text-on-dark)]"
             >
-              <span className="w-2 h-2 rounded-full bg-[#F8B91E]" aria-hidden="true" />
+              <span
+                className="w-2 h-2 rounded-full bg-[var(--accent-highlight)]"
+                aria-hidden="true"
+              />
               <span>{item}</span>
             </span>
           ))}
@@ -168,13 +175,13 @@ export const HomePage: React.FC = () => {
       <section className="py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
           <div className="space-y-2">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-[#172347] dark:text-amber-300">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-[var(--accent-secondary)]">
               Courses for Kids (Ages 6–15)
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#172347] dark:text-white">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
               Math, Language &amp; Brain Game Courses
             </h2>
-            <p className="text-sm text-slate-600 dark:text-emerald-100/80 max-w-2xl">
+            <p className="text-sm text-[var(--text-muted)] max-w-2xl">
               Online &amp; offline · Group &amp; one-on-one · English &amp; Tamil
             </p>
           </div>
@@ -187,13 +194,13 @@ export const HomePage: React.FC = () => {
       <section className="py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-[#5A9E3B]">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-[var(--accent-secondary)]">
               Our Learning Focus
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#172347] dark:text-white">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
               {ACADEMY_CONFIG.posterMottos[1]}
             </h2>
-            <p className="text-sm text-slate-600 dark:text-emerald-100/80">
+            <p className="text-sm text-[var(--text-muted)]">
               Four core pillars woven into every math, phonics, handwriting, and brain-game
               class.
             </p>
@@ -205,19 +212,15 @@ export const HomePage: React.FC = () => {
               return (
                 <div
                   key={item.id}
-                  className="rounded-3xl bg-white dark:bg-[#071e15] border-2 p-6 shadow-sm space-y-3"
-                  style={{ borderColor: item.accent }}
+                  className="rounded-3xl bg-[var(--surface-card)] border-2 border-[var(--border-default)] p-6 shadow-[var(--shadow-card)] space-y-3"
                 >
-                  <div
-                    className="w-12 h-12 rounded-2xl flex items-center justify-center text-[#172347]"
-                    style={{ backgroundColor: `${item.accent}28` }}
-                  >
+                  <div className="w-12 h-12 rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-primary)]">
                     <Icon className="w-6 h-6" aria-hidden="true" />
                   </div>
-                  <h3 className="font-display text-lg font-bold text-[#172347] dark:text-white">
+                  <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed">
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -226,19 +229,22 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Delivery Highlights & Multilingual Script Preview */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-3xl bg-[#F1F4FA] dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 sm:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-3xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] p-6 sm:p-8 shadow-[var(--shadow-card)]">
             <div className="lg:col-span-6 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#172347] dark:text-amber-300">
-                <Globe className="w-4 h-4 text-[#3AA6F0]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-primary)]">
+                <Globe className="w-4 h-4 text-[var(--accent-secondary)]" aria-hidden="true" />
                 <span>Flexible Delivery · India &amp; Abroad (USA)</span>
               </div>
-              <h3 className="font-display text-2xl font-bold text-[#172347] dark:text-white">
+              <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
                 English &amp; Tamil Instruction · Online &amp; Offline
               </h3>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm font-semibold text-slate-700 dark:text-emerald-100">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm font-semibold text-[var(--text-body)]">
                 {ACADEMY_CONFIG.deliveryHighlights.map((hl) => (
                   <li key={hl} className="flex items-center gap-2">
-                    <Award className="w-4 h-4 text-[#F26A21] shrink-0" aria-hidden="true" />
+                    <Award
+                      className="w-4 h-4 text-[var(--accent-secondary)] shrink-0"
+                      aria-hidden="true"
+                    />
                     <span>{hl}</span>
                   </li>
                 ))}
@@ -246,24 +252,24 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-2xl bg-white dark:bg-[#082419] border border-[#6B33D6]/40 p-4 space-y-1.5">
-                <p className="text-[11px] font-extrabold text-[#6B33D6] dark:text-purple-300">
+              <div className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-default)] p-4 space-y-1.5">
+                <p className="text-[11px] font-extrabold text-[var(--accent-secondary)]">
                   {ACADEMY_CONFIG.multilingualSamples.tamilLabel}
                 </p>
                 <p
                   lang="ta"
-                  className="text-sm font-bold text-[#172347] dark:text-white leading-relaxed"
+                  className="text-sm font-bold text-[var(--text-primary)] leading-relaxed"
                 >
                   {ACADEMY_CONFIG.multilingualSamples.tamilSample}
                 </p>
               </div>
-              <div className="rounded-2xl bg-white dark:bg-[#082419] border border-[#F8B91E]/60 p-4 space-y-1.5">
-                <p className="text-[11px] font-extrabold text-[#B84307] dark:text-amber-300">
+              <div className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-default)] p-4 space-y-1.5">
+                <p className="text-[11px] font-extrabold text-[var(--accent-secondary)]">
                   {ACADEMY_CONFIG.multilingualSamples.hindiLabel}
                 </p>
                 <p
                   lang="hi"
-                  className="text-sm font-bold text-[#172347] dark:text-white leading-relaxed"
+                  className="text-sm font-bold text-[var(--text-primary)] leading-relaxed"
                 >
                   {ACADEMY_CONFIG.multilingualSamples.hindiSample}
                 </p>
@@ -277,25 +283,22 @@ export const HomePage: React.FC = () => {
       {hasAnnouncements && (
         <section aria-label="Academy Announcements" className="py-4">
           <div className="max-w-7xl mx-auto px-4 sm:px-8">
-            <div className="rounded-3xl bg-gradient-to-r from-[#FFF9E6] via-[#FFF3EC] to-[#EEF8FF] dark:from-[#082419] dark:to-[#071e15] border-2 border-[#F8B91E] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+            <div className="rounded-3xl bg-[var(--surface-tint)] border-2 border-[var(--border-strong)] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[var(--shadow-card)]">
               <div className="flex items-start gap-3.5">
-                <div className="w-11 h-11 rounded-2xl bg-[#F8B91E] text-[#172347] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-[var(--accent-primary)] text-white flex items-center justify-center shrink-0">
                   <Megaphone className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#B84307] dark:text-amber-300">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-secondary)]">
                     Latest Academy Notice
                   </p>
                   {announcementBannerText && (
-                    <p className="font-display text-lg font-bold text-[#172347] dark:text-white">
+                    <p className="font-display text-lg font-bold text-[var(--text-primary)]">
                       {announcementBannerText}
                     </p>
                   )}
                   {visibleAnnouncements.slice(0, 2).map((ann) => (
-                    <p
-                      key={ann.id}
-                      className="text-xs sm:text-sm text-slate-700 dark:text-emerald-100/85"
-                    >
+                    <p key={ann.id} className="text-xs sm:text-sm text-[var(--text-body)]">
                       <strong>{ann.title}:</strong> {ann.body}
                     </p>
                   ))}
@@ -303,7 +306,7 @@ export const HomePage: React.FC = () => {
               </div>
               <Link
                 to="/contact"
-                className="shrink-0 min-h-11 px-5 py-2.5 rounded-xl bg-[#172347] hover:bg-[#223466] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors"
+                className="shrink-0 min-h-11 px-5 py-2.5 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <span>Join Ongoing Session</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -316,30 +319,30 @@ export const HomePage: React.FC = () => {
       {/* 7. TEACHER TRAINING TEASER */}
       <section className="py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="rounded-3xl border-2 border-[#172347] dark:border-emerald-800 bg-white dark:bg-[#071e15] p-6 sm:p-10 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="rounded-3xl border-2 border-[var(--border-strong)] bg-[var(--surface-card)] p-6 sm:p-10 shadow-[var(--shadow-elevated)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF3EC] dark:bg-orange-950/60 text-[#B84307] dark:text-orange-300 text-xs font-extrabold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-tint)] border border-[var(--border-default)] text-[var(--accent-primary)] text-xs font-extrabold uppercase tracking-wider">
                 <Users className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>For Adults · Online &amp; Offline · Certificate Provided</span>
               </span>
 
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#172347] dark:text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
                 {ACADEMY_CONFIG.teacherTraining.headline}
               </h2>
 
-              <p className="text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed">
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                 {ACADEMY_CONFIG.teacherTraining.subheadline}
               </p>
 
               <div className="space-y-2">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
                   Who Can Join
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {ACADEMY_CONFIG.teacherTraining.whoCanJoin.map((role) => (
                     <span
                       key={role}
-                      className="px-3 py-1 rounded-full bg-[#F1F4FA] dark:bg-[#082419] text-[#172347] dark:text-emerald-100 text-xs font-bold"
+                      className="px-3 py-1 rounded-full bg-[var(--surface-tint)] border border-[var(--border-subtle)] text-[var(--text-primary)] text-xs font-bold"
                     >
                       {role}
                     </span>
@@ -350,7 +353,7 @@ export const HomePage: React.FC = () => {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   to="/teacher-training"
-                  className="min-h-11 px-5 py-2.5 rounded-xl bg-[#172347] hover:bg-[#223466] dark:bg-emerald-600 text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
+                  className="min-h-11 px-5 py-2.5 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
                 >
                   <span>Explore All 9 Programs</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -361,9 +364,12 @@ export const HomePage: React.FC = () => {
                   )}
                   target="_blank"
                   rel="noreferrer"
-                  className="min-h-11 px-5 py-2.5 rounded-xl bg-[#F26A21] hover:bg-[#d85814] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
+                  className="min-h-11 px-5 py-2.5 rounded-xl bg-[var(--surface-tint)] hover:bg-[var(--surface-tint-hover)] text-[var(--text-primary)] border border-[var(--border-default)] text-sm font-bold inline-flex items-center gap-2 transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <MessageCircle
+                    className="w-4 h-4 text-[var(--accent-secondary)]"
+                    aria-hidden="true"
+                  />
                   <span>Enquire</span>
                 </a>
               </div>
@@ -373,9 +379,12 @@ export const HomePage: React.FC = () => {
               {ACADEMY_CONFIG.teacherTraining.courses.map((title) => (
                 <div
                   key={title}
-                  className="p-3 rounded-2xl bg-[#FFFDF7] dark:bg-[#082419] border border-slate-200 dark:border-emerald-900 flex items-center gap-2 text-xs font-bold text-[#172347] dark:text-emerald-100"
+                  className="p-3 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] flex items-center gap-2 text-xs font-bold text-[var(--text-primary)]"
                 >
-                  <Check className="w-4 h-4 text-[#5A9E3B] shrink-0" aria-hidden="true" />
+                  <Check
+                    className="w-4 h-4 text-[var(--accent-secondary)] shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>{title}</span>
                 </div>
               ))}
@@ -388,19 +397,19 @@ export const HomePage: React.FC = () => {
       {ACADEMY_CONFIG.testimonials.length > 0 && (
         <section className="py-14 sm:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
-            <h2 className="font-display text-3xl font-bold text-[#172347] dark:text-white text-center">
+            <h2 className="font-display text-3xl font-bold text-[var(--text-primary)] text-center">
               Parent &amp; Educator Feedback
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {ACADEMY_CONFIG.testimonials.map((t) => (
                 <blockquote
                   key={t.id}
-                  className="rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 space-y-3 shadow-xs"
+                  className="rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-6 space-y-3 shadow-[var(--shadow-card)]"
                 >
-                  <p className="text-sm text-slate-700 dark:text-emerald-100 leading-relaxed">
+                  <p className="text-sm text-[var(--text-body)] leading-relaxed">
                     &ldquo;{t.quote}&rdquo;
                   </p>
-                  <footer className="text-xs font-bold text-[#172347] dark:text-amber-300">
+                  <footer className="text-xs font-bold text-[var(--accent-primary)]">
                     {t.author} · {t.role}
                   </footer>
                 </blockquote>
@@ -414,10 +423,10 @@ export const HomePage: React.FC = () => {
       <section className="py-14 sm:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-8">
           <div className="text-center space-y-2">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-[#3AA6F0]">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-[var(--accent-secondary)]">
               Parents &amp; Educators FAQ
             </p>
-            <h2 className="font-display text-3xl font-bold text-[#172347] dark:text-white">
+            <h2 className="font-display text-3xl font-bold text-[var(--text-primary)]">
               Frequently Asked Questions
             </h2>
           </div>
@@ -432,26 +441,29 @@ export const HomePage: React.FC = () => {
               return (
                 <div
                   key={faq.id}
-                  className="rounded-2xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 overflow-hidden shadow-2xs"
+                  className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] overflow-hidden shadow-[var(--shadow-card)]"
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
-                    className="w-full px-5 py-4 min-h-12 flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base text-[#172347] dark:text-white hover:bg-amber-50/40 dark:hover:bg-emerald-950/40 transition-colors"
+                    className="w-full px-5 py-4 min-h-12 flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base text-[var(--text-primary)] hover:bg-[var(--surface-tint)] transition-colors"
                   >
                     <span>{faq.question}</span>
                     {isOpen ? (
-                      <Minus className="w-4 h-4 text-[#F26A21] shrink-0" aria-hidden="true" />
+                      <Minus
+                        className="w-4 h-4 text-[var(--accent-secondary)] shrink-0"
+                        aria-hidden="true"
+                      />
                     ) : (
                       <Plus
-                        className="w-4 h-4 text-[#172347] dark:text-amber-300 shrink-0"
+                        className="w-4 h-4 text-[var(--text-primary)] shrink-0"
                         aria-hidden="true"
                       />
                     )}
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-4 text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed border-t border-slate-100 dark:border-emerald-900 pt-3">
+                    <div className="px-5 pb-4 text-sm text-[var(--text-muted)] leading-relaxed border-t border-[var(--border-subtle)] pt-3">
                       {answerText}
                     </div>
                   )}

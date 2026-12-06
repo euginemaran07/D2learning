@@ -52,15 +52,15 @@ export const OfficialReceiptModal: React.FC<OfficialReceiptModalProps> = ({
         <Skeleton className="h-56 w-full" />
       ) : (
         <div className="space-y-5 text-sm">
-          <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+          <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
             <div>
-              <h3 className="text-lg font-bold text-[#0c462e]">
+              <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
                 {settings?.academyName ?? CONTENT_CONFIG.brandName}
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-[var(--text-muted)] mt-0.5">
                 {settings?.campusAddress ?? CONTENT_CONFIG.campusAddress}
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[var(--text-muted)]">
                 {settings?.supportEmail ?? CONTENT_CONFIG.supportEmail} ·{' '}
                 {settings?.supportPhone ?? CONTENT_CONFIG.supportPhone}
               </p>
@@ -70,36 +70,40 @@ export const OfficialReceiptModal: React.FC<OfficialReceiptModalProps> = ({
             </Badge>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 text-xs bg-[#f0faf5] p-4 rounded-2xl border border-emerald-100">
+          <div className="grid grid-cols-2 gap-4 text-xs bg-[var(--surface-tint)] p-4 rounded-2xl border border-[var(--border-subtle)]">
             <div>
-              <p className="text-slate-500 font-bold uppercase">Student Name</p>
-              <p className="font-bold text-slate-900 mt-0.5">
+              <p className="text-[var(--text-muted)] font-bold uppercase">Student Name</p>
+              <p className="font-bold text-[var(--text-primary)] mt-0.5">
                 {inv.studentName ?? inv.studentId}
               </p>
-              {inv.rollNo && <p className="font-mono text-slate-500 mt-0.5">{inv.rollNo}</p>}
+              {inv.rollNo && (
+                <p className="font-mono text-[var(--text-muted)] mt-0.5">{inv.rollNo}</p>
+              )}
             </div>
             <div className="text-right">
-              <p className="text-slate-500 font-bold uppercase">Receipt Number</p>
-              <p className="font-mono font-bold text-slate-900 mt-0.5">{inv.receiptNo}</p>
-              <p className="text-slate-500 mt-0.5">
+              <p className="text-[var(--text-muted)] font-bold uppercase">Receipt Number</p>
+              <p className="font-mono font-bold text-[var(--text-primary)] mt-0.5">
+                {inv.receiptNo}
+              </p>
+              <p className="text-[var(--text-muted)] mt-0.5">
                 Due: {inv.dueDate} {inv.paidAt ? `· Paid: ${inv.paidAt.slice(0, 10)}` : ''}
               </p>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-3 bg-[#f0faf5] text-xs font-bold uppercase text-slate-500">
+          <div className="rounded-2xl border border-[var(--border-subtle)] overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 bg-[var(--surface-tint)] text-xs font-bold uppercase text-[var(--text-muted)]">
               <span>Description</span>
               <span>Amount</span>
             </div>
             <div className="flex items-center justify-between px-4 py-4 text-sm">
               <div>
-                <p className="font-bold text-slate-900">{inv.description}</p>
+                <p className="font-bold text-[var(--text-primary)]">{inv.description}</p>
                 {inv.courseTitle && (
-                  <p className="text-xs text-slate-500">{inv.courseTitle}</p>
+                  <p className="text-xs text-[var(--text-muted)]">{inv.courseTitle}</p>
                 )}
               </div>
-              <p className="text-lg font-bold text-emerald-700 tabular-nums">
+              <p className="text-lg font-bold text-[var(--accent-primary)] tabular-nums">
                 {formatCurrencyInr(inv.amountInr)}
               </p>
             </div>

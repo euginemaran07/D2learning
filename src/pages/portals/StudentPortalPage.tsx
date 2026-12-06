@@ -107,23 +107,25 @@ export const StudentPortalPage: React.FC = () => {
         groups={STUDENT_GROUPS}
         sidebarHeaderExtra={
           user ? (
-            <div className="p-3 rounded-2xl bg-[#fff7ee] dark:bg-[#082419] border border-[#fed7aa] dark:border-emerald-800 flex items-center gap-3">
-              <Avatar initials={user.avatarInitials} size="sm" tone="amber" />
+            <div className="p-3 rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-default)] flex items-center gap-3">
+              <Avatar initials={user.avatarInitials} size="sm" tone="navy" />
               <div className="min-w-0">
-                <p className="text-xs font-bold text-[#063a23] dark:text-white truncate">
+                <p className="text-xs font-bold text-[var(--text-primary)] truncate">
                   {user.name}
                 </p>
-                <p className="text-[11px] font-semibold text-slate-500">Student Learner</p>
+                <p className="text-[11px] font-semibold text-[var(--text-muted)]">
+                  Student Learner
+                </p>
               </div>
             </div>
           ) : null
         }
         topbarLeft={
           <div>
-            <h1 className="text-lg sm:text-xl font-bold text-[#063a23] dark:text-white truncate">
+            <h1 className="font-display text-lg sm:text-xl font-bold text-[var(--text-primary)] truncate">
               Welcome, {firstName}! 👋
             </h1>
-            <p className="text-xs font-medium text-slate-500">{subTitle}</p>
+            <p className="text-xs font-medium text-[var(--text-muted)]">{subTitle}</p>
           </div>
         }
       >

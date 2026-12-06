@@ -321,11 +321,11 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       header: 'PARENT & STUDENT / LEARNER',
       render: (r) => (
         <div>
-          <p className="font-bold text-[#063a23] dark:text-white">{r.parentName}</p>
-          <p className="text-xs text-slate-600 dark:text-emerald-100/80">
+          <p className="font-bold text-[var(--text-primary)]">{r.parentName}</p>
+          <p className="text-xs text-[var(--text-body)]">
             {CONTENT_CONFIG.studentPrefixLabel}: {r.studentName}
           </p>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-[var(--text-muted)]">
             {r.email} · {r.phone}
           </p>
         </div>
@@ -337,7 +337,9 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       render: (r) => (
         <div>
           <Badge tone="navy">{r.programLevel}</Badge>
-          {r.courseTitle && <p className="text-[11px] text-slate-500 mt-1">{r.courseTitle}</p>}
+          {r.courseTitle && (
+            <p className="text-[11px] text-[var(--text-muted)] mt-1">{r.courseTitle}</p>
+          )}
         </div>
       ),
     },
@@ -368,7 +370,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       header: 'NOTES',
       render: (r) => (
         <span
-          className="text-xs text-slate-500 max-w-[180px] block truncate"
+          className="text-xs text-[var(--text-muted)] max-w-[180px] block truncate"
           title={r.notes ?? ''}
         >
           {r.notes ?? '—'}
@@ -430,8 +432,8 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       header: 'CONTACT / LEARNER',
       render: (d) => (
         <div>
-          <p className="font-bold text-[#063a23] dark:text-white">{d.fullName}</p>
-          <p className="text-xs text-slate-500">
+          <p className="font-bold text-[var(--text-primary)]">{d.fullName}</p>
+          <p className="text-xs text-[var(--text-muted)]">
             {CONTENT_CONFIG.studentPrefixLabel}: {d.studentName ?? d.fullName} · {d.phone}
           </p>
         </div>
@@ -443,7 +445,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       render: (d) => (
         <div>
           <Badge tone="teal">{d.levelCode ?? 'LEVEL_1'}</Badge>
-          <p className="text-xs text-slate-600 mt-1">{d.track}</p>
+          <p className="text-xs text-[var(--text-muted)] mt-1">{d.track}</p>
         </div>
       ),
     },
@@ -499,20 +501,20 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       <Card className="p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <Badge tone="coral">Academy Content &amp; Leads Hub</Badge>
-          <h1 className="text-2xl font-bold text-[#063a23] dark:text-white">
+          <h1 className="font-display text-2xl font-bold text-[var(--text-primary)]">
             {CONTENT_CONFIG.courseManagementTitle}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
+          <p className="text-xs sm:text-sm text-[var(--text-muted)]">
             {CONTENT_CONFIG.courseManagementSubtitle}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <Button variant="navy" size="sm" onClick={() => openCourseForm()}>
+          <Button variant="primary" size="sm" onClick={() => openCourseForm()}>
             <Plus className="w-4 h-4" />
             <span>Add Course</span>
           </Button>
-          <Button variant="amber" size="sm" onClick={onOpenUpload}>
+          <Button variant="secondary" size="sm" onClick={onOpenUpload}>
             <Upload className="w-4 h-4" />
             <span>Upload Document</span>
           </Button>
@@ -546,7 +548,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       {activeTab === 'DEMO_BOOKINGS' && (
         <Card className="p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-bold text-[#063a23] dark:text-white">
+            <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
               Demo Bookings &amp; Counseling Inquiries
             </h2>
             <a href="/api/v1/counseling/export">
@@ -629,21 +631,21 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
         </Card>
       )}
 
-      {/* Screenshot 4: Courses & Programs 2-col Grid */}
+      {/* Courses & Programs 2-col Grid */}
       {activeTab === 'COURSES' && (
         <Card className="p-6 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h2 className="text-lg font-bold text-[#063a23] dark:text-white">
+            <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
               Active Course Curriculum
             </h2>
-            <Button variant="navy" size="sm" onClick={() => openCourseForm()}>
+            <Button variant="primary" size="sm" onClick={() => openCourseForm()}>
               <Plus className="w-4 h-4" />
               <span>Add Course</span>
             </Button>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] mr-1">
               FILTER BY:
             </span>
             {(
@@ -665,8 +667,8 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                 onClick={() => setAudienceFilter(f.id)}
                 className={`px-4 py-1.5 rounded-full text-xs font-bold transition-colors ${
                   audienceFilter === f.id
-                    ? 'bg-[#063a23] text-white'
-                    : 'bg-[#f0faf5] dark:bg-[#082419] text-slate-600 dark:text-emerald-100/80'
+                    ? 'bg-[var(--accent-primary)] text-white'
+                    : 'bg-[var(--surface-tint)] text-[var(--text-body)] hover:bg-[var(--surface-tint-hover)]'
                 }`}
               >
                 {f.label}
@@ -678,7 +680,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
             {filteredCourses.map((c) => (
               <div
                 key={c.id}
-                className="rounded-3xl border border-[#e2e8f0] dark:border-emerald-800 bg-white dark:bg-[#04120c] p-5 sm:p-6 space-y-4 shadow-xs"
+                className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 sm:p-6 space-y-4 shadow-[var(--shadow-card)]"
               >
                 <div className="flex items-start justify-between gap-3 flex-wrap">
                   <div className="space-y-1.5 min-w-0">
@@ -688,13 +690,13 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                         {c.audience === 'professionals' ? 'Professionals' : 'Students'}
                       </Badge>
                     </div>
-                    <h3 className="text-lg font-bold text-[#063a23] dark:text-white leading-snug">
+                    <h3 className="font-display text-lg font-bold text-[var(--text-primary)] leading-snug">
                       {c.title}
                     </h3>
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="px-3 py-1 rounded-full bg-[#059669]/12 text-[#065f46] text-xs font-bold tabular-nums">
+                    <span className="px-3 py-1 rounded-full bg-[var(--surface-tint)] border border-[var(--border-default)] text-[var(--accent-primary)] text-xs font-bold tabular-nums">
                       {c.isFree
                         ? 'Free'
                         : `From ${formatCurrencyInr(c.priceInr)} ${c.priceUnit ?? '/ mo'}`}
@@ -703,7 +705,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                       type="button"
                       onClick={() => openCourseForm(c)}
                       aria-label={`Edit ${c.title}`}
-                      className="p-2 rounded-xl border border-[#e2e8f0] dark:border-emerald-800 text-[#063a23] dark:text-emerald-100 hover:bg-[#f0faf5]"
+                      className="p-2 rounded-xl border border-[var(--border-default)] text-[var(--text-primary)] hover:bg-[var(--surface-tint)]"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                     </button>
@@ -711,7 +713,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                       type="button"
                       onClick={() => deleteCourseMutation.mutate(c.id)}
                       aria-label={`Delete ${c.title}`}
-                      className="p-2 rounded-xl border border-[#e2e8f0] dark:border-emerald-800 text-red-600 hover:bg-red-50"
+                      className="p-2 rounded-xl border border-[var(--danger-border)] text-[var(--danger-text)] hover:bg-[var(--danger-bg)]"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -719,30 +721,36 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                 </div>
 
                 {/* Tinted Metadata Box */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-2xl bg-[#f0faf5] dark:bg-[#082419]/60 border border-[#e2e8f0] dark:border-emerald-800 p-3.5 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-subtle)] p-3.5 text-xs">
                   <div>
-                    <p className="text-[10px] font-bold uppercase text-slate-400">
+                    <p className="text-[10px] font-bold uppercase text-[var(--text-muted)]">
                       {CONTENT_CONFIG.targetAudienceLabel}
                     </p>
-                    <p className="font-bold text-[#063a23] dark:text-white mt-0.5 truncate">
+                    <p className="font-bold text-[var(--text-primary)] mt-0.5 truncate">
                       {c.targetAudience ?? c.level}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase text-slate-400">Duration</p>
-                    <p className="font-bold text-[#063a23] dark:text-white mt-0.5">
+                    <p className="text-[10px] font-bold uppercase text-[var(--text-muted)]">
+                      Duration
+                    </p>
+                    <p className="font-bold text-[var(--text-primary)] mt-0.5">
                       {c.durationLabel}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase text-slate-400">Weekly</p>
-                    <p className="font-bold text-[#063a23] dark:text-white mt-0.5 truncate">
+                    <p className="text-[10px] font-bold uppercase text-[var(--text-muted)]">
+                      Weekly
+                    </p>
+                    <p className="font-bold text-[var(--text-primary)] mt-0.5 truncate">
                       {c.weeklySchedule ?? '3 Sessions / Week'}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase text-slate-400">Format</p>
-                    <p className="font-bold text-[#063a23] dark:text-white mt-0.5 truncate">
+                    <p className="text-[10px] font-bold uppercase text-[var(--text-muted)]">
+                      Format
+                    </p>
+                    <p className="font-bold text-[var(--text-primary)] mt-0.5 truncate">
                       {c.formatLabel ?? '1-on-1 & Cohort'}
                     </p>
                   </div>
@@ -750,10 +758,10 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                       CURRICULUM TOPICS ({c.syllabus.length})
                     </p>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#059669]">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--accent-primary)]">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {c.status === 'published' ? 'ACTIVE IN CATALOG' : 'DRAFT'}
                     </span>
@@ -762,7 +770,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                     {c.syllabus.map((t, i) => (
                       <span
                         key={`${c.id}-topic-${i}`}
-                        className="px-2.5 py-1 rounded-full bg-[#f0faf5] dark:bg-[#082419] text-[11px] font-semibold text-[#063a23] dark:text-emerald-100"
+                        className="px-2.5 py-1 rounded-full bg-[var(--surface-tint)] border border-[var(--border-subtle)] text-[11px] font-semibold text-[var(--text-primary)]"
                       >
                         {t}
                       </span>
@@ -778,10 +786,10 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       {activeTab === 'DOCUMENTS' && (
         <Card className="p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-bold text-[#063a23] dark:text-white">
+            <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
               Documents &amp; Notes Hub
             </h2>
-            <Button variant="amber" size="sm" onClick={onOpenUpload}>
+            <Button variant="secondary" size="sm" onClick={onOpenUpload}>
               <Upload className="w-3.5 h-3.5" />
               <span>Upload Document</span>
             </Button>
@@ -797,7 +805,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
               {docs.map((doc) => (
                 <div
                   key={doc.id}
-                  className="rounded-2xl border border-[#e2e8f0] dark:border-emerald-800 p-4 flex flex-col justify-between gap-3 bg-[#f0faf5] dark:bg-[#082419]/40"
+                  className="rounded-2xl border border-[var(--border-subtle)] p-4 flex flex-col justify-between gap-3 bg-[var(--surface-tint)]"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -808,26 +816,26 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                         </Badge>
                       </div>
                       {doc.webViewOnly && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#ea580c]">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--accent-secondary)]">
                           <Lock className="w-3 h-3" /> Web View Only
                         </span>
                       )}
                     </div>
-                    <h3 className="text-sm font-bold text-[#063a23] dark:text-white">
+                    <h3 className="text-sm font-bold text-[var(--text-primary)]">
                       {doc.title}
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[var(--text-muted)]">
                       Recipients: {doc.recipientCount ?? 0} · Logged Views:{' '}
                       {doc.viewsCount ?? 0}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#e2e8f0] dark:border-emerald-800">
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border-subtle)]">
                     <Button size="sm" variant="outline" onClick={() => setViewDoc(doc)}>
-                      <Eye className="w-3.5 h-3.5 text-[#9333EA]" />
+                      <Eye className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                       <span>View in Web</span>
                     </Button>
-                    <Button size="sm" variant="amber" onClick={() => setSendDoc(doc)}>
+                    <Button size="sm" variant="primary" onClick={() => setSendDoc(doc)}>
                       <Send className="w-3.5 h-3.5" />
                       <span>Send</span>
                     </Button>
@@ -835,7 +843,7 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                       size="sm"
                       variant="ghost"
                       onClick={() => deleteDocMutation.mutate(doc.id)}
-                      className="text-red-600 ml-auto"
+                      className="text-[var(--danger-text)] ml-auto"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </Button>
@@ -850,10 +858,10 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
       {activeTab === 'TIMINGS' && (
         <Card className="p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-bold text-[#063a23] dark:text-white">
+            <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
               Class Timings &amp; Weekly Slots
             </h2>
-            <Button variant="navy" size="sm" onClick={() => setTimingModalOpen(true)}>
+            <Button variant="primary" size="sm" onClick={() => setTimingModalOpen(true)}>
               <Plus className="w-4 h-4" />
               <span>Add Timing Slot</span>
             </Button>
@@ -867,8 +875,8 @@ export const AdminCourseManagementSection: React.FC<AdminCourseManagementSection
                 header: 'DAY & TIME',
                 render: (t) => (
                   <div>
-                    <p className="font-bold text-[#063a23] dark:text-white">{t.dayOfWeek}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="font-bold text-[var(--text-primary)]">{t.dayOfWeek}</p>
+                    <p className="text-xs text-[var(--text-muted)]">
                       {t.startTime} – {t.endTime}
                     </p>
                   </div>

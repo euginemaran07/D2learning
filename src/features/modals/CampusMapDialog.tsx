@@ -28,32 +28,32 @@ export const CampusMapDialog: React.FC<CampusMapDialogProps> = ({
         </Button>
       }
     >
-      <div className="space-y-4 text-xs text-slate-600 dark:text-emerald-100/80">
-        <div className="rounded-2xl bg-emerald-50/80 dark:bg-[#051a11] border border-emerald-200 dark:border-emerald-900 p-5 space-y-2">
-          <p className="text-sm font-bold text-[#063a23] dark:text-emerald-300 flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-[#ea580c]" />
+      <div className="space-y-4 text-xs text-[var(--text-body)]">
+        <div className="rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-default)] p-5 space-y-2">
+          <p className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
+            <MapPin className="w-4 h-4 text-[var(--accent-secondary)]" />
             <span>Campus Address</span>
           </p>
           <p>
             {settings?.campusAddress ??
               '#42, Knowledge Park, Tech Innovation Hub, Outer Ring Road, Bengaluru 560103'}
           </p>
-          <p className="text-emerald-800 dark:text-emerald-400 font-semibold pt-1">
+          <p className="text-[var(--accent-secondary)] font-semibold pt-1">
             Nearest Transit: Bellandur Gate / Ecospace Shuttle Stop (4 min walk)
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#051a11] border border-slate-100 dark:border-emerald-900">
-            <div className="font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-orange-500" /> Front Desk
+          <div className="p-3 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)]">
+            <div className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+              <Phone className="w-3.5 h-3.5 text-[var(--accent-secondary)]" /> Front Desk
             </div>
             <div className="mt-1 tabular-nums">
               {settings?.supportPhone ?? '+91 98765 43210'}
             </div>
           </div>
-          <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#051a11] border border-slate-100 dark:border-emerald-900">
-            <div className="font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-orange-500" /> Campus Visits
+          <div className="p-3 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)]">
+            <div className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+              <Mail className="w-3.5 h-3.5 text-[var(--accent-secondary)]" /> Campus Visits
             </div>
             <div className="mt-1">{settings?.supportEmail ?? 'support@d2learning.in'}</div>
           </div>

@@ -49,13 +49,13 @@ export const RegisterPage: React.FC = () => {
         description="Create your D2 Learning Root Academy student account to enroll in cohorts and track progress."
       />
 
-      <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 shadow-xl overflow-hidden">
-        <div className="bg-[#063a23] text-white p-5 sm:p-7">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-amber-300">
+      <div className="w-full max-w-md rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] shadow-[var(--shadow-elevated)] overflow-hidden">
+        <div className="bg-[var(--surface-dark)] text-[var(--text-on-dark)] p-5 sm:p-7 border-b-4 border-[var(--accent-highlight)]">
+          <p className="text-xs font-extrabold uppercase tracking-widest text-[var(--text-on-dark-muted)]">
             Student Onboarding
           </p>
           <h1 className="font-display text-2xl font-bold mt-1">Create Learner Account</h1>
-          <p className="text-sm sm:text-xs text-emerald-100/85 mt-1">
+          <p className="text-sm sm:text-xs text-[var(--text-on-dark-muted)] mt-1">
             Enroll in courses, book 1-on-1 counseling, and access cohort labs.
           </p>
         </div>
@@ -64,7 +64,7 @@ export const RegisterPage: React.FC = () => {
           {errors.root?.message && (
             <div
               role="alert"
-              className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-900 text-xs font-semibold text-red-800 dark:text-red-200"
+              className="p-3.5 rounded-xl bg-[var(--danger-bg)] border border-[var(--danger-border)] text-xs font-semibold text-[var(--danger-text)]"
             >
               {errors.root.message}
             </div>
@@ -143,16 +143,16 @@ export const RegisterPage: React.FC = () => {
             </Select>
           </FormField>
 
-          <Button type="submit" variant="accent" loading={isSubmitting} className="w-full">
+          <Button type="submit" variant="primary" loading={isSubmitting} className="w-full">
             <UserPlus className="w-4 h-4" />
             <span>Create Account</span>
           </Button>
 
-          <p className="text-center text-sm sm:text-xs text-slate-600 dark:text-emerald-200/80 pt-1">
+          <p className="text-center text-sm sm:text-xs text-[var(--text-muted)] pt-1">
             Already have an account?{' '}
             <Link
               to="/login"
-              className="inline-flex items-center min-h-11 sm:min-h-0 font-bold text-[#063a23] dark:text-emerald-300 hover:underline"
+              className="inline-flex items-center min-h-11 sm:min-h-0 font-bold text-[var(--accent-primary)] hover:underline"
             >
               Sign In
             </Link>

@@ -68,17 +68,17 @@ export const ParentOverviewSection: React.FC<ParentChildProps> = ({
           />
           <div className="min-w-0 space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xl font-bold text-[#063a23] dark:text-white truncate">
+              <h2 className="font-display text-xl font-bold text-[var(--text-primary)] truncate">
                 {studentDisplayName}
               </h2>
               <Badge tone="green">Active Student</Badge>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#f0faf5] dark:bg-[#082419] font-mono text-xs font-bold text-[#063a23] dark:text-emerald-100">
+              <span className="px-2.5 py-0.5 rounded-full bg-[var(--surface-tint)] border border-[var(--border-subtle)] font-mono text-xs font-bold text-[var(--text-primary)]">
                 {student.rollNo}
               </span>
             </div>
-            <p className="text-xs sm:text-sm font-medium text-slate-500">
+            <p className="text-xs sm:text-sm font-medium text-[var(--text-muted)]">
               {student.courseTitle || student.levelLabel} · Faculty:{' '}
-              <span className="font-semibold text-[#063a23] dark:text-emerald-100">
+              <span className="font-semibold text-[var(--text-primary)]">
                 {student.teacherName || 'Assigned Faculty'}
               </span>
             </p>
@@ -88,7 +88,7 @@ export const ParentOverviewSection: React.FC<ParentChildProps> = ({
           href={whatsappHref}
           target="_blank"
           rel="noreferrer"
-          className="shrink-0 min-h-11 px-4 rounded-xl border border-[#059669] text-[#059669] hover:bg-[#f0faf5] text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors"
+          className="shrink-0 min-h-11 px-4 rounded-xl border border-[var(--accent-primary)] text-[var(--accent-primary)] hover:bg-[var(--surface-tint)] text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors"
         >
           <MessageCircle className="w-4 h-4" />
           <span>Contact support</span>
@@ -96,28 +96,28 @@ export const ParentOverviewSection: React.FC<ParentChildProps> = ({
       </Card>
 
       {/* Today's Classes Strip */}
-      <Card className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#fff7ee] dark:bg-[#071e15]">
+      <Card className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--surface-tint)]">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="w-10 h-10 rounded-xl bg-[#f0faf5] dark:bg-[#082419] flex items-center justify-center text-[#0f766e] shrink-0">
+          <span className="w-10 h-10 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-secondary)] shrink-0">
             <Video className="w-5 h-5" />
           </span>
           <div className="min-w-0">
             {todaysClasses.length === 0 ? (
               <>
-                <p className="text-sm font-bold text-[#063a23] dark:text-white">
+                <p className="text-sm font-bold text-[var(--text-primary)]">
                   No Live Classes Scheduled Today
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[var(--text-muted)]">
                   Upcoming sessions and classroom timings are visible in Class Schedule.
                 </p>
               </>
             ) : (
               <>
-                <p className="text-sm font-bold text-[#063a23] dark:text-white">
+                <p className="text-sm font-bold text-[var(--text-primary)]">
                   {todaysClasses.length} Live Session(s) Scheduled Today —{' '}
                   {todaysClasses[0]?.title}
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[var(--text-muted)]">
                   Starts {formatDateTime(todaysClasses[0]!.sessionDate)}
                 </p>
               </>
@@ -126,7 +126,7 @@ export const ParentOverviewSection: React.FC<ParentChildProps> = ({
         </div>
         <Link
           to="/parent/classes"
-          className="shrink-0 text-xs font-bold text-[#063a23] dark:text-amber-300 hover:underline inline-flex items-center gap-1"
+          className="shrink-0 text-xs font-bold text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1"
         >
           <span>View Class Schedule</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -135,21 +135,23 @@ export const ParentOverviewSection: React.FC<ParentChildProps> = ({
 
       {/* 4 KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <Card className="p-5 flex flex-col justify-between gap-3">
+        <Card className="p-5 flex flex-col justify-between gap-3 border-l-4 border-l-[var(--accent-primary)]">
           <div className="flex items-start justify-between">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Class Attendance
             </p>
-            <span className="w-9 h-9 rounded-xl bg-[#f0faf5] flex items-center justify-center text-[#059669]">
+            <span className="w-9 h-9 rounded-xl bg-[var(--surface-tint)] flex items-center justify-center text-[var(--accent-primary)]">
               <UserCheck className="w-4 h-4" />
             </span>
           </div>
-          <p className="text-3xl font-bold text-[#059669]">{attendancePercent}%</p>
-          <div className="pt-2.5 border-t border-[#e2e8f0] dark:border-emerald-900 flex items-center justify-between text-xs">
-            <span className="text-slate-500">{sessionsLogged} sessions logged</span>
+          <p className="font-display text-3xl font-bold text-[var(--accent-primary)]">
+            {attendancePercent}%
+          </p>
+          <div className="pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
+            <span className="text-[var(--text-muted)]">{sessionsLogged} sessions logged</span>
             <Link
               to="/parent/attendance"
-              className="font-bold text-[#063a23] dark:text-amber-300 hover:underline inline-flex items-center gap-1"
+              className="font-bold text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1"
             >
               <span>History</span>
               <ArrowRight className="w-3 h-3" />
@@ -157,40 +159,44 @@ export const ParentOverviewSection: React.FC<ParentChildProps> = ({
           </div>
         </Card>
 
-        <Card className="p-5 flex flex-col justify-between gap-3">
+        <Card className="p-5 flex flex-col justify-between gap-3 border-l-4 border-l-[var(--accent-secondary)]">
           <div className="flex items-start justify-between">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Current Level
             </p>
-            <span className="w-9 h-9 rounded-xl bg-orange-50 flex items-center justify-center text-[#ea580c]">
+            <span className="w-9 h-9 rounded-xl bg-[var(--surface-tint)] flex items-center justify-center text-[var(--accent-secondary)]">
               <Award className="w-4 h-4" />
             </span>
           </div>
-          <p className="text-2xl font-bold text-[#ea580c] truncate">{student.levelLabel}</p>
-          <div className="pt-2.5 border-t border-[#e2e8f0] dark:border-emerald-900 flex items-center justify-between text-xs">
-            <span className="text-slate-500">
+          <p className="font-display text-2xl font-bold text-[var(--text-primary)] truncate">
+            {student.levelLabel}
+          </p>
+          <div className="pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
+            <span className="text-[var(--text-muted)]">
               {student.completedModules}/{student.totalModules}{' '}
               {CONTENT_CONFIG.moduleUnitLabel}
             </span>
-            <span className="font-bold text-[#063a23] dark:text-emerald-100">On Track</span>
+            <span className="font-bold text-[var(--accent-primary)]">On Track</span>
           </div>
         </Card>
 
-        <Card className="p-5 flex flex-col justify-between gap-3">
+        <Card className="p-5 flex flex-col justify-between gap-3 border-l-4 border-l-[var(--accent-soft)]">
           <div className="flex items-start justify-between">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Homework &amp; Practice
             </p>
-            <span className="w-9 h-9 rounded-xl bg-purple-50 flex items-center justify-center text-[#9333EA]">
+            <span className="w-9 h-9 rounded-xl bg-[var(--surface-tint)] flex items-center justify-center text-[var(--accent-primary)]">
               <ClipboardList className="w-4 h-4" />
             </span>
           </div>
-          <p className="text-3xl font-bold text-[#9333EA]">{pendingHomeworkCount}</p>
-          <div className="pt-2.5 border-t border-[#e2e8f0] dark:border-emerald-900 flex items-center justify-between text-xs">
-            <span className="text-slate-500">Pending tasks</span>
+          <p className="font-display text-3xl font-bold text-[var(--text-primary)]">
+            {pendingHomeworkCount}
+          </p>
+          <div className="pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
+            <span className="text-[var(--text-muted)]">Pending tasks</span>
             <Link
               to="/parent/homework"
-              className="font-bold text-[#063a23] dark:text-amber-300 hover:underline inline-flex items-center gap-1"
+              className="font-bold text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1"
             >
               <span>View Tasks</span>
               <ArrowRight className="w-3 h-3" />
@@ -198,31 +204,27 @@ export const ParentOverviewSection: React.FC<ParentChildProps> = ({
           </div>
         </Card>
 
-        <Card className="p-5 flex flex-col justify-between gap-3">
+        <Card className="p-5 flex flex-col justify-between gap-3 border-l-4 border-l-[var(--accent-highlight)]">
           <div className="flex items-start justify-between">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Tuition Status
             </p>
-            <span className="w-9 h-9 rounded-xl bg-[#f0faf5] flex items-center justify-center text-[#059669]">
+            <span className="w-9 h-9 rounded-xl bg-[var(--surface-tint)] flex items-center justify-center text-[var(--accent-secondary)]">
               <IndianRupee className="w-4 h-4" />
             </span>
           </div>
-          <p
-            className={`text-3xl font-bold capitalize ${
-              latestInvoice?.status === 'paid' ? 'text-[#059669]' : 'text-[#ea580c]'
-            }`}
-          >
+          <p className="font-display text-3xl font-bold capitalize text-[var(--accent-primary)]">
             {latestInvoice ? latestInvoice.status : 'Up to date'}
           </p>
-          <div className="pt-2.5 border-t border-[#e2e8f0] dark:border-emerald-900 flex items-center justify-between text-xs">
-            <span className="text-slate-500">
+          <div className="pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
+            <span className="text-[var(--text-muted)]">
               {latestInvoice ? formatCurrencyInr(latestInvoice.amountInr) : 'No balance'}
             </span>
             {latestInvoice ? (
               <button
                 type="button"
                 onClick={() => onOpenReceipt(latestInvoice.id)}
-                className="font-bold text-[#063a23] dark:text-amber-300 hover:underline inline-flex items-center gap-1"
+                className="font-bold text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1"
               >
                 <span>View Official Receipt</span>
                 <ArrowRight className="w-3 h-3" />
@@ -230,7 +232,7 @@ export const ParentOverviewSection: React.FC<ParentChildProps> = ({
             ) : (
               <Link
                 to="/parent/receipts"
-                className="font-bold text-[#063a23] dark:text-amber-300 hover:underline inline-flex items-center gap-1"
+                className="font-bold text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1"
               >
                 <span>Receipts</span>
                 <ArrowRight className="w-3 h-3" />
@@ -244,16 +246,16 @@ export const ParentOverviewSection: React.FC<ParentChildProps> = ({
       <Card className="p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#ea580c]">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[var(--accent-secondary)]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>CURRICULUM MILESTONE</span>
             </span>
-            <h3 className="text-lg sm:text-xl font-bold text-[#063a23] dark:text-white">
+            <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--text-primary)]">
               What {studentDisplayName} is Learning This Week
             </h3>
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-[var(--text-muted)]">
               {CONTENT_CONFIG.currentModuleLabel}:{' '}
-              <span className="font-bold text-[#063a23] dark:text-white">
+              <span className="font-bold text-[var(--text-primary)]">
                 {student.currentModule}
               </span>
             </p>
@@ -266,29 +268,29 @@ export const ParentOverviewSection: React.FC<ParentChildProps> = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 rounded-2xl bg-[#f0f9f9] dark:bg-sky-950/40 border border-[#a5f3fc] dark:border-sky-900 space-y-1.5">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#0f766e]">
+          <div className="p-4 rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-subtle)] space-y-1.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-secondary)]">
               {CONTENT_CONFIG.focusTopicsLabel}
             </p>
-            <p className="text-sm font-medium text-[#063a23] dark:text-slate-100 leading-relaxed">
+            <p className="text-sm font-medium text-[var(--text-primary)] leading-relaxed">
               {student.focusTopics || 'Core module concepts and guided examples.'}
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#fff7ee] dark:bg-amber-950/35 border border-[#fed7aa] dark:border-amber-900 space-y-1.5">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#c2410c] dark:text-amber-300">
+          <div className="p-4 rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-default)] space-y-1.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-primary)]">
               {CONTENT_CONFIG.practiceTasksLabel}
             </p>
-            <p className="text-sm font-medium text-[#063a23] dark:text-slate-100 leading-relaxed">
+            <p className="text-sm font-medium text-[var(--text-primary)] leading-relaxed">
               {student.practiceTasks || 'Short daily practice drills from the study sheet.'}
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#f0faf5] dark:bg-emerald-950/35 border border-[#a7f3d0] dark:border-emerald-900 space-y-1.5">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#065f46] dark:text-emerald-300">
+          <div className="p-4 rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-strong)] space-y-1.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-primary)]">
               {CONTENT_CONFIG.homeSupportTipLabel}
             </p>
-            <p className="text-sm font-medium text-[#063a23] dark:text-slate-100 leading-relaxed">
+            <p className="text-sm font-medium text-[var(--text-primary)] leading-relaxed">
               {student.homeSupportTip ||
                 'Ask your learner to explain today’s topic in their own words.'}
             </p>
@@ -305,8 +307,8 @@ export const ParentNoticesSection: React.FC<{ childSummary: ParentChildSummaryDT
 }) => (
   <Card className="p-6 space-y-4">
     <div className="flex items-center gap-2">
-      <Megaphone className="w-5 h-5 text-[#ea580c]" />
-      <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+      <Megaphone className="w-5 h-5 text-[var(--accent-secondary)]" />
+      <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
         Academy Notice Board
       </h3>
     </div>
@@ -321,15 +323,15 @@ export const ParentNoticesSection: React.FC<{ childSummary: ParentChildSummaryDT
         {childSummary.notices.map((n) => (
           <div
             key={n.id}
-            className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] space-y-1"
+            className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)] space-y-1"
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="text-sm font-bold text-[#063a23] dark:text-white">{n.title}</p>
-              <span className="text-[11px] text-slate-400">
+              <p className="text-sm font-bold text-[var(--text-primary)]">{n.title}</p>
+              <span className="text-[11px] text-[var(--text-muted)]">
                 {formatDateShort(n.createdAt)}
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-emerald-100/80">{n.body}</p>
+            <p className="text-xs text-[var(--text-body)]">{n.body}</p>
           </div>
         ))}
       </div>
@@ -342,8 +344,8 @@ export const ParentClassesSection: React.FC<{ childSummary: ParentChildSummaryDT
 }) => (
   <Card className="p-6 space-y-4">
     <div className="flex items-center gap-2">
-      <CalendarClock className="w-5 h-5 text-[#0f766e]" />
-      <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+      <CalendarClock className="w-5 h-5 text-[var(--accent-secondary)]" />
+      <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
         Live Classes &amp; Schedule ({childSummary.student.studentName})
       </h3>
     </div>
@@ -358,11 +360,11 @@ export const ParentClassesSection: React.FC<{ childSummary: ParentChildSummaryDT
         {childSummary.upcomingClasses.map((c) => (
           <div
             key={c.id}
-            className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] flex flex-wrap items-center justify-between gap-3"
+            className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)] flex flex-wrap items-center justify-between gap-3"
           >
             <div>
-              <p className="text-sm font-bold text-[#063a23] dark:text-white">{c.title}</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm font-bold text-[var(--text-primary)]">{c.title}</p>
+              <p className="text-xs text-[var(--text-muted)]">
                 {formatDateTime(c.sessionDate)} · {c.durationMinutes} mins
               </p>
             </div>
@@ -379,8 +381,8 @@ export const ParentHomeworkSection: React.FC<{ childSummary: ParentChildSummaryD
 }) => (
   <Card className="p-6 space-y-4">
     <div className="flex items-center gap-2">
-      <BookOpen className="w-5 h-5 text-[#9333EA]" />
-      <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+      <BookOpen className="w-5 h-5 text-[var(--accent-primary)]" />
+      <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
         Homework &amp; Practice ({childSummary.student.studentName})
       </h3>
     </div>
@@ -395,13 +397,13 @@ export const ParentHomeworkSection: React.FC<{ childSummary: ParentChildSummaryD
         {childSummary.assignments.map((a) => (
           <div
             key={a.id}
-            className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] space-y-1"
+            className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)] space-y-1"
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="text-sm font-bold text-[#063a23] dark:text-white">{a.title}</p>
+              <p className="text-sm font-bold text-[var(--text-primary)]">{a.title}</p>
               <Badge tone="amber">Due {formatDateShort(a.dueDate)}</Badge>
             </div>
-            <p className="text-xs text-slate-600 dark:text-emerald-100/80">{a.description}</p>
+            <p className="text-xs text-[var(--text-body)]">{a.description}</p>
           </div>
         ))}
       </div>
@@ -424,7 +426,9 @@ export const ParentAttendanceSection: React.FC<{ childSummary: ParentChildSummar
       key: 'sessionId',
       header: 'Session',
       render: (a) => (
-        <span className="font-mono text-xs text-slate-500">{a.sessionId.slice(0, 8)}</span>
+        <span className="font-mono text-xs text-[var(--text-muted)]">
+          {a.sessionId.slice(0, 8)}
+        </span>
       ),
     },
     {
@@ -442,8 +446,8 @@ export const ParentAttendanceSection: React.FC<{ childSummary: ParentChildSummar
     <Card className="p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="w-5 h-5 text-[#059669]" />
-          <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+          <CheckCircle2 className="w-5 h-5 text-[var(--accent-primary)]" />
+          <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
             Attendance Log ({childSummary.attendancePercent}%)
           </h3>
         </div>
@@ -480,10 +484,10 @@ export const ParentReceiptsSection: React.FC<ParentChildProps> = ({
       header: 'Description',
       render: (i) => (
         <div>
-          <p className="font-bold text-[#063a23] dark:text-white">
+          <p className="font-bold text-[var(--text-primary)]">
             {i.courseTitle || i.description}
           </p>
-          <p className="text-xs text-slate-500">Due {formatDateShort(i.dueDate)}</p>
+          <p className="text-xs text-[var(--text-muted)]">Due {formatDateShort(i.dueDate)}</p>
         </div>
       ),
     },
@@ -519,10 +523,10 @@ export const ParentReceiptsSection: React.FC<ParentChildProps> = ({
   return (
     <Card className="p-6 space-y-4">
       <div>
-        <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+        <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
           Tuition &amp; Official Receipts ({childSummary.student.studentName})
         </h3>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-[var(--text-muted)]">
           View tuition payment statuses and print official academy receipts.
         </p>
       </div>

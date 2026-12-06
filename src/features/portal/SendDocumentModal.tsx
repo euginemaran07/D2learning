@@ -77,7 +77,7 @@ export const SendDocumentModal: React.FC<SendDocumentModalProps> = ({ document, 
         <div className="space-y-1.5">
           <label
             htmlFor="send-batch"
-            className="block text-xs font-bold uppercase tracking-wider text-slate-600"
+            className="block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]"
           >
             Send to Entire Batch (Optional)
           </label>
@@ -92,18 +92,18 @@ export const SendDocumentModal: React.FC<SendDocumentModalProps> = ({ document, 
         </div>
 
         <div className="space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
             Select Students
           </p>
-          <div className="max-h-56 overflow-y-auto rounded-2xl border border-slate-200 dark:border-emerald-900 divide-y divide-slate-200 dark:divide-emerald-900">
+          <div className="max-h-56 overflow-y-auto rounded-2xl border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
             {(studentsRes?.data ?? []).map((st) => (
               <label
                 key={st.userId}
-                className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-[#f0faf5] dark:hover:bg-[#082419] cursor-pointer text-xs"
+                className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-[var(--surface-tint)] cursor-pointer text-xs"
               >
                 <div>
-                  <p className="font-bold text-slate-900 dark:text-white">{st.studentName}</p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="font-bold text-[var(--text-primary)]">{st.studentName}</p>
+                  <p className="text-[11px] text-[var(--text-muted)]">
                     {st.rollNo || 'Unassigned'} · {st.studentEmail}
                   </p>
                 </div>

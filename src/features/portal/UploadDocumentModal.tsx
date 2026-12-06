@@ -143,16 +143,16 @@ export const UploadDocumentModal: React.FC<UploadDocumentModalProps> = ({ open, 
             type="file"
             accept=".pdf,.png,.jpg,.jpeg,.webp,.txt"
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-            className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#063a23] file:text-white hover:file:bg-emerald-900"
+            className="w-full text-xs text-[var(--text-muted)] file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[var(--accent-primary)] file:text-white hover:file:bg-[var(--accent-primary-hover)]"
           />
         </FormField>
 
-        <label className="flex items-center gap-2.5 text-xs font-semibold text-[#0c462e] dark:text-emerald-100 cursor-pointer">
+        <label className="flex items-center gap-2.5 text-xs font-semibold text-[var(--text-primary)] cursor-pointer">
           <input
             type="checkbox"
             checked={webViewOnly}
             onChange={(e) => setWebViewOnly(e.target.checked)}
-            className="w-4 h-4 rounded border-slate-300 text-[#063a23]"
+            className="w-4 h-4 rounded border-[var(--border-strong)] text-[var(--accent-primary)]"
           />
           <span>Web View Only (Disable direct download &amp; enable watermarked viewer)</span>
         </label>

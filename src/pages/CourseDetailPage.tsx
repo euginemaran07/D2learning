@@ -91,7 +91,7 @@ export const CourseDetailPage: React.FC = () => {
   if (error || !course) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-4">
-        <h1 className="font-display text-2xl font-bold text-[#172347] dark:text-white">
+        <h1 className="font-display text-2xl font-bold text-[var(--text-primary)]">
           Course not found
         </h1>
         <Link to="/courses">
@@ -125,7 +125,7 @@ export const CourseDetailPage: React.FC = () => {
         : null;
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7] dark:bg-[#04140d] pb-16">
+    <div className="min-h-screen bg-transparent pb-16">
       <PageMeta
         title={`${course.title} | ${ACADEMY_CONFIG.names.primary}`}
         description={course.description}
@@ -134,7 +134,7 @@ export const CourseDetailPage: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 space-y-8">
         <Link
           to={backLink}
-          className="inline-flex items-center gap-2 min-h-11 sm:min-h-0 text-sm sm:text-xs font-extrabold text-[#172347] dark:text-emerald-300 hover:underline"
+          className="inline-flex items-center gap-2 min-h-11 sm:min-h-0 text-sm sm:text-xs font-extrabold text-[var(--text-primary)] hover:underline"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>{backLabel}</span>
@@ -154,33 +154,33 @@ export const CourseDetailPage: React.FC = () => {
                 <Badge tone="amber">{meta.formatLabel}</Badge>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#172347] dark:text-white leading-tight">
+              <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] leading-tight">
                 {course.title}
               </h1>
 
-              <p className="text-base text-slate-700 dark:text-emerald-100/85 leading-relaxed">
+              <p className="text-base text-[var(--text-body)] leading-relaxed">
                 {course.description}
               </p>
             </div>
 
             {/* Course Poster Visual */}
-            <div className="rounded-3xl bg-white dark:bg-[#071e15] border-2 border-slate-200 dark:border-emerald-900 p-4 sm:p-5 space-y-4 shadow-xs">
+            <div className="rounded-3xl bg-[var(--surface-card)] border-2 border-[var(--border-subtle)] p-4 sm:p-5 space-y-4 shadow-[var(--shadow-card)]">
               <CourseVisualSvg
                 kind={meta.sampleVisual}
                 accentHex={meta.accentHex}
                 className="rounded-2xl max-h-72 mx-auto"
               />
 
-              <div className="rounded-2xl bg-[#FFF9E6] dark:bg-[#0a2318] border border-[#F8B91E]/60 p-4 flex items-start gap-3">
+              <div className="rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-default)] p-4 flex items-start gap-3">
                 <Sparkles
-                  className="w-5 h-5 text-[#F26A21] shrink-0 mt-0.5"
+                  className="w-5 h-5 text-[var(--accent-secondary)] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <div className="space-y-1">
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#9A6B00] dark:text-amber-300">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-primary)]">
                     Try / Sample Activity: {meta.sampleTitle}
                   </p>
-                  <p className="text-sm text-[#172347] dark:text-emerald-100 leading-relaxed">
+                  <p className="text-sm text-[var(--text-body)] leading-relaxed">
                     {meta.sampleSummary}
                   </p>
                 </div>
@@ -188,25 +188,27 @@ export const CourseDetailPage: React.FC = () => {
             </div>
 
             {posterHighlight && (
-              <div className="rounded-3xl bg-[#172347] text-white p-6 space-y-2 border-2 border-[#F8B91E]">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#F8B91E]">
+              <div className="rounded-3xl bg-[var(--surface-dark)] text-[var(--text-on-dark)] p-6 space-y-2 border-2 border-[var(--accent-highlight)]">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-on-dark-muted)]">
                   From Our Academy Poster
                 </span>
                 <h2 className="font-display text-xl font-bold">{posterHighlight.title}</h2>
-                <p className="text-sm text-slate-200">{posterHighlight.details}</p>
+                <p className="text-sm text-[var(--text-on-dark-muted)]">
+                  {posterHighlight.details}
+                </p>
               </div>
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-3xl bg-white dark:bg-[#071e15] border-2 border-slate-200 dark:border-emerald-900 p-6 space-y-3">
-                <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300">
+              <div className="rounded-3xl bg-[var(--surface-card)] border-2 border-[var(--border-subtle)] p-6 space-y-3 shadow-[var(--shadow-card)]">
+                <h2 className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
                   What Learners Cover
                 </h2>
-                <ul className="space-y-2.5 text-sm text-[#172347] dark:text-emerald-100">
+                <ul className="space-y-2.5 text-sm text-[var(--text-primary)]">
                   {course.syllabus.map((mod) => (
                     <li key={mod} className="flex items-start gap-2.5">
                       <BookOpen
-                        className="w-4 h-4 text-[#3AA6F0] shrink-0 mt-0.5"
+                        className="w-4 h-4 text-[var(--accent-secondary)] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <span>{mod}</span>
@@ -215,15 +217,15 @@ export const CourseDetailPage: React.FC = () => {
                 </ul>
               </div>
 
-              <div className="rounded-3xl bg-[#EFF9EC] dark:bg-[#071e15] border-2 border-[#5A9E3B]/40 dark:border-emerald-900 p-6 space-y-3">
-                <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#2E7D32] dark:text-emerald-300">
+              <div className="rounded-3xl bg-[var(--surface-tint)] border-2 border-[var(--border-default)] p-6 space-y-3">
+                <h2 className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-primary)]">
                   Key Outcomes
                 </h2>
-                <ul className="space-y-2.5 text-sm text-[#172347] dark:text-emerald-100">
+                <ul className="space-y-2.5 text-sm text-[var(--text-primary)]">
                   {course.outcomes.map((out) => (
                     <li key={out} className="flex items-start gap-2.5">
                       <Check
-                        className="w-4 h-4 text-[#5A9E3B] shrink-0 mt-0.5"
+                        className="w-4 h-4 text-[var(--accent-secondary)] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <span>{out}</span>
@@ -233,18 +235,18 @@ export const CourseDetailPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 space-y-4">
-              <h2 className="font-display text-xl font-extrabold text-[#172347] dark:text-white">
+            <div className="rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-6 space-y-4 shadow-[var(--shadow-card)]">
+              <h2 className="font-display text-xl font-extrabold text-[var(--text-primary)]">
                 Common Questions
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 {ACADEMY_CONFIG.faqs.slice(0, 4).map((faq) => (
                   <div
                     key={faq.id}
-                    className="p-4 rounded-2xl bg-[#FFFDF7] dark:bg-[#082419] border border-slate-200 dark:border-emerald-900 space-y-1.5"
+                    className="p-4 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] space-y-1.5"
                   >
-                    <p className="font-bold text-[#172347] dark:text-white">{faq.question}</p>
-                    <p className="text-xs text-slate-600 dark:text-emerald-200/80 leading-relaxed">
+                    <p className="font-bold text-[var(--text-primary)]">{faq.question}</p>
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                       {faq.answer}
                     </p>
                   </div>
@@ -254,32 +256,41 @@ export const CourseDetailPage: React.FC = () => {
           </div>
 
           {/* Sticky Inquiry & Enrollment Card */}
-          <aside className="lg:col-span-4 rounded-3xl bg-white dark:bg-[#071e15] border-2 border-[#172347]/15 dark:border-emerald-900 p-6 shadow-md space-y-5 lg:sticky lg:top-24">
+          <aside className="lg:col-span-4 rounded-3xl bg-[var(--surface-card)] border-2 border-[var(--border-default)] p-6 shadow-[var(--shadow-elevated)] space-y-5 lg:sticky lg:top-24">
             <div className="space-y-1">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
                 Course Fee
               </span>
-              <div className="text-2xl font-extrabold text-[#172347] dark:text-amber-300">
+              <div className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
                 {feeDisplay}
               </div>
-              <p className="text-xs text-slate-500 dark:text-emerald-200/75">
+              <p className="text-xs text-[var(--text-muted)]">
                 {meta.ageRange} · {meta.formatLabel}
               </p>
             </div>
 
-            <div className="space-y-2.5 text-xs text-slate-700 dark:text-emerald-100/85 border-y border-slate-100 dark:border-emerald-900 py-4">
+            <div className="space-y-2.5 text-xs text-[var(--text-body)] border-y border-[var(--border-subtle)] py-4">
               <div className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-[#F26A21] shrink-0" aria-hidden="true" />
+                <Clock
+                  className="w-4 h-4 text-[var(--accent-secondary)] shrink-0"
+                  aria-hidden="true"
+                />
                 <span>
                   {course.durationLabel} · {course.lessonsLabel}
                 </span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Globe className="w-4 h-4 text-[#3AA6F0] shrink-0" aria-hidden="true" />
+                <Globe
+                  className="w-4 h-4 text-[var(--accent-secondary)] shrink-0"
+                  aria-hidden="true"
+                />
                 <span>Instruction in English &amp; Tamil ({meta.modeLabel})</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Award className="w-4 h-4 text-[#5A9E3B] shrink-0" aria-hidden="true" />
+                <Award
+                  className="w-4 h-4 text-[var(--accent-secondary)] shrink-0"
+                  aria-hidden="true"
+                />
                 <span>Certificate provided on completion</span>
               </div>
             </div>
@@ -288,7 +299,7 @@ export const CourseDetailPage: React.FC = () => {
               <div className="space-y-1.5">
                 <label
                   htmlFor="course-batch-select"
-                  className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-emerald-300"
+                  className="block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]"
                 >
                   Available Batch
                 </label>
@@ -310,7 +321,7 @@ export const CourseDetailPage: React.FC = () => {
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="w-full min-h-11 px-4 py-3 rounded-2xl bg-[#2E7D32] hover:bg-[#236327] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full min-h-11 px-4 py-3 rounded-2xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>Ask on WhatsApp ({ACADEMY_CONFIG.contact.phoneDisplay})</span>
@@ -318,16 +329,17 @@ export const CourseDetailPage: React.FC = () => {
 
             <Button
               type="button"
+              variant="secondary"
               onClick={() => openCounseling(course.title)}
-              className="w-full bg-[#F26A21] hover:bg-[#d85813] text-white font-extrabold rounded-2xl"
+              className="w-full font-extrabold rounded-2xl"
             >
               <Calendar className="w-4 h-4" aria-hidden="true" />
               <span>Book a Free Demo</span>
             </Button>
 
             {existingEnrollment ? (
-              <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 space-y-2">
-                <p className="text-xs font-bold text-[#063a23] dark:text-emerald-200 flex items-center gap-1.5">
+              <div className="p-4 rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-default)] space-y-2">
+                <p className="text-xs font-bold text-[var(--accent-primary)] flex items-center gap-1.5">
                   <Check className="w-4 h-4" />
                   Enrollment status: {existingEnrollment.status.toUpperCase()}
                 </p>
@@ -347,7 +359,7 @@ export const CourseDetailPage: React.FC = () => {
                 Enroll via Student Account
               </Button>
             ) : user ? (
-              <p className="text-xs text-slate-500 dark:text-emerald-200/75 text-center">
+              <p className="text-xs text-[var(--text-muted)] text-center">
                 Signed in as <strong>{user.role}</strong>. Manage enrollments from your portal.
               </p>
             ) : (

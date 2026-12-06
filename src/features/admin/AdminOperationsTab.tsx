@@ -1,13 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  Calendar,
-  Download,
-  List,
-  Megaphone,
-  Plus,
-  Trash2,
-} from 'lucide-react';
+import { Calendar, Download, List, Megaphone, Plus, Trash2 } from 'lucide-react';
 import type {
   AnnouncementDTO,
   ContactMessageDTO,
@@ -37,9 +30,9 @@ export const AdminOperationsTab: React.FC = () => {
   const queryClient = useQueryClient();
   const { showToast } = useToast();
 
-  const [subTab, setSubTab] = useState<'enrollments' | 'counseling' | 'messages' | 'announcements'>(
-    'enrollments'
-  );
+  const [subTab, setSubTab] = useState<
+    'enrollments' | 'counseling' | 'messages' | 'announcements'
+  >('enrollments');
   const [counselingView, setCounselingView] = useState<'list' | 'calendar'>('list');
 
   // Enrollments state
@@ -205,8 +198,8 @@ export const AdminOperationsTab: React.FC = () => {
       header: 'Student',
       render: (e) => (
         <div>
-          <p className="font-bold text-slate-900 dark:text-white">{e.studentName}</p>
-          <p className="text-xs text-slate-500 dark:text-emerald-200/70">{e.studentEmail}</p>
+          <p className="font-bold text-[var(--text-primary)]">{e.studentName}</p>
+          <p className="text-xs text-[var(--text-muted)]">{e.studentEmail}</p>
         </div>
       ),
     },
@@ -215,8 +208,8 @@ export const AdminOperationsTab: React.FC = () => {
       header: 'Course',
       render: (e) => (
         <div>
-          <p className="text-xs font-bold text-slate-800 dark:text-emerald-100">{e.courseTitle}</p>
-          <p className="text-[11px] text-slate-500 dark:text-emerald-200/60">
+          <p className="text-xs font-bold text-[var(--text-primary)]">{e.courseTitle}</p>
+          <p className="text-[11px] text-[var(--text-muted)]">
             {e.batchName ?? 'General Cohort'}
           </p>
         </div>
@@ -274,8 +267,8 @@ export const AdminOperationsTab: React.FC = () => {
       header: 'Applicant',
       render: (c) => (
         <div>
-          <p className="font-bold text-slate-900 dark:text-white">{c.fullName}</p>
-          <p className="text-xs text-slate-500 dark:text-emerald-200/70">
+          <p className="font-bold text-[var(--text-primary)]">{c.fullName}</p>
+          <p className="text-xs text-[var(--text-muted)]">
             {c.phone} {c.email ? `· ${c.email}` : ''}
           </p>
         </div>
@@ -287,7 +280,7 @@ export const AdminOperationsTab: React.FC = () => {
       render: (c) => (
         <div>
           <p className="text-xs font-bold">{c.track}</p>
-          <p className="text-[11px] text-slate-500 dark:text-emerald-200/70">{c.preferredSlot}</p>
+          <p className="text-[11px] text-[var(--text-muted)]">{c.preferredSlot}</p>
         </div>
       ),
     },
@@ -329,8 +322,8 @@ export const AdminOperationsTab: React.FC = () => {
       header: 'Sender',
       render: (m) => (
         <div>
-          <p className="font-bold text-slate-900 dark:text-white">{m.fullName}</p>
-          <p className="text-xs text-slate-500 dark:text-emerald-200/70">
+          <p className="font-bold text-[var(--text-primary)]">{m.fullName}</p>
+          <p className="text-xs text-[var(--text-muted)]">
             {m.email} · {m.phone}
           </p>
         </div>
@@ -342,7 +335,7 @@ export const AdminOperationsTab: React.FC = () => {
       render: (m) => (
         <div className="max-w-xs">
           <p className="text-xs font-bold">{m.subject}</p>
-          <p className="text-xs text-slate-500 dark:text-emerald-200/75 truncate">{m.message}</p>
+          <p className="text-xs text-[var(--text-muted)] truncate">{m.message}</p>
         </div>
       ),
     },
@@ -391,7 +384,7 @@ export const AdminOperationsTab: React.FC = () => {
           <div className="flex items-center gap-2">
             <a
               href="/api/v1/enrollments/export"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-emerald-800 bg-white dark:bg-emerald-950/50 px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-emerald-100"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)] px-3.5 py-2 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--surface-tint)]"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>
@@ -431,7 +424,7 @@ export const AdminOperationsTab: React.FC = () => {
             </Button>
             <a
               href="/api/v1/counseling/export"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-emerald-800 bg-white dark:bg-emerald-950/50 px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-emerald-100"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)] px-3.5 py-2 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--surface-tint)]"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>
@@ -445,7 +438,12 @@ export const AdminOperationsTab: React.FC = () => {
           data={enrollmentsData?.data ?? []}
           columns={enrollmentCols}
           rowKey={(e) => e.id}
-          emptyState={<EmptyState title="No enrollments" description="Student enrollments will appear here." />}
+          emptyState={
+            <EmptyState
+              title="No enrollments"
+              description="Student enrollments will appear here."
+            />
+          }
         />
       )}
 
@@ -455,19 +453,22 @@ export const AdminOperationsTab: React.FC = () => {
             data={counselingData?.data ?? []}
             columns={counselingCols}
             rowKey={(c) => c.id}
-            emptyState={<EmptyState title="No counseling requests" description="Booked calls will show up here." />}
+            emptyState={
+              <EmptyState
+                title="No counseling requests"
+                description="Booked calls will show up here."
+              />
+            }
           />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {groupedBySlot.map(([slot, list]) => (
               <div
                 key={slot}
-                className="rounded-2xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-4 space-y-3"
+                className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-4 space-y-3"
               >
-                <div className="flex items-center justify-between border-b border-slate-100 dark:border-emerald-900 pb-2">
-                  <p className="text-xs font-extrabold text-emerald-900 dark:text-emerald-300">
-                    {slot}
-                  </p>
+                <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
+                  <p className="text-xs font-extrabold text-[var(--accent-primary)]">{slot}</p>
                   <Badge tone="emerald">{list.length}</Badge>
                 </div>
                 <div className="space-y-2">
@@ -481,15 +482,15 @@ export const AdminOperationsTab: React.FC = () => {
                         setCStatus(req.status);
                         setCNotes(req.notes ?? '');
                       }}
-                      className="w-full text-left rounded-xl p-2.5 bg-slate-50 dark:bg-emerald-950/50 hover:bg-emerald-50 dark:hover:bg-emerald-900/40 transition-colors"
+                      className="w-full text-left rounded-xl p-2.5 bg-[var(--surface-subtle)] hover:bg-[var(--surface-tint)] transition-colors"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-slate-900 dark:text-white">
+                        <span className="text-xs font-bold text-[var(--text-primary)]">
                           {req.fullName}
                         </span>
                         <Badge tone={statusTone(req.status)}>{req.status}</Badge>
                       </div>
-                      <p className="text-[11px] text-slate-500 dark:text-emerald-200/70 mt-0.5">
+                      <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
                         {req.track} · {req.counselorName ?? 'Unassigned'}
                       </p>
                     </button>
@@ -505,15 +506,20 @@ export const AdminOperationsTab: React.FC = () => {
           data={contactData?.data ?? []}
           columns={contactCols}
           rowKey={(m) => m.id}
-          emptyState={<EmptyState title="Inbox empty" description="Contact inquiries will arrive here." />}
+          emptyState={
+            <EmptyState
+              title="Inbox empty"
+              description="Contact inquiries will arrive here."
+            />
+          }
         />
       )}
 
       {subTab === 'announcements' && (
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-          <div className="lg:col-span-2 rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 space-y-4">
-            <h3 className="text-base font-extrabold text-slate-950 dark:text-white flex items-center gap-2">
-              <Megaphone className="w-4 h-4 text-orange-600" />
+          <div className="lg:col-span-2 rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-6 space-y-4">
+            <h3 className="font-display text-base font-extrabold text-[var(--text-primary)] flex items-center gap-2">
+              <Megaphone className="w-4 h-4 text-[var(--accent-secondary)]" />
               <span>Publish Announcement</span>
             </h3>
             <FormField label="Headline" htmlFor="an-title" required>
@@ -575,18 +581,18 @@ export const AdminOperationsTab: React.FC = () => {
             {(announcementsData?.data ?? []).map((ann) => (
               <div
                 key={ann.id}
-                className="rounded-2xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-4 flex items-start justify-between gap-4"
+                className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-4 flex items-start justify-between gap-4"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h4 className="font-bold text-slate-950 dark:text-white text-sm">
+                    <h4 className="font-bold text-[var(--text-primary)] text-sm">
                       {ann.title}
                     </h4>
                     <Badge tone="emerald">{ann.targetRole}</Badge>
                     {ann.courseTitle && <Badge tone="teal">{ann.courseTitle}</Badge>}
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-emerald-200/80">{ann.body}</p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-[var(--text-body)]">{ann.body}</p>
+                  <p className="text-[11px] text-[var(--text-muted)]">
                     {formatDateShort(ann.createdAt)} · {ann.authorName ?? 'Staff'}
                   </p>
                 </div>
@@ -595,7 +601,7 @@ export const AdminOperationsTab: React.FC = () => {
                   variant="ghost"
                   onClick={() => deleteAnnouncement.mutate(ann.id)}
                 >
-                  <Trash2 className="w-4 h-4 text-red-600" />
+                  <Trash2 className="w-4 h-4 text-[var(--danger-text)]" />
                 </Button>
               </div>
             ))}
@@ -695,7 +701,10 @@ export const AdminOperationsTab: React.FC = () => {
             <Button variant="outline" onClick={() => setCounselingEdit(null)}>
               Cancel
             </Button>
-            <Button loading={updateCounseling.isPending} onClick={() => updateCounseling.mutate()}>
+            <Button
+              loading={updateCounseling.isPending}
+              onClick={() => updateCounseling.mutate()}
+            >
               Save Assignment
             </Button>
           </div>
@@ -710,7 +719,7 @@ export const AdminOperationsTab: React.FC = () => {
         subtitle={`${replyTarget?.fullName ?? ''} · ${replyTarget?.email ?? ''}`}
       >
         <div className="space-y-4">
-          <div className="rounded-xl bg-slate-50 dark:bg-emerald-950/60 p-4 text-sm text-slate-700 dark:text-emerald-100">
+          <div className="rounded-xl bg-[var(--surface-subtle)] p-4 text-sm text-[var(--text-body)]">
             {replyTarget?.message}
           </div>
           <FormField label="Status" htmlFor="cr-status">

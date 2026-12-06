@@ -24,16 +24,14 @@ export class ErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <div className="min-h-[40vh] flex items-center justify-center p-6">
-          <div className="max-w-md w-full rounded-3xl border border-red-200 dark:border-red-900 bg-white dark:bg-[#071e15] p-8 text-center space-y-4 shadow-sm">
+          <div className="max-w-md w-full rounded-3xl border border-[var(--danger-border)] bg-[var(--surface-card)] p-8 text-center space-y-4 shadow-[var(--shadow-card)]">
             <div className="w-12 h-12 rounded-2xl bg-red-100 text-red-700 flex items-center justify-center mx-auto">
               <AlertTriangle className="w-6 h-6" />
             </div>
-            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+            <h2 className="font-display text-lg font-extrabold text-[var(--text-primary)]">
               Something went wrong
             </h2>
-            <p className="text-xs text-slate-600 dark:text-emerald-200/75">
-              {this.state.message}
-            </p>
+            <p className="text-xs text-[var(--text-muted)]">{this.state.message}</p>
             <Button onClick={() => window.location.reload()}>Reload View</Button>
           </div>
         </div>

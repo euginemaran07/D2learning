@@ -135,7 +135,7 @@ export const VirtualAbacus: React.FC = () => {
         <div
           aria-live="polite"
           data-testid="abacus-readout"
-          className="flex-1 min-w-[6ch] rounded-xl border border-[#e2e8f0] dark:border-emerald-800 bg-[#f0faf5] dark:bg-[#082419] px-3.5 py-1.5 text-right font-mono text-xl sm:text-2xl font-bold text-[#063a23] dark:text-emerald-100 tabular-nums"
+          className="flex-1 min-w-[6ch] rounded-xl border border-[var(--border-default)] bg-[var(--surface-subtle)] px-3.5 py-1.5 text-right font-mono text-xl sm:text-2xl font-bold text-[var(--text-primary)] tabular-nums"
         >
           {formattedNumber}
         </div>
@@ -219,7 +219,7 @@ export const VirtualAbacus: React.FC = () => {
         </div>
       </div>
 
-      <p className="text-[11px] font-medium text-slate-500 dark:text-emerald-200/75 text-center">
+      <p className="text-[11px] font-medium text-[var(--text-muted)] text-center">
         Teal beads = 5 · Rust beads = 1
       </p>
     </div>

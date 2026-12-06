@@ -42,7 +42,7 @@ export const Dialog: React.FC<DialogProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--surface-overlay)] backdrop-blur-xs p-0 sm:p-4"
       onClick={onClose}
       role="presentation"
     >
@@ -50,13 +50,15 @@ export const Dialog: React.FC<DialogProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`w-full ${maxWidthClass} max-h-[92dvh] sm:max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 shadow-2xl overflow-hidden`}
+        className={`w-full ${maxWidthClass} max-h-[92dvh] sm:max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] shadow-[var(--shadow-elevated)] overflow-hidden`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#063a23] text-white px-5 sm:px-6 py-4 flex items-start justify-between gap-3 shrink-0">
+        <div className="bg-[var(--surface-dark)] text-[var(--text-on-dark)] px-5 sm:px-6 py-4 flex items-start justify-between gap-3 shrink-0">
           <div className="min-w-0">
             {subtitle && (
-              <p className="text-xs font-semibold text-amber-300 mb-0.5">{subtitle}</p>
+              <p className="text-xs font-semibold text-[var(--text-on-dark-muted)] mb-0.5">
+                {subtitle}
+              </p>
             )}
             <h2 id={titleId} className="text-lg font-extrabold leading-snug">
               {title}
@@ -81,7 +83,7 @@ export const Dialog: React.FC<DialogProps> = ({
         </div>
 
         {footer && (
-          <div className="px-5 sm:px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[#f0faf5] dark:bg-[#04120c] border-t border-slate-200 dark:border-emerald-900 shrink-0">
+          <div className="px-5 sm:px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[var(--surface-tint)] border-t border-[var(--border-subtle)] shrink-0">
             {footer}
           </div>
         )}

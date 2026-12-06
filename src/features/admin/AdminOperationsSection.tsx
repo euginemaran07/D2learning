@@ -87,10 +87,10 @@ export const AdminFeesSection: React.FC = () => {
     <div className="space-y-6">
       <Card className="p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#063a23] dark:text-white">
+          <h1 className="font-display text-2xl font-bold text-[var(--text-primary)]">
             Fees &amp; Payments
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
+          <p className="text-xs sm:text-sm text-[var(--text-muted)]">
             Track invoices, record tuition payments, open printable receipts, and export CSV.
           </p>
         </div>
@@ -110,7 +110,7 @@ export const AdminFeesSection: React.FC = () => {
               <span>Export CSV</span>
             </Button>
           </a>
-          <Button variant="navy" size="sm" onClick={() => setCreateOpen(true)}>
+          <Button variant="primary" size="sm" onClick={() => setCreateOpen(true)}>
             <Plus className="w-4 h-4" />
             <span>New Invoice</span>
           </Button>
@@ -127,7 +127,7 @@ export const AdminFeesSection: React.FC = () => {
               header: 'RECEIPT & STUDENT',
               render: (i) => (
                 <div>
-                  <p className="font-mono text-xs font-bold text-[#063a23] dark:text-white">
+                  <p className="font-mono text-xs font-bold text-[var(--text-primary)]">
                     {i.receiptNo}
                   </p>
                   <p className="text-xs font-semibold">{i.studentName}</p>
@@ -140,7 +140,7 @@ export const AdminFeesSection: React.FC = () => {
               render: (i) => (
                 <div>
                   <p className="text-xs font-bold">{i.description}</p>
-                  <p className="text-[11px] text-slate-500">Due: {i.dueDate}</p>
+                  <p className="text-[11px] text-[var(--text-muted)]">Due: {i.dueDate}</p>
                 </div>
               ),
             },
@@ -148,7 +148,7 @@ export const AdminFeesSection: React.FC = () => {
               key: 'amount',
               header: 'AMOUNT',
               render: (i) => (
-                <span className="font-bold text-[#059669] tabular-nums">
+                <span className="font-bold text-[var(--accent-primary)] tabular-nums">
                   {formatCurrencyInr(i.amountInr)}
                 </span>
               ),
@@ -327,7 +327,9 @@ export const AdminNoticesSection: React.FC = () => {
   return (
     <div className="space-y-6">
       <Card className="p-6 space-y-4">
-        <h1 className="text-2xl font-bold text-[#063a23] dark:text-white">Notice Board</h1>
+        <h1 className="font-display text-2xl font-bold text-[var(--text-primary)]">
+          Notice Board
+        </h1>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -395,16 +397,14 @@ export const AdminNoticesSection: React.FC = () => {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <Badge tone="amber">{n.targetRole.toUpperCase()}</Badge>
-                <h2 className="text-sm font-bold text-[#063a23] dark:text-white">{n.title}</h2>
+                <h2 className="text-sm font-bold text-[var(--text-primary)]">{n.title}</h2>
               </div>
-              <p className="text-xs text-slate-600 dark:text-emerald-100/80 leading-relaxed">
-                {n.body}
-              </p>
+              <p className="text-xs text-[var(--text-body)] leading-relaxed">{n.body}</p>
             </div>
             <Button
               size="sm"
               variant="ghost"
-              className="text-red-600"
+              className="text-[var(--danger-text)]"
               onClick={() => deleteMutation.mutate(n.id)}
             >
               <Trash2 className="w-4 h-4" />
@@ -463,7 +463,7 @@ export const AdminHeroSlidesSection: React.FC = () => {
   return (
     <div className="space-y-6">
       <Card className="p-6 space-y-4">
-        <h1 className="text-2xl font-bold text-[#063a23] dark:text-white">
+        <h1 className="font-display text-2xl font-bold text-[var(--text-primary)]">
           Homepage Hero Slides
         </h1>
         <form
@@ -518,15 +518,13 @@ export const AdminHeroSlidesSection: React.FC = () => {
           <Card key={slide.id} className="p-5 flex items-start justify-between gap-4">
             <div className="space-y-1">
               <Badge tone="coral">{slide.pill}</Badge>
-              <h2 className="text-base font-bold text-[#063a23] dark:text-white">
-                {slide.title}
-              </h2>
-              <p className="text-xs text-slate-500">{slide.subtitle}</p>
+              <h2 className="text-base font-bold text-[var(--text-primary)]">{slide.title}</h2>
+              <p className="text-xs text-[var(--text-muted)]">{slide.subtitle}</p>
             </div>
             <Button
               size="sm"
               variant="ghost"
-              className="text-red-600"
+              className="text-[var(--danger-text)]"
               onClick={() => deleteMutation.mutate(slide.id)}
             >
               <Trash2 className="w-4 h-4" />
@@ -556,7 +554,7 @@ export const AdminClassesSection: React.FC = () => {
 
   return (
     <Card className="p-6 space-y-4">
-      <h1 className="text-2xl font-bold text-[#063a23] dark:text-white">
+      <h1 className="font-display text-2xl font-bold text-[var(--text-primary)]">
         Classes &amp; Live Sessions
       </h1>
       <Table
@@ -568,8 +566,8 @@ export const AdminClassesSection: React.FC = () => {
             header: 'SESSION',
             render: (s) => (
               <div>
-                <p className="font-bold text-[#063a23] dark:text-white">{s.title}</p>
-                <p className="text-xs text-slate-500">{s.courseTitle}</p>
+                <p className="font-bold text-[var(--text-primary)]">{s.title}</p>
+                <p className="text-xs text-[var(--text-muted)]">{s.courseTitle}</p>
               </div>
             ),
           },
@@ -591,7 +589,7 @@ export const AdminClassesSection: React.FC = () => {
                   href={s.meetingUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs font-bold text-[#0f766e] underline"
+                  className="text-xs font-bold text-[var(--accent-primary)] underline"
                 >
                   Open Link
                 </a>
@@ -652,7 +650,7 @@ export const AdminSettingsSection: React.FC = () => {
 
   return (
     <Card className="p-6 space-y-5">
-      <h1 className="text-2xl font-bold text-[#063a23] dark:text-white">
+      <h1 className="font-display text-2xl font-bold text-[var(--text-primary)]">
         Site Content &amp; Platform Settings
       </h1>
       <form
@@ -702,7 +700,7 @@ export const AdminSettingsSection: React.FC = () => {
           />
         </FormField>
 
-        <label className="flex items-center gap-2.5 text-xs font-bold text-[#063a23] dark:text-emerald-100 cursor-pointer">
+        <label className="flex items-center gap-2.5 text-xs font-bold text-[var(--text-primary)] cursor-pointer">
           <input
             type="checkbox"
             checked={form.enableParentPortal ?? true}

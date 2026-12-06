@@ -12,23 +12,22 @@ interface ReferenceCourseCardProps {
 
 const ACCENTS = [
   {
-    border: 'border-[#063a23] dark:border-emerald-700',
-    circle: 'bg-emerald-500/10',
-    pill: 'bg-[#063a23] text-white dark:bg-emerald-600',
-    button:
-      'bg-[#063a23] hover:bg-emerald-900 text-white dark:bg-emerald-600 dark:hover:bg-emerald-500',
+    border: 'border-[var(--border-strong)]',
+    circle: 'bg-[var(--surface-tint)]',
+    pill: 'bg-[var(--accent-primary)] text-white',
+    button: 'bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white',
   },
   {
-    border: 'border-[#ea580c] dark:border-orange-700',
-    circle: 'bg-orange-500/10',
-    pill: 'bg-[#ea580c] text-white',
-    button: 'bg-[#ea580c] hover:bg-[#c2410c] text-white',
+    border: 'border-[var(--border-default)]',
+    circle: 'bg-[var(--surface-tint-hover)]',
+    pill: 'bg-[var(--accent-secondary)] text-white',
+    button: 'bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white',
   },
   {
-    border: 'border-teal-700 dark:border-teal-600',
-    circle: 'bg-teal-500/10',
-    pill: 'bg-teal-700 text-white',
-    button: 'bg-teal-700 hover:bg-teal-800 text-white',
+    border: 'border-[var(--border-strong)]',
+    circle: 'bg-[var(--surface-tint)]',
+    pill: 'bg-[var(--accent-primary)] text-white',
+    button: 'bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white',
   },
 ];
 
@@ -42,45 +41,45 @@ export const ReferenceCourseCard: React.FC<ReferenceCourseCardProps> = ({
 
   return (
     <article
-      className={`relative rounded-3xl border-[3px] ${accent.border} bg-white dark:bg-[#071e15] p-5 shadow-[0_4px_18px_rgba(6,58,35,0.06)] flex flex-col h-full overflow-hidden`}
+      className={`relative rounded-3xl border-[3px] ${accent.border} bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)] flex flex-col h-full overflow-hidden`}
     >
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute -top-10 -right-10 w-32 h-32 rounded-full ${accent.circle}`}
       />
 
-      <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-slate-100 dark:bg-[#082419] mb-4 shrink-0">
+      <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-[var(--surface-tint)] mb-4 shrink-0">
         <ResilientImage
           src={course.imageUrl}
           alt={course.title}
           className="w-full h-full object-cover"
         />
         <span
-          className={`absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold shadow-xs ${accent.pill}`}
+          className={`absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold shadow-[var(--shadow-card)] ${accent.pill}`}
         >
           {course.targetAudience ?? course.level}
         </span>
       </div>
 
-      <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+      <h3 className="font-display text-lg font-bold text-[var(--text-primary)] leading-snug">
         {course.title}
       </h3>
-      <p className="text-xs text-slate-600 dark:text-emerald-100/75 mt-1.5 line-clamp-2 leading-relaxed">
+      <p className="text-xs text-[var(--text-muted)] mt-1.5 line-clamp-2 leading-relaxed">
         {course.description}
       </p>
 
-      <div className="mt-4 pt-3 border-t border-slate-200 dark:border-emerald-900/70 space-y-2.5 flex-1">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-emerald-300/70">
+      <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] space-y-2.5 flex-1">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
           FOUNDATION HIGHLIGHTS:
         </p>
         <div className="grid grid-cols-2 gap-2">
           {highlights.map((topic, idx) => (
             <div
               key={`${course.id}-hl-${idx}`}
-              className="flex items-center gap-1.5 rounded-xl bg-[#f0faf5] dark:bg-[#082419] border border-emerald-100 dark:border-emerald-900 px-2.5 py-2 text-[11px] font-semibold text-[#0c462e] dark:text-emerald-100 min-w-0"
+              className="flex items-center gap-1.5 rounded-xl bg-[var(--surface-tint)] border border-[var(--border-subtle)] px-2.5 py-2 text-[11px] font-semibold text-[var(--text-primary)] min-w-0"
             >
               <CheckCircle2
-                className="w-3.5 h-3.5 text-[#ea580c] shrink-0"
+                className="w-3.5 h-3.5 text-[var(--accent-secondary)] shrink-0"
                 aria-hidden="true"
               />
               <span className="truncate" title={topic}>
@@ -103,7 +102,7 @@ export const ReferenceCourseCard: React.FC<ReferenceCourseCardProps> = ({
           <button
             type="button"
             onClick={() => onRegisterClick(course)}
-            className="w-full min-h-10 rounded-xl px-4 py-2 text-xs font-bold text-[#0c462e] dark:text-emerald-100 bg-[#f0faf5] dark:bg-[#082419] hover:bg-emerald-100/80 dark:hover:bg-emerald-950 transition-colors"
+            className="w-full min-h-10 rounded-xl px-4 py-2 text-xs font-bold text-[var(--text-primary)] bg-[var(--surface-tint)] hover:bg-[var(--surface-tint-hover)] border border-[var(--border-subtle)] transition-colors"
           >
             Register Interest
           </button>

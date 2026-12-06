@@ -57,7 +57,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => 
     >
       <div className="space-y-5">
         <div className="relative">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-700 dark:text-emerald-300" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--accent-primary)]" />
           <input
             type="text"
             autoFocus
@@ -65,13 +65,13 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => 
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search academy catalog"
             placeholder="Search Python, AI, IoT, Calculus, or React..."
-            className="w-full min-h-11 rounded-xl border border-slate-200 dark:border-emerald-800 bg-slate-50 dark:bg-[#051a11] pl-10 pr-4 py-2.5 text-base md:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+            className="w-full min-h-11 rounded-xl border border-[var(--border-default)] bg-[var(--surface-subtle)] pl-10 pr-4 py-2.5 text-base md:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-secondary)]"
           />
         </div>
 
         {courseList.length > 0 && (
           <div>
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300 mb-2">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)] mb-2">
               Courses
             </h3>
             <div className="space-y-1.5">
@@ -83,17 +83,15 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => 
                     navigate(`/courses/${c.slug}`);
                     onClose();
                   }}
-                  className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-900/40 text-left transition-colors"
+                  className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-[var(--surface-tint)] text-left transition-colors"
                 >
                   <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">
-                      {c.title}
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-emerald-200/70">
+                    <p className="text-sm font-bold text-[var(--text-primary)]">{c.title}</p>
+                    <p className="text-xs text-[var(--text-muted)]">
                       {c.category} · {c.durationLabel} · {c.instructorName}
                     </p>
                   </div>
-                  <span className="text-xs font-extrabold text-[#063a23] dark:text-emerald-300 tabular-nums shrink-0 ml-3">
+                  <span className="text-xs font-extrabold text-[var(--accent-primary)] tabular-nums shrink-0 ml-3">
                     {formatInr(c.priceInr, c.isFree)}
                   </span>
                 </button>
@@ -104,7 +102,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => 
 
         {programList.length > 0 && (
           <div>
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300 mb-2">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)] mb-2">
               Programs
             </h3>
             <div className="space-y-1.5">
@@ -116,17 +114,15 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => 
                     navigate('/programs');
                     onClose();
                   }}
-                  className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-orange-50 dark:hover:bg-orange-950/30 text-left transition-colors"
+                  className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-[var(--surface-tint)] text-left transition-colors"
                 >
                   <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">
-                      {p.title}
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-emerald-200/70">
+                    <p className="text-sm font-bold text-[var(--text-primary)]">{p.title}</p>
+                    <p className="text-xs text-[var(--text-muted)]">
                       {p.duration} · {p.curriculumSummary}
                     </p>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[#ea580c] shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-[var(--accent-secondary)] shrink-0" />
                 </button>
               ))}
             </div>
@@ -135,7 +131,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => 
 
         {resourceList.length > 0 && (
           <div>
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300 mb-2">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)] mb-2">
               Study Resources
             </h3>
             <div className="space-y-1.5">
@@ -147,17 +143,15 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => 
                     navigate('/resources');
                     onClose();
                   }}
-                  className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-emerald-900/40 text-left transition-colors"
+                  className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-[var(--surface-tint)] text-left transition-colors"
                 >
                   <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">
-                      {r.title}
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-emerald-200/70">
+                    <p className="text-sm font-bold text-[var(--text-primary)]">{r.title}</p>
+                    <p className="text-xs text-[var(--text-muted)]">
                       {r.domain} · {r.formatLabel}
                     </p>
                   </div>
-                  <FileText className="w-4 h-4 text-emerald-700 dark:text-emerald-300 shrink-0" />
+                  <FileText className="w-4 h-4 text-[var(--accent-primary)] shrink-0" />
                 </button>
               ))}
             </div>
@@ -165,7 +159,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ open, onClose }) => 
         )}
 
         {courseList.length === 0 && programList.length === 0 && resourceList.length === 0 && (
-          <p className="text-center text-sm text-slate-500 dark:text-emerald-200/70 py-8">
+          <p className="text-center text-sm text-[var(--text-muted)] py-8">
             No matching catalog entries found for “{query}”.
           </p>
         )}

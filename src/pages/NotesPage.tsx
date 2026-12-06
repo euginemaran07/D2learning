@@ -33,20 +33,20 @@ export const NotesPage: React.FC = () => {
     selectedType === 'ALL' ? allDocs : allDocs.filter((d) => d.docType === selectedType);
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7] dark:bg-[#04140d]">
+    <div className="min-h-screen bg-transparent">
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
         <PageMeta
           title={`Study Notes & Materials | ${ACADEMY_CONFIG.names.primary}`}
           description="Open-access math worksheets, abacus practice sheets, phonics guides, and language notes from D2 Learning Root Academy."
         />
 
-        <Card className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-2 border-[#F8B91E]/50">
+        <Card className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-2 border-[var(--border-strong)]">
           <div className="space-y-2 max-w-2xl">
             <Badge tone="coral">Open Study Library</Badge>
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#172347] dark:text-white">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
               Study Notes &amp; Practice Materials
             </h1>
-            <p className="text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed">
+            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
               Browse curated abacus drills, Vedic math reference charts, phonics sound guides,
               and Tamil/Hindi starter sheets in our protected web document viewer.
             </p>
@@ -70,8 +70,8 @@ export const NotesPage: React.FC = () => {
               onClick={() => setSelectedType(type)}
               className={`min-h-10 px-4 py-2 rounded-full text-xs font-extrabold transition-colors ${
                 selectedType === type
-                  ? 'bg-[#172347] text-white dark:bg-amber-400 dark:text-[#172347]'
-                  : 'bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 text-slate-700 dark:text-emerald-100 hover:border-[#172347]'
+                  ? 'bg-[var(--accent-primary)] text-white shadow-[var(--shadow-card)]'
+                  : 'bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--border-strong)]'
               }`}
             >
               {type === 'ALL' ? 'All Materials' : type}
@@ -92,42 +92,45 @@ export const NotesPage: React.FC = () => {
             {visibleDocs.map((doc) => (
               <Card
                 key={doc.id}
-                className="p-6 flex flex-col justify-between gap-4 border-2 border-slate-200/80 dark:border-emerald-900"
+                className="p-6 flex flex-col justify-between gap-4 border-2 border-[var(--border-subtle)]"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <Badge tone="teal">{doc.docType}</Badge>
                     {doc.webViewOnly && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 dark:text-emerald-200/75">
-                        <Lock className="w-3 h-3 text-[#F26A21]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--text-muted)]">
+                        <Lock
+                          className="w-3 h-3 text-[var(--accent-secondary)]"
+                          aria-hidden="true"
+                        />
                         Web View Only
                       </span>
                     )}
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#FFF9E6] dark:bg-emerald-950/70 border border-[#F8B91E]/60 flex items-center justify-center text-[#9A6B00] dark:text-amber-300 shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[var(--surface-tint)] border border-[var(--border-default)] flex items-center justify-center text-[var(--accent-primary)] shrink-0">
                       <FileText className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <h2 className="font-display font-bold text-base text-[#172347] dark:text-white leading-snug">
+                      <h2 className="font-display font-bold text-base text-[var(--text-primary)] leading-snug">
                         {doc.title}
                       </h2>
-                      <p className="text-xs text-slate-500 dark:text-emerald-200/75 mt-0.5">
+                      <p className="text-xs text-[var(--text-muted)] mt-0.5">
                         {doc.courseTitle ?? 'General Math & Language Practice'}
                       </p>
                     </div>
                   </div>
 
                   {doc.description && (
-                    <p className="text-xs text-slate-600 dark:text-emerald-100/80 leading-relaxed line-clamp-3">
+                    <p className="text-xs text-[var(--text-body)] leading-relaxed line-clamp-3">
                       {doc.description}
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-emerald-900">
-                  <span className="text-[11px] font-semibold text-slate-500 dark:text-emerald-200/70">
+                <div className="flex items-center justify-between pt-3 border-t border-[var(--border-subtle)]">
+                  <span className="text-[11px] font-semibold text-[var(--text-muted)]">
                     {doc.mimeType === 'application/pdf' ? 'PDF Document' : 'Image Sheet'}
                   </span>
                   <Button

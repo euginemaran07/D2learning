@@ -60,23 +60,23 @@ export const TeacherTrainingPage: React.FC<TeacherTrainingPageProps> = () => {
   }, [courses, focus]);
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7] dark:bg-[#04140d] pb-20">
+    <div className="min-h-screen bg-transparent pb-20">
       <PageMeta
         title="Teacher Training Programs (Adults) | D2 Learning Root Academy"
         description="Online and offline Teacher Training with certification in Abacus, Vedic Math, Finger Math, Jolly Phonics, Jolly Grammar, Tamil Phonics, Hindi Phonics, Rubik's Cube & Handwriting."
       />
 
-      <section className="relative bg-gradient-to-br from-[#172347] via-[#1d2e5c] to-[#111c3a] text-white pt-12 pb-14 border-b-4 border-[#F8B91E]">
+      <section className="relative bg-gradient-to-br from-[var(--green-800)] via-[var(--green-700)] to-[var(--green-900)] text-[var(--text-on-dark)] pt-12 pb-14 border-b-4 border-[var(--accent-highlight)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="max-w-3xl space-y-5">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-amber-300/40 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-white text-xs font-extrabold uppercase tracking-wider">
               <Award className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Adults &amp; Educators · {ACADEMY_CONFIG.teacherTraining.delivery}</span>
             </span>
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
               {ACADEMY_CONFIG.teacherTraining.headline}
             </h1>
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
+            <p className="text-base sm:text-lg text-[var(--text-on-dark-muted)] leading-relaxed">
               {ACADEMY_CONFIG.teacherTraining.subheadline} Learn teaching scripts,
               child-friendly error correction, and batch pacing in English and Tamil.
             </p>
@@ -85,7 +85,7 @@ export const TeacherTrainingPage: React.FC<TeacherTrainingPageProps> = () => {
               <Button
                 type="button"
                 onClick={() => openCounseling('Teacher Training Inquiry')}
-                className="bg-[#F8B91E] hover:bg-[#e5a610] text-[#172347] font-extrabold rounded-2xl px-6 py-3"
+                className="bg-white hover:bg-[var(--green-50)] text-[var(--green-900)] font-extrabold rounded-2xl px-6 py-3"
               >
                 Enquire for Training Batch
               </Button>
@@ -95,7 +95,7 @@ export const TeacherTrainingPage: React.FC<TeacherTrainingPageProps> = () => {
                 )}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-2xl bg-[#2E7D32] hover:bg-[#236327] text-white text-sm font-extrabold transition-colors"
+                className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-sm font-extrabold transition-colors"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp {ACADEMY_CONFIG.contact.phoneDisplay}</span>
@@ -113,41 +113,39 @@ export const TeacherTrainingPage: React.FC<TeacherTrainingPageProps> = () => {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 rounded-3xl bg-white dark:bg-[#071e15] border-2 border-slate-200 dark:border-emerald-900 p-6 sm:p-7 space-y-4">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#F26A21] dark:text-amber-300">
+          <div className="lg:col-span-7 rounded-3xl bg-[var(--surface-card)] border-2 border-[var(--border-subtle)] p-6 sm:p-7 space-y-4 shadow-[var(--shadow-card)]">
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-secondary)]">
               <Users className="w-4 h-4" aria-hidden="true" />
               <span>Who Can Join</span>
             </div>
-            <h2 className="font-display text-2xl font-extrabold text-[#172347] dark:text-white">
+            <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
               Built for Educators, Parents &amp; Aspiring Trainers
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               {ACADEMY_CONFIG.teacherTraining.whoCanJoin.map((role) => (
                 <div
                   key={role}
-                  className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#FFFDF7] dark:bg-[#082419] border border-slate-200 dark:border-emerald-900"
+                  className="flex items-center gap-3 p-3.5 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)]"
                 >
                   <CheckCircle2
-                    className="w-5 h-5 text-[#5A9E3B] shrink-0"
+                    className="w-5 h-5 text-[var(--accent-secondary)] shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="font-bold text-sm text-[#172347] dark:text-emerald-100">
-                    {role}
-                  </span>
+                  <span className="font-bold text-sm text-[var(--text-primary)]">{role}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-3xl bg-[#FFF9E6] dark:bg-[#0c2319] border-2 border-[#F8B91E] p-6 sm:p-7 space-y-4">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#9A6B00] dark:text-amber-300">
+          <div className="lg:col-span-5 rounded-3xl bg-[var(--surface-tint)] border-2 border-[var(--border-strong)] p-6 sm:p-7 space-y-4">
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-primary)]">
               <Globe className="w-4 h-4" aria-hidden="true" />
               <span>Training Highlights</span>
             </div>
-            <ul className="space-y-3 text-sm text-[#172347] dark:text-emerald-100">
+            <ul className="space-y-3 text-sm text-[var(--text-primary)]">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2
-                  className="w-4 h-4 text-[#2E7D32] mt-0.5 shrink-0"
+                  className="w-4 h-4 text-[var(--accent-secondary)] mt-0.5 shrink-0"
                   aria-hidden="true"
                 />
                 <span>
@@ -157,7 +155,7 @@ export const TeacherTrainingPage: React.FC<TeacherTrainingPageProps> = () => {
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2
-                  className="w-4 h-4 text-[#2E7D32] mt-0.5 shrink-0"
+                  className="w-4 h-4 text-[var(--accent-secondary)] mt-0.5 shrink-0"
                   aria-hidden="true"
                 />
                 <span>
@@ -167,7 +165,7 @@ export const TeacherTrainingPage: React.FC<TeacherTrainingPageProps> = () => {
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2
-                  className="w-4 h-4 text-[#2E7D32] mt-0.5 shrink-0"
+                  className="w-4 h-4 text-[var(--accent-secondary)] mt-0.5 shrink-0"
                   aria-hidden="true"
                 />
                 <span>
@@ -177,7 +175,7 @@ export const TeacherTrainingPage: React.FC<TeacherTrainingPageProps> = () => {
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2
-                  className="w-4 h-4 text-[#2E7D32] mt-0.5 shrink-0"
+                  className="w-4 h-4 text-[var(--accent-secondary)] mt-0.5 shrink-0"
                   aria-hidden="true"
                 />
                 <span>
@@ -194,10 +192,10 @@ export const TeacherTrainingPage: React.FC<TeacherTrainingPageProps> = () => {
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#172347] dark:text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
                 All Teacher Training Courses
               </h2>
-              <p className="text-sm text-slate-600 dark:text-emerald-200/80">
+              <p className="text-sm text-[var(--text-muted)]">
                 9 certified adult skill-teaching programs — choose one focus or combine tracks.
               </p>
             </div>
@@ -216,8 +214,8 @@ export const TeacherTrainingPage: React.FC<TeacherTrainingPageProps> = () => {
                     onClick={() => setFocus(tab)}
                     className={`min-h-10 px-4 py-2 rounded-xl text-xs font-extrabold transition-colors ${
                       active
-                        ? 'bg-[#172347] text-white dark:bg-amber-400 dark:text-[#172347]'
-                        : 'bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-800 text-[#172347] dark:text-emerald-100'
+                        ? 'bg-[var(--accent-primary)] text-white shadow-[var(--shadow-card)]'
+                        : 'bg-[var(--surface-card)] border border-[var(--border-default)] text-[var(--text-primary)] hover:bg-[var(--surface-tint)]'
                     }`}
                   >
                     {tab}
@@ -232,7 +230,7 @@ export const TeacherTrainingPage: React.FC<TeacherTrainingPageProps> = () => {
               {Array.from({ length: 6 }, (_, i) => (
                 <div
                   key={i}
-                  className="h-96 rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 animate-pulse"
+                  className="h-96 rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] animate-pulse"
                 />
               ))}
             </div>

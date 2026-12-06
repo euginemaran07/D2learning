@@ -10,10 +10,13 @@ interface StatCardProps {
 }
 
 const TONES: Record<NonNullable<StatCardProps['tone']>, string> = {
-  emerald: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300',
-  orange: 'bg-orange-50 text-orange-700 dark:bg-orange-950/70 dark:text-orange-300',
-  teal: 'bg-teal-50 text-teal-800 dark:bg-teal-950/70 dark:text-teal-300',
-  amber: 'bg-amber-50 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300',
+  emerald:
+    'bg-[var(--surface-tint)] text-[var(--accent-primary)] border border-[var(--border-subtle)]',
+  orange:
+    'bg-[var(--surface-tint-hover)] text-[var(--accent-secondary)] border border-[var(--border-default)]',
+  teal: 'bg-[var(--surface-tint)] text-[var(--accent-secondary)] border border-[var(--border-subtle)]',
+  amber:
+    'bg-[var(--surface-tint-hover)] text-[var(--accent-primary)] border border-[var(--border-default)]',
 };
 
 export const StatCard: React.FC<StatCardProps> = ({
@@ -23,21 +26,19 @@ export const StatCard: React.FC<StatCardProps> = ({
   tone = 'emerald',
   helper,
 }) => (
-  <div className="rounded-2xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-5 shadow-xs flex items-start justify-between gap-3">
+  <div className="rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-5 shadow-[var(--shadow-card)] flex items-start justify-between gap-3">
     <div className="min-w-0">
-      <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300/80 truncate">
+      <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)] truncate">
         {label}
       </p>
-      <p className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white tabular-nums">
+      <p className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tabular-nums">
         {value}
       </p>
-      {helper && (
-        <p className="mt-1 text-xs text-slate-500 dark:text-emerald-200/70 truncate">
-          {helper}
-        </p>
-      )}
+      {helper && <p className="mt-1 text-xs text-[var(--text-muted)] truncate">{helper}</p>}
     </div>
-    <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${TONES[tone]}`}>
+    <div
+      className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${TONES[tone]}`}
+    >
       <Icon className="w-5 h-5" aria-hidden="true" />
     </div>
   </div>

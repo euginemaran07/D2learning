@@ -97,8 +97,8 @@ export const TeacherStudentsSection: React.FC = () => {
       header: 'Student',
       render: (s) => (
         <div>
-          <p className="font-bold text-[#063a23] dark:text-white">{s.studentName}</p>
-          <p className="text-xs font-mono text-slate-500">{s.rollNo}</p>
+          <p className="font-bold text-[var(--text-primary)]">{s.studentName}</p>
+          <p className="text-xs font-mono text-[var(--text-muted)]">{s.rollNo}</p>
         </div>
       ),
     },
@@ -108,7 +108,7 @@ export const TeacherStudentsSection: React.FC = () => {
       render: (s) => (
         <div>
           <Badge tone="teal">{s.levelLabel}</Badge>
-          <p className="text-xs text-slate-500 mt-1">{s.currentModule}</p>
+          <p className="text-xs text-[var(--text-muted)] mt-1">{s.currentModule}</p>
         </div>
       ),
     },
@@ -124,7 +124,7 @@ export const TeacherStudentsSection: React.FC = () => {
       header: '',
       className: 'text-right',
       render: (s) => (
-        <Button size="sm" variant="amber" onClick={() => openEditor(s)}>
+        <Button size="sm" variant="secondary" onClick={() => openEditor(s)}>
           <Edit3 className="w-3.5 h-3.5" />
           <span>Update Milestone</span>
         </Button>
@@ -136,10 +136,10 @@ export const TeacherStudentsSection: React.FC = () => {
     <Card className="p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+          <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
             Assigned Students
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--text-muted)]">
             Update weekly curriculum milestones,{' '}
             {CONTENT_CONFIG.focusTopicsLabel.toLowerCase()}, and{' '}
             {CONTENT_CONFIG.homeSupportTipLabel.toLowerCase()} for parents &amp; learners.
@@ -154,7 +154,7 @@ export const TeacherStudentsSection: React.FC = () => {
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading students...</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading students...</p>
       ) : (
         <Table
           columns={cols}
@@ -268,16 +268,16 @@ export const TeacherParentsSection: React.FC = () => {
   return (
     <Card className="p-6 space-y-4">
       <div>
-        <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+        <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
           Guardians &amp; Linked Students
         </h3>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-[var(--text-muted)]">
           Parents automatically see your updated weekly milestone notes in their Parent Portal.
         </p>
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading roster...</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading roster...</p>
       ) : students.length === 0 ? (
         <EmptyState
           title="No assigned learners"
@@ -289,18 +289,16 @@ export const TeacherParentsSection: React.FC = () => {
           {students.map((s) => (
             <div
               key={s.userId}
-              className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] space-y-1.5"
+              className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)] space-y-1.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-bold text-[#063a23] dark:text-white">
-                  {s.studentName}
-                </p>
+                <p className="text-sm font-bold text-[var(--text-primary)]">{s.studentName}</p>
                 <Badge tone="slate">{s.rollNo}</Badge>
               </div>
-              <p className="text-xs text-slate-600 dark:text-emerald-100/80">
+              <p className="text-xs text-[var(--text-body)]">
                 Course: <span className="font-semibold">{s.courseTitle || s.levelLabel}</span>
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[var(--text-muted)]">
                 Home Tip shared: {s.homeSupportTip || 'No weekly tip posted yet.'}
               </p>
             </div>
@@ -369,8 +367,8 @@ export const TeacherNoticesSection: React.FC = () => {
     <div className="space-y-6">
       <Card className="p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Megaphone className="w-4 h-4 text-[#ea580c]" />
-          <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+          <Megaphone className="w-4 h-4 text-[var(--accent-secondary)]" />
+          <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
             Post Class Notice
           </h3>
         </div>
@@ -426,11 +424,11 @@ export const TeacherNoticesSection: React.FC = () => {
       </Card>
 
       <Card className="p-6 space-y-4">
-        <h3 className="text-base font-bold text-[#063a23] dark:text-white">
+        <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
           Published Notices
         </h3>
         {isLoading ? (
-          <p className="text-sm text-slate-500">Loading notices...</p>
+          <p className="text-sm text-[var(--text-muted)]">Loading notices...</p>
         ) : notices.length === 0 ? (
           <EmptyState
             title="No notices yet"
@@ -442,16 +440,18 @@ export const TeacherNoticesSection: React.FC = () => {
             {notices.map((n) => (
               <div
                 key={n.id}
-                className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] space-y-1"
+                className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)] space-y-1"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-bold text-[#063a23] dark:text-white">{n.title}</p>
+                  <p className="text-sm font-bold text-[var(--text-primary)]">{n.title}</p>
                   <Badge tone={n.targetRole === 'all' ? 'amber' : 'slate'}>
                     {n.targetRole}
                   </Badge>
                 </div>
-                <p className="text-xs text-slate-600 dark:text-emerald-100/80">{n.body}</p>
-                <p className="text-[11px] text-slate-400">{formatDateShort(n.createdAt)}</p>
+                <p className="text-xs text-[var(--text-body)]">{n.body}</p>
+                <p className="text-[11px] text-[var(--text-muted)]">
+                  {formatDateShort(n.createdAt)}
+                </p>
               </div>
             ))}
           </div>
@@ -483,8 +483,8 @@ export const TeacherFeesReadOnlySection: React.FC = () => {
       header: 'Student',
       render: (i) => (
         <div>
-          <p className="font-bold text-[#063a23] dark:text-white">{i.studentName}</p>
-          <p className="text-xs text-slate-500">{i.courseTitle || i.description}</p>
+          <p className="font-bold text-[var(--text-primary)]">{i.studentName}</p>
+          <p className="text-xs text-[var(--text-muted)]">{i.courseTitle || i.description}</p>
         </div>
       ),
     },
@@ -520,16 +520,16 @@ export const TeacherFeesReadOnlySection: React.FC = () => {
   return (
     <Card className="p-6 space-y-4">
       <div>
-        <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+        <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
           Tuition &amp; Fee Status (Read-Only)
         </h3>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-[var(--text-muted)]">
           Tuition billing is managed by the administration desk. Faculty have read-only access.
         </p>
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading tuition records...</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading tuition records...</p>
       ) : (
         <Table
           columns={cols}

@@ -39,14 +39,14 @@ export const NotificationsPanel: React.FC = () => {
   const unread = data?.unreadCount ?? 0;
 
   return (
-    <div className="rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 shadow-xs space-y-5">
+    <div className="rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-6 shadow-[var(--shadow-card)] space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <Bell className="w-5 h-5 text-emerald-800 dark:text-emerald-400" />
-          <h3 className="text-lg font-extrabold text-slate-950 dark:text-white">
+          <Bell className="w-5 h-5 text-[var(--accent-primary)]" />
+          <h3 className="font-display text-lg font-extrabold text-[var(--text-primary)]">
             Notifications
           </h3>
-          {unread > 0 && <Badge tone="orange">{unread} unread</Badge>}
+          {unread > 0 && <Badge tone="green">{unread} unread</Badge>}
         </div>
         {unread > 0 && (
           <Button
@@ -64,7 +64,7 @@ export const NotificationsPanel: React.FC = () => {
       {isLoading ? (
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-16 rounded-2xl bg-slate-100 dark:bg-emerald-950 animate-pulse" />
+            <div key={i} className="h-16 rounded-2xl bg-[var(--surface-tint)] animate-pulse" />
           ))}
         </div>
       ) : items.length === 0 ? (
@@ -74,7 +74,7 @@ export const NotificationsPanel: React.FC = () => {
           icon={<Bell className="w-6 h-6" />}
         />
       ) : (
-        <div className="divide-y divide-slate-100 dark:divide-emerald-900/70">
+        <div className="divide-y divide-[var(--border-subtle)]">
           {items.map((item) => (
             <div
               key={item.id}
@@ -85,14 +85,17 @@ export const NotificationsPanel: React.FC = () => {
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   {!item.isRead && (
-                    <span className="w-2 h-2 rounded-full bg-orange-500 shrink-0" aria-hidden="true" />
+                    <span
+                      className="w-2 h-2 rounded-full bg-[var(--accent-secondary)] shrink-0"
+                      aria-hidden="true"
+                    />
                   )}
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">{item.title}</p>
-                  <span className="text-xs text-slate-400 dark:text-emerald-200/50">
+                  <p className="text-sm font-bold text-[var(--text-primary)]">{item.title}</p>
+                  <span className="text-xs text-[var(--text-muted)]">
                     {formatDateTime(item.createdAt)}
                   </span>
                 </div>
-                <p className="text-sm text-slate-600 dark:text-emerald-200/80">{item.body}</p>
+                <p className="text-sm text-[var(--text-body)]">{item.body}</p>
               </div>
               {!item.isRead && (
                 <Button

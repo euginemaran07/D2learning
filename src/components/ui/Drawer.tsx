@@ -36,7 +36,7 @@ export const Drawer: React.FC<DrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex"
+      className="fixed inset-0 z-50 bg-[var(--surface-overlay)] backdrop-blur-xs flex"
       onClick={onClose}
     >
       <div
@@ -44,19 +44,19 @@ export const Drawer: React.FC<DrawerProps> = ({
         aria-modal="true"
         aria-labelledby={titleId}
         onClick={(e) => e.stopPropagation()}
-        className={`w-80 max-w-[85vw] h-dvh bg-white dark:bg-[#071e15] border-slate-200 dark:border-emerald-900 shadow-2xl flex flex-col ${
+        className={`w-80 max-w-[85vw] h-dvh bg-[var(--surface-card)] border-[var(--border-subtle)] shadow-[var(--shadow-elevated)] flex flex-col ${
           side === 'right' ? 'ml-auto border-l' : 'mr-auto border-r'
         }`}
       >
-        <div className="px-5 py-3.5 border-b border-slate-100 dark:border-emerald-900 flex items-center justify-between">
-          <h2 id={titleId} className="text-sm font-extrabold text-slate-900 dark:text-white">
+        <div className="px-5 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
+          <h2 id={titleId} className="text-sm font-extrabold text-[var(--text-primary)]">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close drawer"
-            className="w-11 h-11 -mr-2 rounded-lg hover:bg-slate-100 dark:hover:bg-emerald-900/50 flex items-center justify-center text-slate-600 dark:text-emerald-200"
+            className="w-11 h-11 -mr-2 rounded-lg hover:bg-[var(--surface-tint)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)]"
           >
             <X className="w-5 h-5" />
           </button>

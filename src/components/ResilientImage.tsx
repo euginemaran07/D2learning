@@ -25,11 +25,11 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   if (hasError) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#eaf5ee] via-[#f3fbf6] to-[#fff5ee] dark:from-[#0a291c] dark:to-[#04140d] text-[#0a3826] dark:text-emerald-200 p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[var(--surface-tint)] text-[var(--text-primary)] p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
-        <div className="w-11 h-11 rounded-xl bg-white/90 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-700 dark:text-emerald-300 shadow-xs mb-2.5">
+        <div className="w-11 h-11 rounded-xl bg-[var(--surface-card)] border border-[var(--border-default)] flex items-center justify-center text-[var(--accent-primary)] shadow-[var(--shadow-card)] mb-2.5">
           <BookOpen className="w-5 h-5" />
         </div>
         <span className="text-xs font-bold max-w-[200px] leading-snug">

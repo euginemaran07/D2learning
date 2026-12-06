@@ -30,7 +30,7 @@ export const ProgressBadge: React.FC<ProgressBadgeProps> = ({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#FEF3C7"
+          stroke="var(--green-100)"
           strokeWidth={stroke}
         />
         <circle
@@ -38,14 +38,14 @@ export const ProgressBadge: React.FC<ProgressBadgeProps> = ({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#F59E0B"
+          stroke="var(--accent-secondary)"
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={offset}
         />
       </svg>
-      <span className="absolute text-xs font-bold text-[#0c462e] dark:text-amber-300 tabular-nums">
+      <span className="absolute text-xs font-bold text-[var(--text-primary)] tabular-nums">
         {completed}/{total}
       </span>
     </div>

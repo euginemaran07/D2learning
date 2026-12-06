@@ -37,14 +37,14 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             role="status"
             className={`px-4 py-3 rounded-2xl shadow-xl border flex items-center gap-3 text-xs font-semibold ${
               t.tone === 'error'
-                ? 'bg-red-950 text-white border-red-800'
-                : 'bg-[#063a23] text-white border-emerald-700'
+                ? 'bg-[var(--danger-solid)] text-white border-[var(--danger-border)]'
+                : 'bg-[var(--surface-dark)] text-[var(--text-on-dark)] border-[var(--border-on-dark)]'
             }`}
           >
             {t.tone === 'error' ? (
               <AlertCircle className="w-4 h-4 text-red-300 shrink-0" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--accent-highlight)] shrink-0" />
             )}
             <span className="flex-1 leading-snug">{t.message}</span>
             <button

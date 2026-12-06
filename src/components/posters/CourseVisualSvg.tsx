@@ -22,7 +22,7 @@ interface CourseVisualSvgProps {
 
 export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
   kind,
-  accentHex = '#F8B91E',
+  accentHex = '#11522b',
   className = '',
 }) => {
   return (
@@ -31,25 +31,25 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
       className={`w-full h-auto select-none ${className}`}
       aria-hidden="true"
     >
-      <rect width="320" height="180" rx="18" fill={accentHex} fillOpacity="0.13" />
+      <rect width="320" height="180" rx="18" fill={accentHex} fillOpacity="0.08" />
       {/* Subtle graph lines */}
       <path
         d="M40 0 V180 M80 0 V180 M120 0 V180 M160 0 V180 M200 0 V180 M240 0 V180 M280 0 V180 M0 45 H320 M0 90 H320 M0 135 H320"
-        stroke="#172347"
-        strokeOpacity="0.06"
+        stroke="#11522b"
+        strokeOpacity="0.07"
         strokeWidth="1"
       />
 
       {kind === 'abacus' && (
         <g transform="translate(55, 28)">
-          <rect x="0" y="0" width="210" height="124" rx="14" fill="#7A4924" />
-          <rect x="12" y="12" width="186" height="100" rx="8" fill="#FFFDF7" />
+          <rect x="0" y="0" width="210" height="124" rx="14" fill="#0a3b1e" />
+          <rect x="12" y="12" width="186" height="100" rx="8" fill="#f7fbf8" />
           {[0, 1, 2, 3].map((r) => {
-            const colors = ['#F26A21', '#F8B91E', '#5A9E3B', '#3AA6F0'];
+            const colors = ['#11522b', '#1a6839', '#268049', '#3c9961'];
             const y = 28 + r * 22;
             return (
               <g key={r}>
-                <line x1="16" y1={y} x2="194" y2={y} stroke="#9CA3AF" strokeWidth="2.5" />
+                <line x1="16" y1={y} x2="194" y2={y} stroke="#b6dec6" strokeWidth="2.5" />
                 {[0, 1, 2, 3, 4].map((b) => (
                   <circle
                     key={b}
@@ -67,12 +67,12 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
 
       {(kind === 'vedic' || kind === 'us-math') && (
         <g transform="translate(36, 28)">
-          <rect x="0" y="0" width="248" height="124" rx="16" fill="#172347" />
+          <rect x="0" y="0" width="248" height="124" rx="16" fill="#0a3b1e" />
           <text
             x="124"
             y="54"
             textAnchor="middle"
-            fill="#F8B91E"
+            fill="#b6dec6"
             fontFamily="monospace"
             fontWeight="700"
             fontSize="26"
@@ -102,26 +102,26 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
             height="132"
             rx="16"
             fill="#FFFFFF"
-            stroke="#3AA6F0"
+            stroke="#268049"
             strokeWidth="3"
           />
           <text
             x="118"
             y="42"
             textAnchor="middle"
-            fill="#172347"
+            fill="#0a3b1e"
             fontWeight="800"
             fontSize="22"
           >
             2 + 2 = 4
           </text>
-          <circle cx="72" cy="86" r="22" fill="#F8B91E" fillOpacity="0.3" />
-          <circle cx="164" cy="86" r="22" fill="#3AA6F0" fillOpacity="0.25" />
+          <circle cx="72" cy="86" r="22" fill="#b6dec6" fillOpacity="0.45" />
+          <circle cx="164" cy="86" r="22" fill="#7fbf98" fillOpacity="0.35" />
           <text
             x="72"
             y="92"
             textAnchor="middle"
-            fill="#172347"
+            fill="#0a3b1e"
             fontWeight="800"
             fontSize="16"
           >
@@ -131,7 +131,7 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
             x="164"
             y="92"
             textAnchor="middle"
-            fill="#172347"
+            fill="#0a3b1e"
             fontWeight="800"
             fontSize="16"
           >
@@ -141,7 +141,7 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
             x="118"
             y="120"
             textAnchor="middle"
-            fill="#0E69A8"
+            fill="#1a6839"
             fontWeight="700"
             fontSize="11"
           >
@@ -155,11 +155,11 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
           {[0, 1, 2].map((r) =>
             [0, 1, 2].map((c) => {
               const palette = [
-                '#6B33D6',
-                '#F8B91E',
-                '#5A9E3B',
-                '#F26A21',
-                '#3AA6F0',
+                '#0a3b1e',
+                '#11522b',
+                '#1a6839',
+                '#268049',
+                '#7fbf98',
                 '#FFFFFF',
               ];
               return (
@@ -171,7 +171,7 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
                   height="32"
                   rx="6"
                   fill={palette[(r * 3 + c) % palette.length]}
-                  stroke="#172347"
+                  stroke="#0a3b1e"
                   strokeWidth="2.5"
                 />
               );
@@ -197,16 +197,16 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
             y1="54"
             x2="228"
             y2="54"
-            stroke="#3AA6F0"
+            stroke="#7fbf98"
             strokeDasharray="4 4"
             strokeWidth="1.5"
           />
-          <line x1="20" y1="86" x2="228" y2="86" stroke="#F26A21" strokeWidth="1.5" />
+          <line x1="20" y1="86" x2="228" y2="86" stroke="#268049" strokeWidth="1.5" />
           <text
             x="124"
             y="76"
             textAnchor="middle"
-            fill="#172347"
+            fill="#0a3b1e"
             fontWeight="800"
             fontSize="34"
           >
@@ -216,7 +216,7 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
             x="124"
             y="112"
             textAnchor="middle"
-            fill="#3B7022"
+            fill="#1a6839"
             fontWeight="700"
             fontSize="12"
           >
@@ -243,7 +243,7 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
             x="124"
             y="64"
             textAnchor="middle"
-            fill="#172347"
+            fill="#0a3b1e"
             fontWeight="800"
             fontSize="30"
           >
@@ -253,7 +253,7 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
             x="124"
             y="104"
             textAnchor="middle"
-            fill="#5522B5"
+            fill="#1a6839"
             fontWeight="700"
             fontSize="13"
           >
@@ -264,13 +264,13 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
 
       {(kind === 'camp' || kind === 'summer-camp' || kind === 'teacher-training') && (
         <g transform="translate(34, 24)">
-          <rect x="0" y="0" width="252" height="132" rx="16" fill="#172347" />
-          <rect x="14" y="14" width="224" height="104" rx="10" fill="#FFFDF7" />
+          <rect x="0" y="0" width="252" height="132" rx="16" fill="#0a3b1e" />
+          <rect x="14" y="14" width="224" height="104" rx="10" fill="#f7fbf8" />
           <text
             x="126"
             y="54"
             textAnchor="middle"
-            fill="#172347"
+            fill="#0a3b1e"
             fontWeight="800"
             fontSize="18"
           >
@@ -280,7 +280,7 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
             x="126"
             y="80"
             textAnchor="middle"
-            fill="#5A9E3B"
+            fill="#1a6839"
             fontWeight="700"
             fontSize="13"
           >
@@ -288,12 +288,12 @@ export const CourseVisualSvg: React.FC<CourseVisualSvgProps> = ({
               ? 'Abacus · Vedic · Phonics · Cube'
               : 'Abacus · Phonics · Grammar · Hindi'}
           </text>
-          <rect x="66" y="92" width="120" height="18" rx="9" fill="#F8B91E" />
+          <rect x="66" y="92" width="120" height="18" rx="9" fill="#dff2e6" />
           <text
             x="126"
             y="105"
             textAnchor="middle"
-            fill="#172347"
+            fill="#0a3b1e"
             fontWeight="800"
             fontSize="10"
           >

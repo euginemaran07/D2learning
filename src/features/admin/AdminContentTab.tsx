@@ -247,8 +247,8 @@ export const AdminContentTab: React.FC = () => {
       header: 'Resource',
       render: (r) => (
         <div>
-          <p className="font-bold text-slate-900 dark:text-white">{r.title}</p>
-          <p className="text-xs text-slate-500 dark:text-emerald-200/70">
+          <p className="font-bold text-[var(--text-primary)]">{r.title}</p>
+          <p className="text-xs text-[var(--text-muted)]">
             {r.category} · {r.format}
           </p>
         </div>
@@ -264,7 +264,9 @@ export const AdminContentTab: React.FC = () => {
     {
       key: 'downloads',
       header: 'Downloads',
-      render: (r) => <span className="text-xs font-bold tabular-nums">{r.downloadsCount}</span>,
+      render: (r) => (
+        <span className="text-xs font-bold tabular-nums">{r.downloadsCount}</span>
+      ),
     },
     {
       key: 'actions',
@@ -283,8 +285,8 @@ export const AdminContentTab: React.FC = () => {
       header: 'Requested Topic',
       render: (req) => (
         <div>
-          <p className="font-bold text-slate-900 dark:text-white">{req.topic}</p>
-          <p className="text-xs text-slate-500 dark:text-emerald-200/70">
+          <p className="font-bold text-[var(--text-primary)]">{req.topic}</p>
+          <p className="text-xs text-[var(--text-muted)]">
             {req.preferredFormat} {req.requesterEmail ? `· ${req.requesterEmail}` : ''}
           </p>
         </div>
@@ -341,7 +343,9 @@ export const AdminContentTab: React.FC = () => {
           data={resourcesData?.data ?? []}
           columns={resourceCols}
           rowKey={(r) => r.id}
-          emptyState={<EmptyState title="No resources" description="Upload guides or lecture sheets." />}
+          emptyState={
+            <EmptyState title="No resources" description="Upload guides or lecture sheets." />
+          }
         />
       )}
 
@@ -350,21 +354,31 @@ export const AdminContentTab: React.FC = () => {
           data={requestsData?.data ?? []}
           columns={reqCols}
           rowKey={(r) => r.id}
-          emptyState={<EmptyState title="No topic requests" description="Learner guide requests appear here." />}
+          emptyState={
+            <EmptyState
+              title="No topic requests"
+              description="Learner guide requests appear here."
+            />
+          }
         />
       )}
 
       {subTab === 'faqs' && (
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-          <div className="lg:col-span-2 rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 space-y-4">
-            <h3 className="text-base font-extrabold text-slate-950 dark:text-white">
+          <div className="lg:col-span-2 rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-6 space-y-4">
+            <h3 className="font-display text-base font-extrabold text-[var(--text-primary)]">
               Add FAQ Entry
             </h3>
             <FormField label="Question" htmlFor="fq-q" required>
               <Input id="fq-q" value={faqQ} onChange={(e) => setFaqQ(e.target.value)} />
             </FormField>
             <FormField label="Answer" htmlFor="fq-a" required>
-              <Textarea id="fq-a" rows={4} value={faqA} onChange={(e) => setFaqA(e.target.value)} />
+              <Textarea
+                id="fq-a"
+                rows={4}
+                value={faqA}
+                onChange={(e) => setFaqA(e.target.value)}
+              />
             </FormField>
             <FormField label="Sort Order" htmlFor="fq-o">
               <Input
@@ -387,19 +401,21 @@ export const AdminContentTab: React.FC = () => {
             {(faqsData?.data ?? []).map((f) => (
               <div
                 key={f.id}
-                className="rounded-2xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-4 flex items-start justify-between gap-4"
+                className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-4 flex items-start justify-between gap-4"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <Badge tone={statusTone(f.isPublished ? 'published' : 'draft')}>
                       #{f.sortOrder}
                     </Badge>
-                    <p className="font-bold text-sm text-slate-950 dark:text-white">{f.question}</p>
+                    <p className="font-bold text-sm text-[var(--text-primary)]">
+                      {f.question}
+                    </p>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-emerald-200/80">{f.answer}</p>
+                  <p className="text-xs text-[var(--text-muted)]">{f.answer}</p>
                 </div>
                 <Button size="sm" variant="ghost" onClick={() => deleteFaq.mutate(f.id)}>
-                  <Trash2 className="w-4 h-4 text-red-600" />
+                  <Trash2 className="w-4 h-4 text-[var(--danger-text)]" />
                 </Button>
               </div>
             ))}
@@ -408,8 +424,8 @@ export const AdminContentTab: React.FC = () => {
       )}
 
       {subTab === 'settings' && (
-        <div className="rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 space-y-5">
-          <h3 className="text-lg font-extrabold text-slate-950 dark:text-white">
+        <div className="rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-6 space-y-5">
+          <h3 className="font-display text-lg font-extrabold text-[var(--text-primary)]">
             Academy Profile, Working Hours & Counseling Slots
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -417,24 +433,48 @@ export const AdminContentTab: React.FC = () => {
               <Input id="st-name" value={sName} onChange={(e) => setSName(e.target.value)} />
             </FormField>
             <FormField label="Next Cohort Banner Label" htmlFor="st-cohort">
-              <Input id="st-cohort" value={sCohort} onChange={(e) => setSCohort(e.target.value)} />
+              <Input
+                id="st-cohort"
+                value={sCohort}
+                onChange={(e) => setSCohort(e.target.value)}
+              />
             </FormField>
             <FormField label="Support Phone" htmlFor="st-phone">
-              <Input id="st-phone" value={sPhone} onChange={(e) => setSPhone(e.target.value)} />
+              <Input
+                id="st-phone"
+                value={sPhone}
+                onChange={(e) => setSPhone(e.target.value)}
+              />
             </FormField>
             <FormField label="Support Email" htmlFor="st-email">
-              <Input id="st-email" value={sEmail} onChange={(e) => setSEmail(e.target.value)} />
+              <Input
+                id="st-email"
+                value={sEmail}
+                onChange={(e) => setSEmail(e.target.value)}
+              />
             </FormField>
           </div>
           <FormField label="Tagline" htmlFor="st-tag">
-            <Input id="st-tag" value={sTagline} onChange={(e) => setSTagline(e.target.value)} />
+            <Input
+              id="st-tag"
+              value={sTagline}
+              onChange={(e) => setSTagline(e.target.value)}
+            />
           </FormField>
           <FormField label="Campus Address" htmlFor="st-addr">
-            <Input id="st-addr" value={sAddress} onChange={(e) => setSAddress(e.target.value)} />
+            <Input
+              id="st-addr"
+              value={sAddress}
+              onChange={(e) => setSAddress(e.target.value)}
+            />
           </FormField>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <FormField label="Mon–Fri Hours" htmlFor="st-wk">
-              <Input id="st-wk" value={sWeekday} onChange={(e) => setSWeekday(e.target.value)} />
+              <Input
+                id="st-wk"
+                value={sWeekday}
+                onChange={(e) => setSWeekday(e.target.value)}
+              />
             </FormField>
             <FormField label="Saturday Hours" htmlFor="st-sat">
               <Input id="st-sat" value={sSat} onChange={(e) => setSSat(e.target.value)} />
@@ -455,7 +495,11 @@ export const AdminContentTab: React.FC = () => {
               onChange={(e) => setSSlotsText(e.target.value)}
             />
           </FormField>
-          <Button variant="accent" loading={saveSettings.isPending} onClick={() => saveSettings.mutate()}>
+          <Button
+            variant="accent"
+            loading={saveSettings.isPending}
+            onClick={() => saveSettings.mutate()}
+          >
             <Save className="w-4 h-4" />
             <span>Save Site Settings</span>
           </Button>
@@ -481,7 +525,11 @@ export const AdminContentTab: React.FC = () => {
               />
             </FormField>
             <FormField label="Domain" htmlFor="rm-dom" required>
-              <Input id="rm-dom" value={rDomain} onChange={(e) => setRDomain(e.target.value)} />
+              <Input
+                id="rm-dom"
+                value={rDomain}
+                onChange={(e) => setRDomain(e.target.value)}
+              />
             </FormField>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -494,7 +542,9 @@ export const AdminContentTab: React.FC = () => {
                 <option value="Study Notes">Study Notes</option>
                 <option value="Tutorials & Walkthroughs">Tutorials & Walkthroughs</option>
                 <option value="Practice Sets & Labs">Practice Sets & Labs</option>
-                <option value="Career Guides & Interview Prep">Career Guides & Interview Prep</option>
+                <option value="Career Guides & Interview Prep">
+                  Career Guides & Interview Prep
+                </option>
               </Select>
             </FormField>
             <FormField label="Format" htmlFor="rm-fmt">
@@ -544,7 +594,7 @@ export const AdminContentTab: React.FC = () => {
             />
           </FormField>
           <FormField label="Attach File (optional PDF / ZIP / TXT)" htmlFor="rm-file">
-            <label className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 dark:border-emerald-800 p-4 text-xs font-bold text-slate-600 dark:text-emerald-200 cursor-pointer hover:bg-slate-50 dark:hover:bg-emerald-950/50">
+            <label className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--border-default)] p-4 text-xs font-bold text-[var(--text-muted)] cursor-pointer hover:bg-[var(--surface-tint)]">
               <Upload className="w-4 h-4" />
               <span>
                 {uploadingFile

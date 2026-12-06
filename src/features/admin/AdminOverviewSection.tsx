@@ -69,13 +69,13 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Screenshot 1 Top Card: Academy Overview */}
+      {/* Top Card: Academy Overview */}
       <Card className="p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold text-[#063a23] dark:text-white">
+          <h1 className="font-display text-2xl font-bold text-[var(--text-primary)]">
             Academy Overview
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-emerald-100/80 font-medium">
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] font-medium">
             {kpis
               ? `${kpis.totalStudents} Student${kpis.totalStudents === 1 ? '' : 's'} • ${kpis.facultyCount} Tutor${kpis.facultyCount === 1 ? '' : 's'} • ${kpis.activeCourses} Active Courses • ${kpis.totalEnrollments} Total Enrollments`
               : 'Loading live academy metrics...'}
@@ -92,7 +92,7 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Refresh Data</span>
           </Button>
-          <Button variant="amber" size="sm" onClick={onOpenUpload}>
+          <Button variant="secondary" size="sm" onClick={onOpenUpload}>
             <Upload className="w-3.5 h-3.5" />
             <span>Upload Document</span>
           </Button>
@@ -103,7 +103,7 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
             </Button>
           </Link>
           <Link to="/admin/courses?tab=DEMO_BOOKINGS">
-            <Button variant="navy" size="sm">
+            <Button variant="primary" size="sm">
               <ClipboardList className="w-3.5 h-3.5" />
               <span>Inquiries ({kpis?.pendingInquiries ?? 0})</span>
             </Button>
@@ -113,7 +113,7 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
 
       {/* Filter Bar */}
       <Card className="p-4 flex flex-wrap items-center gap-2.5">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-1">
           FILTER:
         </span>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -126,8 +126,8 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
                 onClick={() => setRange(opt.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${
                   active
-                    ? 'bg-[#063a23] text-white'
-                    : 'bg-[#f0faf5] dark:bg-[#082419] text-slate-600 dark:text-emerald-100/80 hover:bg-slate-200'
+                    ? 'bg-[var(--accent-primary)] text-white'
+                    : 'bg-[var(--surface-tint)] text-[var(--text-body)] hover:bg-[var(--surface-tint-hover)]'
                 }`}
               >
                 {opt.label}
@@ -145,7 +145,7 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
               className="w-auto min-h-9 py-1 text-xs"
               aria-label="Filter from date"
             />
-            <span className="text-xs text-slate-400">to</span>
+            <span className="text-xs text-[var(--text-muted)]">to</span>
             <Input
               type="date"
               value={customTo}
@@ -209,13 +209,15 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
           <KpiCard
             label="Fee Collections"
             value={formatCurrencyInr(kpis.feeCollectionsInr)}
-            valueClassName="text-[#059669]"
-            icon={<IndianRupee className="w-5 h-5 text-[#059669]" />}
+            valueClassName="text-[var(--accent-primary)]"
+            icon={<IndianRupee className="w-5 h-5 text-[var(--accent-primary)]" />}
             footerLeft={
               <span>
-                <span className="text-[#059669] font-bold">{kpis.paidInvoicesCount} paid</span>
+                <span className="text-[var(--accent-primary)] font-bold">
+                  {kpis.paidInvoicesCount} paid
+                </span>
                 {' · '}
-                <span className="text-[#ea580c] font-bold">
+                <span className="text-[var(--accent-secondary)] font-bold">
                   {kpis.pendingInvoicesCount} pending
                 </span>
               </span>
@@ -226,14 +228,14 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
           <KpiCard
             label="Attendance Rate"
             value={`${kpis.attendanceRatePercent}%`}
-            icon={<CheckCircle2 className="w-5 h-5 text-[#0f766e]" />}
+            icon={<CheckCircle2 className="w-5 h-5 text-[var(--accent-secondary)]" />}
             footerLeft={`${kpis.sessionsLogged} sessions logged`}
             footerTag="Educator Portal"
           />
           <KpiCard
             label="Pending Inquiries"
             value={kpis.pendingInquiries}
-            icon={<ClipboardList className="w-5 h-5 text-[#ea580c]" />}
+            icon={<ClipboardList className="w-5 h-5 text-[var(--accent-secondary)]" />}
             footerLeft="Demo & Admissions"
             footerRightLabel="Review Inquiries"
             footerRightTo="/admin/courses?tab=DEMO_BOOKINGS"
@@ -241,25 +243,25 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
         </div>
       )}
 
-      {/* Screenshot 2: Enrollment & Revenue Trends Chart + Recent Inquiries & Activity */}
+      {/* Enrollment & Revenue Trends Chart + Recent Inquiries & Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <Card className="lg:col-span-7 p-6 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="text-lg font-bold text-[#063a23] dark:text-white">
+              <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
                 Enrollment &amp; Revenue Trends
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-[var(--text-muted)] mt-0.5">
                 Historical breakdown over the past 6 months
               </p>
             </div>
             <div className="flex items-center gap-4 text-xs font-bold">
-              <span className="inline-flex items-center gap-1.5 text-[#063a23] dark:text-emerald-100">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#063a23] dark:bg-[#fbbf24]" />
+              <span className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-primary)]" />
                 Enrollments
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[#059669]">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#059669]" />
+              <span className="inline-flex items-center gap-1.5 text-[var(--accent-secondary)]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-secondary)]" />
                 Revenue ({CONTENT_CONFIG.currencySymbol})
               </span>
             </div>
@@ -273,7 +275,7 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
         <Card className="lg:col-span-5 p-6 flex flex-col justify-between gap-4">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-bold text-[#063a23] dark:text-white">
+              <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
                 Recent Inquiries &amp; Activity
               </h2>
               <SegmentedControl
@@ -297,7 +299,7 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
                 {(overview?.recentInquiries ?? []).map((inq) => (
                   <div
                     key={inq.id}
-                    className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-[#e2e8f0] dark:border-emerald-800/80 bg-[#f0faf5] dark:bg-[#082419]/40"
+                    className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Avatar
@@ -307,18 +309,20 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
                       />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <p className="text-xs font-bold text-[#063a23] dark:text-white truncate">
+                          <p className="text-xs font-bold text-[var(--text-primary)] truncate">
                             {inq.fullName}
                           </p>
                           <Badge tone={inq.source === 'admission' ? 'coral' : 'teal'}>
                             {inq.source === 'admission' ? 'Admission' : 'Demo'}
                           </Badge>
                         </div>
-                        <p className="text-[11px] text-slate-600 dark:text-emerald-100/80 truncate">
+                        <p className="text-[11px] text-[var(--text-body)] truncate">
                           {CONTENT_CONFIG.studentPrefixLabel}:{' '}
                           {inq.studentName ?? inq.fullName} • {inq.levelCode ?? 'LEVEL_1'}
                         </p>
-                        <p className="text-[10px] text-slate-400 tabular-nums">{inq.phone}</p>
+                        <p className="text-[10px] text-[var(--text-muted)] tabular-nums">
+                          {inq.phone}
+                        </p>
                       </div>
                     </div>
 
@@ -329,7 +333,7 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
                       )}
                       target="_blank"
                       rel="noreferrer"
-                      className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-[11px] font-bold"
+                      className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white text-[11px] font-bold"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       <span>WhatsApp</span>
@@ -342,17 +346,21 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
                 {(overview?.recentPayments ?? []).map((inv) => (
                   <div
                     key={inv.id}
-                    className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-[#e2e8f0] dark:border-emerald-800/80 bg-[#f0faf5] dark:bg-[#082419]/40"
+                    className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)]"
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#063a23] dark:text-white truncate">
+                      <p className="text-xs font-bold text-[var(--text-primary)] truncate">
                         {inv.studentName ?? inv.studentId}
                       </p>
-                      <p className="text-[11px] text-slate-500 truncate">{inv.description}</p>
-                      <p className="text-[10px] font-mono text-slate-400">{inv.receiptNo}</p>
+                      <p className="text-[11px] text-[var(--text-muted)] truncate">
+                        {inv.description}
+                      </p>
+                      <p className="text-[10px] font-mono text-[var(--text-muted)]">
+                        {inv.receiptNo}
+                      </p>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="text-xs font-bold text-[#059669] tabular-nums">
+                      <p className="text-xs font-bold text-[var(--accent-primary)] tabular-nums">
                         {formatCurrencyInr(inv.amountInr)}
                       </p>
                       <Badge tone={inv.status === 'paid' ? 'green' : 'amber'}>
@@ -365,10 +373,10 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
             )}
           </div>
 
-          <div className="pt-3 border-t border-[#e2e8f0] dark:border-emerald-900">
+          <div className="pt-3 border-t border-[var(--border-subtle)]">
             <Link
               to="/admin/courses?tab=DEMO_BOOKINGS"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#063a23] dark:text-amber-300 hover:text-[#ea580c]"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-primary)] hover:text-[var(--accent-secondary)]"
             >
               <span>View Full Inquiries &amp; Admissions</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -381,10 +389,10 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <Card className="p-5 flex items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-bold text-[#063a23] dark:text-white">
+            <p className="text-sm font-bold text-[var(--text-primary)]">
               Course Curriculum &amp; Levels
             </p>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[var(--text-muted)] mt-0.5">
               Edit syllabus topics, audience tracks, and pricing
             </p>
           </div>
@@ -397,10 +405,10 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
 
         <Card className="p-5 flex items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-bold text-[#063a23] dark:text-white">
+            <p className="text-sm font-bold text-[var(--text-primary)]">
               Document Upload &amp; Library
             </p>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[var(--text-muted)] mt-0.5">
               Manage worksheets, public notes, and view audit logs
             </p>
           </div>
@@ -413,10 +421,10 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
 
         <Card className="p-5 flex items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-bold text-[#063a23] dark:text-white">
+            <p className="text-sm font-bold text-[var(--text-primary)]">
               Contact &amp; Direct Support
             </p>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[var(--text-muted)] mt-0.5">
               Connect via academy WhatsApp helpline or review settings
             </p>
           </div>

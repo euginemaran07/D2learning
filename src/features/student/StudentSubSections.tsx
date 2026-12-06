@@ -59,15 +59,15 @@ export const StudentDocumentsSection: React.FC<{
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+            <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
               Study Worksheets &amp; Documents
             </h3>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 text-[#ea580c] border border-orange-200 text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--surface-tint)] text-[var(--accent-primary)] border border-[var(--border-default)] text-[11px] font-bold">
               <Lock className="w-3 h-3" />
               <span>Web View Only · Downloads Disabled</span>
             </span>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--text-muted)]">
             Open assigned handouts directly inside the watermarked academy web viewer.
           </p>
         </div>
@@ -80,7 +80,7 @@ export const StudentDocumentsSection: React.FC<{
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading documents...</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading documents...</p>
       ) : docs.length === 0 ? (
         <EmptyState
           title="No documents assigned yet"
@@ -92,24 +92,24 @@ export const StudentDocumentsSection: React.FC<{
           {docs.map((doc) => (
             <div
               key={doc.id}
-              className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] flex flex-col justify-between gap-3"
+              className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)] flex flex-col justify-between gap-3"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <Badge tone="purple">{doc.docType}</Badge>
-                  <span className="text-[11px] text-slate-400">
+                  <Badge tone="green">{doc.docType}</Badge>
+                  <span className="text-[11px] text-[var(--text-muted)]">
                     {formatDateShort(doc.createdAt)}
                   </span>
                 </div>
-                <p className="text-sm font-bold text-[#063a23] dark:text-white">{doc.title}</p>
-                <p className="text-xs text-slate-500 line-clamp-2">
+                <p className="text-sm font-bold text-[var(--text-primary)]">{doc.title}</p>
+                <p className="text-xs text-[var(--text-muted)] line-clamp-2">
                   {doc.description || doc.courseTitle || 'Protected course material'}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onViewDocument(doc)}
-                className="w-full py-2.5 rounded-xl border border-[#9333EA] text-[#9333EA] hover:bg-purple-50 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2.5 rounded-xl border border-[var(--accent-primary)] text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Eye className="w-4 h-4" />
                 <span>View in Web</span>
@@ -138,19 +138,21 @@ export const StudentScheduleSection: React.FC<{ title?: string }> = ({
     <Card className="p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-[#063a23] dark:text-white">{title}</h3>
-          <p className="text-xs text-slate-500">
+          <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+            {title}
+          </h3>
+          <p className="text-xs text-[var(--text-muted)]">
             Join links activate automatically 30 minutes before your live classroom starts.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#f0faf5] dark:bg-[#082419] text-xs font-bold text-[#063a23] dark:text-emerald-100">
-          <Clock className="w-3.5 h-3.5 text-[#0f766e]" />
+        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--surface-tint)] border border-[var(--border-subtle)] text-xs font-bold text-[var(--text-primary)]">
+          <Clock className="w-3.5 h-3.5 text-[var(--accent-secondary)]" />
           <span>{tz}</span>
         </span>
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading schedule...</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading schedule...</p>
       ) : sessions.length === 0 ? (
         <EmptyState
           title="No classes scheduled"
@@ -164,23 +166,17 @@ export const StudentScheduleSection: React.FC<{ title?: string }> = ({
             return (
               <div
                 key={cls.id}
-                className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="text-sm font-bold text-[#063a23] dark:text-white">
-                      {cls.title}
-                    </p>
+                    <p className="text-sm font-bold text-[var(--text-primary)]">{cls.title}</p>
                     <Badge tone="teal">{cls.courseTitle}</Badge>
                   </div>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[var(--text-muted)]">
                     {formatDateTime(cls.sessionDate)} · {cls.durationMinutes} minutes
                   </p>
-                  {cls.notes && (
-                    <p className="text-xs text-slate-600 dark:text-emerald-100/80">
-                      {cls.notes}
-                    </p>
-                  )}
+                  {cls.notes && <p className="text-xs text-[var(--text-body)]">{cls.notes}</p>}
                 </div>
                 <div className="shrink-0">
                   {cls.meetingUrl ? (
@@ -189,13 +185,13 @@ export const StudentScheduleSection: React.FC<{ title?: string }> = ({
                         href={cls.meetingUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="min-h-10 px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                        className="min-h-10 px-4 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white text-xs font-bold inline-flex items-center gap-1.5"
                       >
                         <Video className="w-3.5 h-3.5" />
                         <span>Join Live Classroom</span>
                       </a>
                     ) : (
-                      <span className="inline-block px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-[#082419] text-slate-500 text-xs font-bold">
+                      <span className="inline-block px-3.5 py-2 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-[var(--text-muted)] text-xs font-bold">
                         Opens 30m prior
                       </span>
                     )
@@ -276,16 +272,16 @@ export const StudentAssignmentsSection: React.FC = () => {
   return (
     <Card className="p-6 space-y-5">
       <div>
-        <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+        <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
           Assignments &amp; Practice Tasks
         </h3>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-[var(--text-muted)]">
           Submit module exercises and check mentor feedback.
         </p>
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading homework...</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading homework...</p>
       ) : assignments.length === 0 ? (
         <EmptyState
           title="No homework assigned yet"
@@ -299,21 +295,17 @@ export const StudentAssignmentsSection: React.FC = () => {
             return (
               <div
                 key={a.id}
-                className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="text-sm font-bold text-[#063a23] dark:text-white">
-                      {a.title}
-                    </p>
+                    <p className="text-sm font-bold text-[var(--text-primary)]">{a.title}</p>
                     <Badge tone="amber">Due {formatDateShort(a.dueDate)}</Badge>
                     {sub && <Badge tone={statusTone(sub.status)}>{sub.status}</Badge>}
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-emerald-100/80">
-                    {a.description}
-                  </p>
+                  <p className="text-xs text-[var(--text-body)]">{a.description}</p>
                   {sub?.status === 'graded' && (
-                    <p className="text-xs font-bold text-[#059669]">
+                    <p className="text-xs font-bold text-[var(--accent-primary)]">
                       Score: {sub.score}/{a.maxPoints}
                       {sub.feedback ? ` · "${sub.feedback}"` : ''}
                     </p>
@@ -370,8 +362,8 @@ export const StudentAssignmentsSection: React.FC = () => {
             />
           </FormField>
           <div>
-            <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#e2e8f0] bg-[#f0faf5] text-xs font-bold cursor-pointer hover:bg-slate-100">
-              <FileUp className="w-4 h-4 text-[#0f766e]" />
+            <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--border-default)] bg-[var(--surface-tint)] text-xs font-bold text-[var(--text-primary)] cursor-pointer hover:bg-[var(--surface-tint-hover)]">
+              <FileUp className="w-4 h-4 text-[var(--accent-secondary)]" />
               <span>{uploading ? 'Uploading...' : fileName || 'Attach File (Optional)'}</span>
               <input type="file" className="sr-only" onChange={handleUpload} />
             </label>
@@ -403,7 +395,9 @@ export const StudentAttendanceSection: React.FC = () => {
       key: 'session',
       header: 'Session ID',
       render: (a) => (
-        <span className="font-mono text-xs text-slate-500">{a.sessionId.slice(0, 8)}</span>
+        <span className="font-mono text-xs text-[var(--text-muted)]">
+          {a.sessionId.slice(0, 8)}
+        </span>
       ),
     },
     {
@@ -420,13 +414,15 @@ export const StudentAttendanceSection: React.FC = () => {
   return (
     <Card className="p-6 space-y-4">
       <div>
-        <h3 className="text-lg font-bold text-[#063a23] dark:text-white">My Attendance Log</h3>
-        <p className="text-xs text-slate-500">
+        <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+          My Attendance Log
+        </h3>
+        <p className="text-xs text-[var(--text-muted)]">
           Attendance marked by your faculty for each class session.
         </p>
       </div>
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading attendance...</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading attendance...</p>
       ) : (
         <Table
           columns={cols}
@@ -457,11 +453,13 @@ export const StudentNoticesSection: React.FC = () => {
   return (
     <Card className="p-6 space-y-4">
       <div className="flex items-center gap-2">
-        <Megaphone className="w-5 h-5 text-[#ea580c]" />
-        <h3 className="text-lg font-bold text-[#063a23] dark:text-white">Notice Board</h3>
+        <Megaphone className="w-5 h-5 text-[var(--accent-secondary)]" />
+        <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+          Notice Board
+        </h3>
       </div>
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading notices...</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading notices...</p>
       ) : notices.length === 0 ? (
         <EmptyState
           title="No announcements yet"
@@ -473,15 +471,15 @@ export const StudentNoticesSection: React.FC = () => {
           {notices.map((n) => (
             <div
               key={n.id}
-              className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] space-y-1"
+              className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)] space-y-1"
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-bold text-[#063a23] dark:text-white">{n.title}</p>
-                <span className="text-[11px] text-slate-400">
+                <p className="text-sm font-bold text-[var(--text-primary)]">{n.title}</p>
+                <span className="text-[11px] text-[var(--text-muted)]">
                   {formatDateShort(n.createdAt)}
                 </span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-emerald-100/80">{n.body}</p>
+              <p className="text-xs text-[var(--text-body)]">{n.body}</p>
             </div>
           ))}
         </div>

@@ -17,14 +17,6 @@
   z-index: 2;
 }
 
-.dark .hero-abacus,
-:root[data-theme='dark'] .hero-abacus {
-  --ha-frame: #7a604b;
-  --ha-frame-side: #54402f;
-  --ha-beam: #33271e;
-  --ha-rod: #8f887c;
-}
-
 .hero-abacus .stage {
   perspective: 1400px;
   width: 100%;

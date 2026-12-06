@@ -64,15 +64,15 @@ export const KidsCourseCard: React.FC<KidsCourseCardProps> = ({ course }) => {
   return (
     <article
       data-course-slug={course.slug}
-      className="h-full rounded-2xl overflow-hidden bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 flex flex-col shadow-2xs"
+      className="h-full rounded-2xl overflow-hidden bg-[var(--surface-card)] border border-[var(--border-subtle)] flex flex-col shadow-[var(--shadow-card)]"
     >
-      <div className="aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#F5F1E8] dark:bg-[#0b261b]">
+      <div className="aspect-[4/3] w-full shrink-0 overflow-hidden bg-[var(--surface-tint)]">
         {hasError ? (
           <div
             data-testid="course-image-placeholder"
             role="img"
             aria-label={alt}
-            className="w-full h-full flex items-center justify-center text-slate-400 dark:text-emerald-300/45"
+            className="w-full h-full flex items-center justify-center text-[var(--text-muted)]"
           >
             <BookOpen className="w-8 h-8 stroke-[1.5]" aria-hidden="true" />
           </div>
@@ -91,7 +91,7 @@ export const KidsCourseCard: React.FC<KidsCourseCardProps> = ({ course }) => {
               loading="lazy"
               decoding="async"
               onError={() => setFailedSrc(rawSrc)}
-              className="w-full h-full object-cover dark:brightness-[0.94]"
+              className="w-full h-full object-cover"
             />
           </picture>
         ) : (
@@ -103,24 +103,24 @@ export const KidsCourseCard: React.FC<KidsCourseCardProps> = ({ course }) => {
             loading="lazy"
             decoding="async"
             onError={() => setFailedSrc(rawSrc)}
-            className="w-full h-full object-cover dark:brightness-[0.94]"
+            className="w-full h-full object-cover"
           />
         )}
       </div>
 
       <div className="p-6 flex-1 flex flex-col justify-between gap-4">
         <div className="space-y-2">
-          <h4 className="font-display text-xl font-bold text-[#172347] dark:text-white leading-snug">
+          <h4 className="font-display text-xl font-bold text-[var(--text-primary)] leading-snug">
             {course.title}
           </h4>
-          <p className="text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed">
+          <p className="text-sm text-[var(--text-muted)] leading-relaxed">
             {course.description}
           </p>
         </div>
 
         {ageRange && (
           <div>
-            <span className="inline-block px-3 py-1 rounded-full bg-[#FFF9E6] dark:bg-amber-950/50 border border-[#F8B91E]/75 text-[#172347] dark:text-amber-200 text-xs font-bold">
+            <span className="inline-block px-3 py-1 rounded-full bg-[var(--surface-tint)] border border-[var(--border-default)] text-[var(--text-primary)] text-xs font-bold">
               {ageRange}
             </span>
           </div>
@@ -163,7 +163,7 @@ export const KidsCoursesCatalog: React.FC<KidsCoursesCatalogProps> = ({
 
         return (
           <div key={section.key} className="space-y-4">
-            <h3 className="font-display text-2xl font-bold text-[#172347] dark:text-white pb-2 border-b-2 border-[#F8B91E]/60">
+            <h3 className="font-display text-2xl font-bold text-[var(--text-primary)] pb-2 border-b-2 border-[var(--border-default)]">
               {section.heading}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">

@@ -18,13 +18,6 @@
   min-width: 0;
 }
 
-:global(.dark) .abacusRoot {
-  --frame: #7a604b;
-  --frame-side: #54402f;
-  --beam: #33271e;
-  --rod: #8f887c;
-}
-
 .stage {
   perspective: 1400px;
   width: 100%;

@@ -68,7 +68,7 @@ export const PublicLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-slate-900 dark:text-emerald-50">
+    <div className="min-h-screen flex flex-col bg-transparent text-[var(--text-primary)]">
       <OrganizationSchema />
 
       <Navbar
@@ -93,7 +93,7 @@ export const PublicLayout: React.FC = () => {
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
-        className="md:hidden fixed bottom-4 right-4 z-40 min-h-12 px-4 py-3 rounded-full bg-[#2E7D32] hover:bg-[#236327] text-white font-bold text-sm shadow-xl inline-flex items-center gap-2 border-2 border-white/90"
+        className="md:hidden fixed bottom-4 right-4 z-40 min-h-12 px-4 py-3 rounded-full bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white font-bold text-sm shadow-xl inline-flex items-center gap-2 border-2 border-white/90"
       >
         <MessageCircle className="w-5 h-5" aria-hidden="true" />
         <span>WhatsApp</span>

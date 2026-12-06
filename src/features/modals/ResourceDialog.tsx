@@ -26,7 +26,7 @@ export const ResourceDialog: React.FC<ResourceDialogProps> = ({
       footer={
         resource && (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <span className="text-xs text-slate-600 dark:text-emerald-200/80 tabular-nums">
+            <span className="text-xs text-[var(--text-muted)] tabular-nums">
               {formatShortCount(resource.downloadsCount)} downloads · Rating {resource.rating}
               /5.0
             </span>
@@ -45,20 +45,18 @@ export const ResourceDialog: React.FC<ResourceDialogProps> = ({
     >
       {resource && (
         <div className="space-y-5">
-          <p className="text-sm text-slate-600 dark:text-emerald-100/85 leading-relaxed">
-            {resource.summary}
-          </p>
+          <p className="text-sm text-[var(--text-body)] leading-relaxed">{resource.summary}</p>
 
           <div className="space-y-3">
             {resource.previewSections.map((sec) => (
               <div
                 key={sec.heading}
-                className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-[#051a11] border border-emerald-100 dark:border-emerald-900"
+                className="p-4 rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-subtle)]"
               >
-                <h3 className="text-sm font-bold text-[#063a23] dark:text-emerald-300 mb-1.5">
+                <h3 className="text-sm font-bold text-[var(--text-primary)] mb-1.5">
                   {sec.heading}
                 </h3>
-                <p className="text-sm text-slate-700 dark:text-emerald-100/80 leading-relaxed">
+                <p className="text-sm text-[var(--text-body)] leading-relaxed">
                   {sec.content}
                 </p>
               </div>
@@ -67,10 +65,10 @@ export const ResourceDialog: React.FC<ResourceDialogProps> = ({
 
           {resource.codeSnippet && (
             <div>
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-emerald-300 mb-2">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)] mb-2">
                 Included Reference Snippet
               </h3>
-              <pre className="bg-slate-900 text-emerald-200 rounded-2xl p-4 text-xs font-mono overflow-x-auto leading-relaxed">
+              <pre className="bg-[var(--surface-dark-deep)] text-[var(--text-on-dark)] rounded-2xl p-4 text-xs font-mono overflow-x-auto leading-relaxed">
                 <code>{resource.codeSnippet}</code>
               </pre>
             </div>

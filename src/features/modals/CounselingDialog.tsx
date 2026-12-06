@@ -110,14 +110,14 @@ export const CounselingDialog: React.FC<CounselingDialogProps> = ({
     >
       {bookedInfo ? (
         <div className="text-center py-4 space-y-4">
-          <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-200 flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-full bg-[var(--surface-tint)] border border-[var(--border-default)] text-[var(--accent-primary)] flex items-center justify-center mx-auto">
             <Check className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+            <h3 className="font-display text-base font-extrabold text-[var(--text-primary)]">
               Counseling Request Submitted
             </h3>
-            <p className="text-xs text-slate-600 dark:text-emerald-200/80 mt-1.5 leading-relaxed">
+            <p className="text-xs text-[var(--text-muted)] mt-1.5 leading-relaxed">
               An advisor for <strong>{bookedInfo.track}</strong> will reach out at{' '}
               <strong className="tabular-nums">{bookedInfo.phone}</strong> for{' '}
               <strong>{bookedInfo.preferredSlot}</strong>.

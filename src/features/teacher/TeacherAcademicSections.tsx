@@ -85,8 +85,8 @@ export const TeacherRegistrationsSection: React.FC<{
         header: 'Lead / Student',
         render: (d) => (
           <div>
-            <p className="font-bold text-[#063a23] dark:text-white">{d.fullName}</p>
-            <p className="text-xs text-slate-500">
+            <p className="font-bold text-[var(--text-primary)]">{d.fullName}</p>
+            <p className="text-xs text-[var(--text-muted)]">
               {d.email} · {d.phone}
             </p>
           </div>
@@ -97,10 +97,10 @@ export const TeacherRegistrationsSection: React.FC<{
         header: 'Goal / Level',
         render: (d) => (
           <div>
-            <p className="text-xs font-semibold text-[#063a23] dark:text-emerald-100">
+            <p className="text-xs font-semibold text-[var(--text-primary)]">
               {d.track || d.levelCode || 'General Inquiry'}
             </p>
-            <p className="text-[11px] text-slate-500 line-clamp-1">
+            <p className="text-[11px] text-[var(--text-muted)] line-clamp-1">
               {d.topic || d.notes || 'Discovery call'}
             </p>
           </div>
@@ -129,15 +129,15 @@ export const TeacherRegistrationsSection: React.FC<{
     return (
       <Card className="p-6 space-y-4">
         <div>
-          <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+          <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
             Demo Bookings &amp; Discovery Calls
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--text-muted)]">
             Update demo status after completing trial evaluations with prospective learners.
           </p>
         </div>
         {demoLoading ? (
-          <p className="text-sm text-slate-500">Loading demo bookings...</p>
+          <p className="text-sm text-[var(--text-muted)]">Loading demo bookings...</p>
         ) : (
           <Table
             columns={cols}
@@ -163,8 +163,8 @@ export const TeacherRegistrationsSection: React.FC<{
       header: 'Applicant',
       render: (r) => (
         <div>
-          <p className="font-bold text-[#063a23] dark:text-white">{r.studentName}</p>
-          <p className="text-xs text-slate-500">
+          <p className="font-bold text-[var(--text-primary)]">{r.studentName}</p>
+          <p className="text-xs text-[var(--text-muted)]">
             {r.email} · {r.phone}
           </p>
         </div>
@@ -175,10 +175,12 @@ export const TeacherRegistrationsSection: React.FC<{
       header: 'Course / Level',
       render: (r) => (
         <div>
-          <p className="text-xs font-semibold text-[#063a23] dark:text-emerald-100">
+          <p className="text-xs font-semibold text-[var(--text-primary)]">
             {r.courseTitle ?? r.programLevel ?? 'Program'}
           </p>
-          <p className="text-[11px] text-slate-500">{r.batchPreference || 'Flexible slot'}</p>
+          <p className="text-[11px] text-[var(--text-muted)]">
+            {r.batchPreference || 'Flexible slot'}
+          </p>
         </div>
       ),
     },
@@ -203,7 +205,9 @@ export const TeacherRegistrationsSection: React.FC<{
       key: 'created',
       header: 'Submitted',
       render: (r) => (
-        <span className="text-xs text-slate-500">{formatDateShort(r.createdAt)}</span>
+        <span className="text-xs text-[var(--text-muted)]">
+          {formatDateShort(r.createdAt)}
+        </span>
       ),
     },
   ];
@@ -212,10 +216,10 @@ export const TeacherRegistrationsSection: React.FC<{
     <Card className="p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+          <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
             Course Registrations
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--text-muted)]">
             Incoming student registration queue for faculty review.
           </p>
         </div>
@@ -227,7 +231,7 @@ export const TeacherRegistrationsSection: React.FC<{
         />
       </div>
       {regLoading ? (
-        <p className="text-sm text-slate-500">Loading registrations...</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading registrations...</p>
       ) : (
         <Table
           columns={regCols}
@@ -275,8 +279,8 @@ export const TeacherClassesSection: React.FC<{ onScheduleClass: () => void }> = 
       header: 'Session',
       render: (s) => (
         <div>
-          <p className="font-bold text-[#063a23] dark:text-white">{s.title}</p>
-          <p className="text-xs text-slate-500">
+          <p className="font-bold text-[var(--text-primary)]">{s.title}</p>
+          <p className="text-xs text-[var(--text-muted)]">
             {s.courseTitle}
             {s.studentName ? ` · 1-on-1 (${s.studentName})` : ''}
           </p>
@@ -287,7 +291,7 @@ export const TeacherClassesSection: React.FC<{ onScheduleClass: () => void }> = 
       key: 'date',
       header: 'Date & Time',
       render: (s) => (
-        <span className="text-xs font-medium text-slate-600 dark:text-emerald-100/80">
+        <span className="text-xs font-medium text-[var(--text-body)]">
           {formatDateTime(s.sessionDate)} ({s.durationMinutes}m)
         </span>
       ),
@@ -301,13 +305,13 @@ export const TeacherClassesSection: React.FC<{ onScheduleClass: () => void }> = 
             href={s.meetingUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-xs font-bold text-[#0f766e] hover:underline inline-flex items-center gap-1"
+            className="text-xs font-bold text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1"
           >
             <Video className="w-3.5 h-3.5" />
             <span>Join Room</span>
           </a>
         ) : (
-          <span className="text-xs text-slate-400">—</span>
+          <span className="text-xs text-[var(--text-muted)]">—</span>
         ),
     },
     {
@@ -327,21 +331,21 @@ export const TeacherClassesSection: React.FC<{ onScheduleClass: () => void }> = 
     <Card className="p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+          <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
             Classes &amp; Live Sessions
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--text-muted)]">
             All scheduled cohort classes and 1-on-1 live classrooms.
           </p>
         </div>
-        <Button variant="navy" onClick={onScheduleClass}>
+        <Button variant="primary" onClick={onScheduleClass}>
           <CalendarPlus className="w-4 h-4" />
           <span>Schedule New Class</span>
         </Button>
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading sessions...</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading sessions...</p>
       ) : (
         <Table
           columns={cols}
@@ -418,15 +422,15 @@ export const TeacherTimingsSection: React.FC = () => {
   return (
     <Card className="p-6 space-y-5">
       <div>
-        <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+        <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
           Class Timings &amp; Weekly Slots
         </h3>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-[var(--text-muted)]">
           Recurring schedule slots shown during student registration.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-3 p-4 rounded-2xl bg-[#f0faf5] dark:bg-[#082419] border border-[#e2e8f0] dark:border-emerald-900">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-3 p-4 rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-subtle)]">
         <Select
           aria-label="Course for timing"
           value={courseId || courses[0]?.id || ''}
@@ -454,7 +458,7 @@ export const TeacherTimingsSection: React.FC = () => {
           placeholder="End (18:00)"
         />
         <Button
-          variant="navy"
+          variant="primary"
           loading={addMutation.isPending}
           disabled={!dayOfWeek.trim()}
           onClick={() => addMutation.mutate()}
@@ -465,7 +469,7 @@ export const TeacherTimingsSection: React.FC = () => {
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading slots...</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading slots...</p>
       ) : timings.length === 0 ? (
         <EmptyState
           title="No timing slots configured"
@@ -477,14 +481,14 @@ export const TeacherTimingsSection: React.FC = () => {
           {timings.map((t) => (
             <div
               key={t.id}
-              className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 flex items-start justify-between gap-2"
+              className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)] flex items-start justify-between gap-2"
             >
               <div>
-                <p className="text-sm font-bold text-[#063a23] dark:text-white">
+                <p className="text-sm font-bold text-[var(--text-primary)]">
                   {t.courseTitle || 'Academy Program'}
                 </p>
-                <p className="text-xs text-slate-500 mt-0.5">{t.dayOfWeek}</p>
-                <p className="text-xs font-semibold text-[#0f766e] mt-0.5">
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">{t.dayOfWeek}</p>
+                <p className="text-xs font-semibold text-[var(--accent-primary)] mt-0.5">
                   {t.startTime} – {t.endTime}
                 </p>
               </div>
@@ -492,7 +496,7 @@ export const TeacherTimingsSection: React.FC = () => {
                 type="button"
                 aria-label={`Delete timing ${t.dayOfWeek}`}
                 onClick={() => deleteMutation.mutate(t.id)}
-                className="text-xs text-red-600 hover:underline p-1"
+                className="text-xs text-[var(--danger-text)] hover:underline p-1"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -537,10 +541,10 @@ export const TeacherDocumentsSection: React.FC<{
     <Card className="p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+          <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
             Teaching Documents &amp; Notes Hub
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--text-muted)]">
             Upload PDF worksheets or study guides and send them for watermarked web-only
             viewing.
           </p>
@@ -552,7 +556,7 @@ export const TeacherDocumentsSection: React.FC<{
             placeholder="Filter documents..."
             className="sm:w-56"
           />
-          <Button variant="amber" onClick={onUploadDocument}>
+          <Button variant="secondary" onClick={onUploadDocument}>
             <Upload className="w-4 h-4" />
             <span>Upload Document</span>
           </Button>
@@ -560,14 +564,14 @@ export const TeacherDocumentsSection: React.FC<{
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading documents...</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading documents...</p>
       ) : docs.length === 0 ? (
         <EmptyState
           title="No teaching documents found"
           description="Upload worksheets, PDF notes, or reference handouts to distribute to students."
           icon={<FolderOpen className="w-6 h-6" />}
           action={
-            <Button variant="amber" onClick={onUploadDocument}>
+            <Button variant="secondary" onClick={onUploadDocument}>
               Upload First Document
             </Button>
           }
@@ -577,22 +581,22 @@ export const TeacherDocumentsSection: React.FC<{
           {docs.map((doc) => (
             <div
               key={doc.id}
-              className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] space-y-3"
+              className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)] space-y-3"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-[#063a23] dark:text-white truncate">
+                  <p className="text-sm font-bold text-[var(--text-primary)] truncate">
                     {doc.title}
                   </p>
-                  <p className="text-xs text-slate-500 line-clamp-2 mt-0.5">
+                  <p className="text-xs text-[var(--text-muted)] line-clamp-2 mt-0.5">
                     {doc.description || doc.courseTitle || 'Academy learning resource'}
                   </p>
                 </div>
-                <Badge tone="purple">{doc.docType}</Badge>
+                <Badge tone="green">{doc.docType}</Badge>
               </div>
               <div className="flex items-center gap-2 flex-wrap">
                 {doc.webViewOnly && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 text-[#ea580c] border border-orange-200 text-[11px] font-bold">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--surface-card)] text-[var(--accent-primary)] border border-[var(--border-default)] text-[11px] font-bold">
                     <Lock className="w-3 h-3" />
                     <span>Web View Only</span>
                   </span>
@@ -606,12 +610,12 @@ export const TeacherDocumentsSection: React.FC<{
                 <button
                   type="button"
                   onClick={() => onViewDocument(doc)}
-                  className="px-3 py-1.5 rounded-xl border border-[#9333EA] text-[#9333EA] hover:bg-purple-50 text-xs font-bold inline-flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-xl border border-[var(--accent-primary)] text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>View in Web</span>
                 </button>
-                <Button size="sm" variant="amber" onClick={() => onSendDocument(doc)}>
+                <Button size="sm" variant="primary" onClick={() => onSendDocument(doc)}>
                   <Send className="w-3.5 h-3.5" />
                   <span>Send</span>
                 </Button>
@@ -693,10 +697,10 @@ export const TeacherAttendanceSection: React.FC = () => {
     <Card className="p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+          <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
             Session Attendance
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--text-muted)]">
             Mark student attendance for any live class session.
           </p>
         </div>
@@ -740,13 +744,13 @@ export const TeacherAttendanceSection: React.FC = () => {
               return (
                 <div
                   key={student.id}
-                  className="p-3.5 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 flex flex-wrap items-center justify-between gap-3"
+                  className="p-3.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)] flex flex-wrap items-center justify-between gap-3"
                 >
                   <div>
-                    <p className="text-sm font-bold text-[#063a23] dark:text-white">
+                    <p className="text-sm font-bold text-[var(--text-primary)]">
                       {student.studentName}
                     </p>
-                    <p className="text-xs text-slate-500">{student.studentEmail}</p>
+                    <p className="text-xs text-[var(--text-muted)]">{student.studentEmail}</p>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {(['present', 'late', 'absent', 'excused'] as AttendanceStatus[]).map(
@@ -759,8 +763,10 @@ export const TeacherAttendanceSection: React.FC = () => {
                           }
                           className={`px-3 py-1.5 rounded-full text-xs font-bold capitalize transition-colors ${
                             current === st
-                              ? 'bg-[#063a23] text-white'
-                              : 'bg-[#f0faf5] text-slate-600 hover:bg-slate-200'
+                              ? st === 'absent'
+                                ? 'bg-[var(--danger-solid)] text-white'
+                                : 'bg-[var(--accent-primary)] text-white'
+                              : 'bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--text-muted)] hover:bg-[var(--surface-tint-hover)]'
                           }`}
                         >
                           {st}
@@ -862,8 +868,8 @@ export const TeacherAssignmentsSection: React.FC = () => {
       header: 'Student',
       render: (s) => (
         <div>
-          <p className="font-bold text-[#063a23] dark:text-white">{s.studentName}</p>
-          <p className="text-xs text-slate-500">{s.assignmentTitle}</p>
+          <p className="font-bold text-[var(--text-primary)]">{s.studentName}</p>
+          <p className="text-xs text-[var(--text-muted)]">{s.assignmentTitle}</p>
         </div>
       ),
     },
@@ -907,14 +913,14 @@ export const TeacherAssignmentsSection: React.FC = () => {
       <Card className="p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-lg font-bold text-[#063a23] dark:text-white">
+            <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
               Homework &amp; Practice Tasks
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[var(--text-muted)]">
               Create module practice tasks and review student work.
             </p>
           </div>
-          <Button variant="navy" onClick={() => setCreateOpen(true)}>
+          <Button variant="primary" onClick={() => setCreateOpen(true)}>
             <Plus className="w-4 h-4" />
             <span>New Assignment</span>
           </Button>
@@ -924,14 +930,14 @@ export const TeacherAssignmentsSection: React.FC = () => {
           {assignments.map((a) => (
             <div
               key={a.id}
-              className="p-4 rounded-2xl border border-[#e2e8f0] dark:border-emerald-900 bg-[#f0faf5] dark:bg-[#082419] space-y-1.5"
+              className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-tint)] space-y-1.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-bold text-[#063a23] dark:text-white">{a.title}</p>
+                <p className="text-sm font-bold text-[var(--text-primary)]">{a.title}</p>
                 <Badge tone="amber">{a.maxPoints} pts</Badge>
               </div>
-              <p className="text-xs text-slate-500 line-clamp-2">{a.description}</p>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-[var(--text-muted)] line-clamp-2">{a.description}</p>
+              <p className="text-[11px] text-[var(--text-muted)]">
                 {a.courseTitle} · Due {formatDateShort(a.dueDate)}
               </p>
             </div>
@@ -940,7 +946,7 @@ export const TeacherAssignmentsSection: React.FC = () => {
       </Card>
 
       <Card className="p-6 space-y-4">
-        <h3 className="text-base font-bold text-[#063a23] dark:text-white">
+        <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
           Student Submissions
         </h3>
         <Table

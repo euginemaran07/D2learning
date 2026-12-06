@@ -49,7 +49,9 @@ export const AdminCatalogTab: React.FC = () => {
   const queryClient = useQueryClient();
   const { showToast } = useToast();
 
-  const [subTab, setSubTab] = useState<'courses' | 'batches' | 'programs' | 'mentors'>('courses');
+  const [subTab, setSubTab] = useState<'courses' | 'batches' | 'programs' | 'mentors'>(
+    'courses'
+  );
 
   // Data queries
   const { data: coursesData } = useQuery({
@@ -93,8 +95,12 @@ export const AdminCatalogTab: React.FC = () => {
   const [cLessons, setCLessons] = useState('32 Lessons');
   const [cPrice, setCPrice] = useState('4999');
   const [cImage, setCImage] = useState('/media/course_fullstack-1024w.webp');
-  const [cSyllabus, setCSyllabus] = useState('Foundations & Tooling\nCore Architecture\nCapstone Delivery');
-  const [cOutcomes, setCOutcomes] = useState('Build production applications\nDeploy real services');
+  const [cSyllabus, setCSyllabus] = useState(
+    'Foundations & Tooling\nCore Architecture\nCapstone Delivery'
+  );
+  const [cOutcomes, setCOutcomes] = useState(
+    'Build production applications\nDeploy real services'
+  );
   const [cStatus, setCStatus] = useState<PublishStatus>('published');
 
   const openCourseModal = (course?: CourseDTO) => {
@@ -153,8 +159,14 @@ export const AdminCatalogTab: React.FC = () => {
         priceInr: priceNum,
         isFree: priceNum === 0,
         imageUrl: cImage,
-        syllabus: cSyllabus.split('\n').map((s) => s.trim()).filter(Boolean),
-        outcomes: cOutcomes.split('\n').map((s) => s.trim()).filter(Boolean),
+        syllabus: cSyllabus
+          .split('\n')
+          .map((s) => s.trim())
+          .filter(Boolean),
+        outcomes: cOutcomes
+          .split('\n')
+          .map((s) => s.trim())
+          .filter(Boolean),
         status: cStatus,
       };
       return editingCourse
@@ -390,8 +402,8 @@ export const AdminCatalogTab: React.FC = () => {
       sortValue: (c) => c.title.toLowerCase(),
       render: (c) => (
         <div>
-          <p className="font-bold text-slate-900 dark:text-white">{c.title}</p>
-          <p className="text-xs text-slate-500 dark:text-emerald-200/70">
+          <p className="font-bold text-[var(--text-primary)]">{c.title}</p>
+          <p className="text-xs text-[var(--text-muted)]">
             {c.category} · {c.level}
           </p>
         </div>
@@ -406,7 +418,9 @@ export const AdminCatalogTab: React.FC = () => {
       key: 'price',
       header: 'Price',
       render: (c) => (
-        <span className="text-xs font-bold tabular-nums">{formatInr(c.priceInr, c.isFree)}</span>
+        <span className="text-xs font-bold tabular-nums">
+          {formatInr(c.priceInr, c.isFree)}
+        </span>
       ),
     },
     {
@@ -423,7 +437,7 @@ export const AdminCatalogTab: React.FC = () => {
             <Edit2 className="w-3.5 h-3.5" />
           </Button>
           <Button size="sm" variant="ghost" onClick={() => deleteCourse.mutate(c.id)}>
-            <Trash2 className="w-3.5 h-3.5 text-red-600" />
+            <Trash2 className="w-3.5 h-3.5 text-[var(--danger-text)]" />
           </Button>
         </div>
       ),
@@ -436,10 +450,8 @@ export const AdminCatalogTab: React.FC = () => {
       header: 'Batch',
       render: (b) => (
         <div>
-          <p className="font-bold text-slate-900 dark:text-white">{b.name}</p>
-          <p className="text-xs text-slate-500 dark:text-emerald-200/70">
-            {b.courseTitle ?? b.courseId}
-          </p>
+          <p className="font-bold text-[var(--text-primary)]">{b.name}</p>
+          <p className="text-xs text-[var(--text-muted)]">{b.courseTitle ?? b.courseId}</p>
         </div>
       ),
     },
@@ -451,7 +463,9 @@ export const AdminCatalogTab: React.FC = () => {
     {
       key: 'teacher',
       header: 'Teacher',
-      render: (b) => <span className="text-xs font-semibold">{b.teacherName ?? 'Unassigned'}</span>,
+      render: (b) => (
+        <span className="text-xs font-semibold">{b.teacherName ?? 'Unassigned'}</span>
+      ),
     },
     {
       key: 'status',
@@ -475,8 +489,8 @@ export const AdminCatalogTab: React.FC = () => {
       header: 'Program',
       render: (p) => (
         <div>
-          <p className="font-bold text-slate-900 dark:text-white">{p.title}</p>
-          <p className="text-xs text-slate-500 dark:text-emerald-200/70">
+          <p className="font-bold text-[var(--text-primary)]">{p.title}</p>
+          <p className="text-xs text-[var(--text-muted)]">
             {p.badge} · {p.duration}
           </p>
         </div>
@@ -501,7 +515,7 @@ export const AdminCatalogTab: React.FC = () => {
             <Edit2 className="w-3.5 h-3.5" />
           </Button>
           <Button size="sm" variant="ghost" onClick={() => deleteProgram.mutate(p.id)}>
-            <Trash2 className="w-3.5 h-3.5 text-red-600" />
+            <Trash2 className="w-3.5 h-3.5 text-[var(--danger-text)]" />
           </Button>
         </div>
       ),
@@ -514,8 +528,8 @@ export const AdminCatalogTab: React.FC = () => {
       header: 'Mentor',
       render: (m) => (
         <div>
-          <p className="font-bold text-slate-900 dark:text-white">{m.name}</p>
-          <p className="text-xs text-slate-500 dark:text-emerald-200/70">{m.role}</p>
+          <p className="font-bold text-[var(--text-primary)]">{m.name}</p>
+          <p className="text-xs text-[var(--text-muted)]">{m.role}</p>
         </div>
       ),
     },
@@ -538,7 +552,7 @@ export const AdminCatalogTab: React.FC = () => {
             <Edit2 className="w-3.5 h-3.5" />
           </Button>
           <Button size="sm" variant="ghost" onClick={() => deleteMentor.mutate(m.id)}>
-            <Trash2 className="w-3.5 h-3.5 text-red-600" />
+            <Trash2 className="w-3.5 h-3.5 text-[var(--danger-text)]" />
           </Button>
         </div>
       ),
@@ -598,7 +612,9 @@ export const AdminCatalogTab: React.FC = () => {
           data={courses}
           columns={courseCols}
           rowKey={(c) => c.id}
-          emptyState={<EmptyState title="No courses yet" description="Create your first course." />}
+          emptyState={
+            <EmptyState title="No courses yet" description="Create your first course." />
+          }
         />
       )}
       {subTab === 'batches' && (
@@ -606,7 +622,9 @@ export const AdminCatalogTab: React.FC = () => {
           data={batchesData?.data ?? []}
           columns={batchCols}
           rowKey={(b) => b.id}
-          emptyState={<EmptyState title="No batches yet" description="Create a cohort batch." />}
+          emptyState={
+            <EmptyState title="No batches yet" description="Create a cohort batch." />
+          }
         />
       )}
       {subTab === 'programs' && (
@@ -614,7 +632,9 @@ export const AdminCatalogTab: React.FC = () => {
           data={programsData?.data ?? []}
           columns={programCols}
           rowKey={(p) => p.id}
-          emptyState={<EmptyState title="No programs yet" description="Create a career program." />}
+          emptyState={
+            <EmptyState title="No programs yet" description="Create a career program." />
+          }
         />
       )}
       {subTab === 'mentors' && (
@@ -622,7 +642,9 @@ export const AdminCatalogTab: React.FC = () => {
           data={mentorsData?.data ?? []}
           columns={mentorCols}
           rowKey={(m) => m.id}
-          emptyState={<EmptyState title="No mentors yet" description="Add faculty mentor profiles." />}
+          emptyState={
+            <EmptyState title="No mentors yet" description="Add faculty mentor profiles." />
+          }
         />
       )}
 
@@ -655,7 +677,12 @@ export const AdminCatalogTab: React.FC = () => {
           </div>
 
           <FormField label="Description" htmlFor="cm-desc" required>
-            <Textarea id="cm-desc" rows={3} value={cDesc} onChange={(e) => setCDesc(e.target.value)} />
+            <Textarea
+              id="cm-desc"
+              rows={3}
+              value={cDesc}
+              onChange={(e) => setCDesc(e.target.value)}
+            />
           </FormField>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -713,7 +740,11 @@ export const AdminCatalogTab: React.FC = () => {
               </Select>
             </FormField>
             <FormField label="Duration Label" htmlFor="cm-dur">
-              <Input id="cm-dur" value={cDuration} onChange={(e) => setCDuration(e.target.value)} />
+              <Input
+                id="cm-dur"
+                value={cDuration}
+                onChange={(e) => setCDuration(e.target.value)}
+              />
             </FormField>
             <FormField label="Duration Bucket" htmlFor="cm-bucket">
               <Select
@@ -732,7 +763,11 @@ export const AdminCatalogTab: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <FormField label="Lessons Label" htmlFor="cm-lessons">
-              <Input id="cm-lessons" value={cLessons} onChange={(e) => setCLessons(e.target.value)} />
+              <Input
+                id="cm-lessons"
+                value={cLessons}
+                onChange={(e) => setCLessons(e.target.value)}
+              />
             </FormField>
             <FormField label="Fee (INR)" htmlFor="cm-price">
               <Input
@@ -900,7 +935,11 @@ export const AdminCatalogTab: React.FC = () => {
           </FormField>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <FormField label="Badge" htmlFor="pm-badge">
-              <Input id="pm-badge" value={pBadge} onChange={(e) => setPBadge(e.target.value)} />
+              <Input
+                id="pm-badge"
+                value={pBadge}
+                onChange={(e) => setPBadge(e.target.value)}
+              />
             </FormField>
             <FormField label="Duration" htmlFor="pm-dur">
               <Input
@@ -960,21 +999,38 @@ export const AdminCatalogTab: React.FC = () => {
               <Input id="mm-name" value={mName} onChange={(e) => setMName(e.target.value)} />
             </FormField>
             <FormField label="Badge" htmlFor="mm-badge" required>
-              <Input id="mm-badge" value={mBadge} onChange={(e) => setMBadge(e.target.value)} />
+              <Input
+                id="mm-badge"
+                value={mBadge}
+                onChange={(e) => setMBadge(e.target.value)}
+              />
             </FormField>
           </div>
           <FormField label="Role / Title" htmlFor="mm-role" required>
             <Input id="mm-role" value={mRole} onChange={(e) => setMRole(e.target.value)} />
           </FormField>
           <FormField label="Bio" htmlFor="mm-bio" required>
-            <Textarea id="mm-bio" rows={3} value={mBio} onChange={(e) => setMBio(e.target.value)} />
+            <Textarea
+              id="mm-bio"
+              rows={3}
+              value={mBio}
+              onChange={(e) => setMBio(e.target.value)}
+            />
           </FormField>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField label="Core Skills" htmlFor="mm-skills">
-              <Input id="mm-skills" value={mSkills} onChange={(e) => setMSkills(e.target.value)} />
+              <Input
+                id="mm-skills"
+                value={mSkills}
+                onChange={(e) => setMSkills(e.target.value)}
+              />
             </FormField>
             <FormField label="Office Hours" htmlFor="mm-hours">
-              <Input id="mm-hours" value={mHours} onChange={(e) => setMHours(e.target.value)} />
+              <Input
+                id="mm-hours"
+                value={mHours}
+                onChange={(e) => setMHours(e.target.value)}
+              />
             </FormField>
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -982,7 +1038,11 @@ export const AdminCatalogTab: React.FC = () => {
               <Input id="mm-exp" value={mExp} onChange={(e) => setMExp(e.target.value)} />
             </FormField>
             <FormField label="Students Mentored" htmlFor="mm-st">
-              <Input id="mm-st" value={mMentored} onChange={(e) => setMMentored(e.target.value)} />
+              <Input
+                id="mm-st"
+                value={mMentored}
+                onChange={(e) => setMMentored(e.target.value)}
+              />
             </FormField>
           </div>
           <div className="flex justify-end gap-2">

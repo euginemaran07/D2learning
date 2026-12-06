@@ -63,25 +63,23 @@ export const ProfileSecurityPanel: React.FC = () => {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 shadow-xs space-y-6">
-        <div className="flex items-center gap-4 border-b border-slate-100 dark:border-emerald-900 pb-5">
+      <div className="rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-6 shadow-[var(--shadow-card)] space-y-6">
+        <div className="flex items-center gap-4 border-b border-[var(--border-subtle)] pb-5">
           <Avatar initials={user.avatarInitials} size="lg" />
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-lg font-extrabold text-slate-950 dark:text-white truncate">
+              <h3 className="font-display text-lg font-extrabold text-[var(--text-primary)] truncate">
                 {user.name}
               </h3>
               <Badge tone="emerald">{user.role}</Badge>
             </div>
-            <p className="text-xs text-slate-500 dark:text-emerald-200/70 truncate">
-              {user.email}
-            </p>
+            <p className="text-xs text-[var(--text-muted)] truncate">{user.email}</p>
           </div>
         </div>
 
         <form onSubmit={profileForm.handleSubmit(onSaveProfile)} className="space-y-4">
-          <h4 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-            <UserCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+          <h4 className="text-sm font-extrabold text-[var(--text-primary)] flex items-center gap-2">
+            <UserCheck className="w-4 h-4 text-[var(--accent-secondary)]" />
             <span>Profile & Contact Details</span>
           </h4>
 
@@ -143,14 +141,14 @@ export const ProfileSecurityPanel: React.FC = () => {
         </form>
       </div>
 
-      <div className="rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 shadow-xs space-y-5">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-emerald-900 pb-5">
+      <div className="rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-6 shadow-[var(--shadow-card)] space-y-5">
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-5">
           <div>
-            <h4 className="text-base font-extrabold text-slate-950 dark:text-white flex items-center gap-2">
-              <KeyRound className="w-4 h-4 text-orange-600 dark:text-orange-400" />
+            <h4 className="font-display text-base font-extrabold text-[var(--text-primary)] flex items-center gap-2">
+              <KeyRound className="w-4 h-4 text-[var(--accent-secondary)]" />
               <span>Change Password</span>
             </h4>
-            <p className="text-xs text-slate-600 dark:text-emerald-200/75 mt-1">
+            <p className="text-xs text-[var(--text-muted)] mt-1">
               Use at least 8 characters with an uppercase letter and a number.
             </p>
           </div>

@@ -258,7 +258,7 @@ test.describe('D2 Learning Root Academy — Reference Platform E2E', () => {
     await expect(page.getByText(/Thank you, Lakshmi Narayanan!/i)).toBeVisible();
   });
 
-  test('8. Hero Virtual Abacus: bead slide, roving keyboard, responsive rods, light/dark & reduced motion', async ({
+  test('8. Hero Virtual Abacus: bead slide, roving keyboard, responsive rods, light mode & reduced motion', async ({
     page,
   }) => {
     const rodExpectations = [
@@ -315,7 +315,7 @@ test.describe('D2 Learning Root Academy — Reference Platform E2E', () => {
       }
     }
 
-    // Desktop click + roving keyboard + hidden aria-live value + dark mode
+    // Desktop click + roving keyboard + hidden aria-live value + light-only frame variable
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     const abacus = page.getByRole('group', { name: 'Abacus' });
@@ -341,12 +341,12 @@ test.describe('D2 Learning Root Academy — Reference Platform E2E', () => {
     await page.keyboard.press('Enter');
     await expect(rod12OneBead).toHaveAttribute('aria-pressed', 'true');
 
-    // Toggle Dark mode via navbar theme button and confirm dark frame variable updates
-    await page.getByRole('button', { name: /Switch to dark mode/i }).click();
-    const darkFrameVar = await abacus.evaluate((el) =>
+    // Confirm light-only mode (no theme toggle button and light frame variable)
+    await expect(page.getByRole('button', { name: /Switch to dark mode/i })).toHaveCount(0);
+    const frameVar = await abacus.evaluate((el) =>
       getComputedStyle(el).getPropertyValue('--ha-frame').trim()
     );
-    expect(darkFrameVar).toBe('#7a604b');
+    expect(frameVar).toBe('#6a5240');
 
     // Reduced motion removes bead & board transitions
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -359,7 +359,7 @@ test.describe('D2 Learning Root Academy — Reference Platform E2E', () => {
     expect(reducedDur).toBeLessThanOrEqual(0.001);
   });
 
-  test('9. Kids course cards render 4:3 photos with alt text, naturalWidth > 0, equal row heights & dark mode', async ({
+  test('9. Kids course cards render 4:3 photos with alt text, naturalWidth > 0 & equal row heights', async ({
     page,
   }) => {
     const seededSlugs = [
@@ -439,11 +439,11 @@ test.describe('D2 Learning Root Academy — Reference Platform E2E', () => {
       }
     }
 
-    // Dark mode check on / and /courses/kids at 1440px and 390px
+    // Light-only check on /courses/kids (no dark toggle, no dark class)
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/courses/kids');
-    await page.getByRole('button', { name: /Switch to dark mode/i }).click();
-    await expect(page.locator('html')).toHaveClass(/dark/);
+    await expect(page.getByRole('button', { name: /Switch to dark mode/i })).toHaveCount(0);
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
     const abacusCard = page.locator('article[data-course-slug="abacus-kids"]').first();
     await abacusCard.scrollIntoViewIfNeeded();
     await expect(abacusCard.locator('img')).toBeVisible();

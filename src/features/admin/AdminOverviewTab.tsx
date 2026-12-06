@@ -24,23 +24,21 @@ interface HorizontalBarChartProps {
 const HorizontalBarChart: React.FC<HorizontalBarChartProps> = ({ title, items }) => {
   const max = Math.max(1, ...items.map((i) => i.value));
   return (
-    <div className="rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 shadow-xs space-y-4">
-      <h3 className="text-base font-extrabold text-slate-950 dark:text-white">{title}</h3>
+    <div className="rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-6 shadow-[var(--shadow-card)] space-y-4">
+      <h3 className="font-display text-base font-extrabold text-[var(--text-primary)]">
+        {title}
+      </h3>
       {items.length === 0 ? (
-        <p className="text-sm text-slate-500 dark:text-emerald-200/70">No records yet.</p>
+        <p className="text-sm text-[var(--text-muted)]">No records yet.</p>
       ) : (
         <div className="space-y-3">
           {items.map((item) => (
             <div key={item.label} className="space-y-1">
               <div className="flex items-center justify-between text-xs font-bold">
-                <span className="text-slate-700 dark:text-emerald-100 capitalize">
-                  {item.label}
-                </span>
-                <span className="text-slate-950 dark:text-white tabular-nums">
-                  {item.value}
-                </span>
+                <span className="text-[var(--text-body)] capitalize">{item.label}</span>
+                <span className="text-[var(--text-primary)] tabular-nums">{item.value}</span>
               </div>
-              <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-emerald-950 overflow-hidden">
+              <div className="h-2.5 w-full rounded-full bg-[var(--surface-tint)] overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${item.colorClass}`}
                   style={{ width: `${Math.round((item.value / max) * 100)}%` }}
@@ -69,9 +67,19 @@ export const AdminOverviewTab: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-        <StatCard label="Students" value={stats.students} icon={GraduationCap} tone="emerald" />
+        <StatCard
+          label="Students"
+          value={stats.students}
+          icon={GraduationCap}
+          tone="emerald"
+        />
         <StatCard label="Teachers" value={stats.teachers} icon={Users} tone="teal" />
-        <StatCard label="Published Courses" value={stats.activeCourses} icon={BookOpen} tone="emerald" />
+        <StatCard
+          label="Published Courses"
+          value={stats.activeCourses}
+          icon={BookOpen}
+          tone="emerald"
+        />
         <StatCard
           label="Pending Enrollments"
           value={stats.pendingEnrollments}
@@ -100,12 +108,12 @@ export const AdminOverviewTab: React.FC = () => {
             value: e.count,
             colorClass:
               e.status === 'approved'
-                ? 'bg-emerald-600'
+                ? 'bg-[var(--accent-primary)]'
                 : e.status === 'pending'
-                ? 'bg-amber-500'
-                : e.status === 'rejected'
-                ? 'bg-red-500'
-                : 'bg-teal-600',
+                  ? 'bg-[var(--accent-secondary)]'
+                  : e.status === 'rejected'
+                    ? 'bg-[var(--danger-solid)]'
+                    : 'bg-[var(--accent-soft)]',
           }))}
         />
         <HorizontalBarChart
@@ -113,22 +121,22 @@ export const AdminOverviewTab: React.FC = () => {
           items={stats.coursesByCategory.map((c) => ({
             label: c.category,
             value: c.count,
-            colorClass: 'bg-gradient-to-r from-[#063a23] to-[#f07412]',
+            colorClass: 'bg-gradient-to-r from-[var(--green-800)] to-[var(--green-500)]',
           }))}
         />
       </div>
 
-      <div className="rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 p-6 shadow-xs space-y-4">
+      <div className="rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-6 shadow-[var(--shadow-card)] space-y-4">
         <div className="flex items-center gap-2">
-          <Activity className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
-          <h3 className="text-base font-extrabold text-slate-950 dark:text-white">
+          <Activity className="w-5 h-5 text-[var(--accent-primary)]" />
+          <h3 className="font-display text-base font-extrabold text-[var(--text-primary)]">
             Recent Audit Trail
           </h3>
         </div>
         {stats.recentAudit.length === 0 ? (
-          <p className="text-sm text-slate-500 dark:text-emerald-200/70">No activity recorded yet.</p>
+          <p className="text-sm text-[var(--text-muted)]">No activity recorded yet.</p>
         ) : (
-          <div className="divide-y divide-slate-100 dark:divide-emerald-900/60">
+          <div className="divide-y divide-[var(--border-subtle)]">
             {stats.recentAudit.map((entry) => (
               <div
                 key={entry.id}
@@ -136,15 +144,15 @@ export const AdminOverviewTab: React.FC = () => {
               >
                 <div className="flex items-center gap-2 flex-wrap">
                   <Badge tone="slate">{entry.action}</Badge>
-                  <span className="font-semibold text-slate-800 dark:text-emerald-100">
+                  <span className="font-semibold text-[var(--text-primary)]">
                     {entry.actorEmail ?? 'System'}
                   </span>
-                  <span className="text-slate-500 dark:text-emerald-200/60">
+                  <span className="text-[var(--text-muted)]">
                     {entry.entityType}
                     {entry.entityId ? ` #${entry.entityId.slice(0, 8)}` : ''}
                   </span>
                 </div>
-                <span className="text-slate-400 dark:text-emerald-200/50">
+                <span className="text-[var(--text-muted)]">
                   {formatDateTime(entry.createdAt)}
                 </span>
               </div>

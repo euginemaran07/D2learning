@@ -32,7 +32,7 @@ export const Dropdown: React.FC<DropdownProps> = ({ label, items }) => {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-emerald-800 bg-white dark:bg-[#071e15] px-3 py-2 text-xs font-bold text-slate-700 dark:text-emerald-100 hover:bg-slate-50"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)] px-3 py-2 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--surface-tint)]"
       >
         <span>{label}</span>
         <ChevronDown className="w-3.5 h-3.5" />
@@ -40,7 +40,7 @@ export const Dropdown: React.FC<DropdownProps> = ({ label, items }) => {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 mt-1.5 w-48 rounded-xl border border-slate-200 dark:border-emerald-800 bg-white dark:bg-[#071e15] shadow-xl py-1 z-30"
+          className="absolute right-0 mt-1.5 w-48 rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)] shadow-[var(--shadow-elevated)] py-1 z-30"
         >
           {items.map((item) => (
             <button
@@ -51,10 +51,8 @@ export const Dropdown: React.FC<DropdownProps> = ({ label, items }) => {
                 setOpen(false);
                 item.onClick();
               }}
-              className={`w-full text-left px-3.5 py-2 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-emerald-900/50 ${
-                item.danger
-                  ? 'text-red-600 dark:text-red-400'
-                  : 'text-slate-700 dark:text-emerald-100'
+              className={`w-full text-left px-3.5 py-2 text-xs font-semibold hover:bg-[var(--surface-tint)] ${
+                item.danger ? 'text-[var(--danger-text)]' : 'text-[var(--text-primary)]'
               }`}
             >
               {item.label}

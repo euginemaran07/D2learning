@@ -25,7 +25,7 @@ export const MathCourseCard: React.FC<MathCourseCardProps> = ({ course }) => {
 
   return (
     <article
-      className={`rounded-3xl border-2 ${meta.accentBorderClass} bg-white dark:bg-[#071e15] shadow-[0_6px_22px_rgba(23,35,71,0.06)] hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col overflow-hidden`}
+      className={`rounded-3xl border-2 ${meta.accentBorderClass} bg-[var(--surface-card)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elevated)] hover:-translate-y-1 transition-all flex flex-col overflow-hidden`}
     >
       <div className="p-4 pb-0">
         <CourseVisualSvg
@@ -43,19 +43,19 @@ export const MathCourseCard: React.FC<MathCourseCardProps> = ({ course }) => {
             {meta.group}
           </span>
           {meta.posterTag && (
-            <span className="text-[11px] font-bold text-slate-500 dark:text-emerald-200/80">
+            <span className="text-[11px] font-bold text-[var(--text-muted)]">
               {meta.posterTag}
             </span>
           )}
         </div>
 
-        <h3 className="font-display text-xl font-bold text-[#172347] dark:text-white leading-snug">
+        <h3 className="font-display text-xl font-bold text-[var(--text-primary)] leading-snug">
           <Link to={`/courses/${course.slug}`} className="hover:underline">
             {course.title}
           </Link>
         </h3>
 
-        <p className="text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed line-clamp-2">
+        <p className="text-sm text-[var(--text-muted)] leading-relaxed line-clamp-2">
           {course.description}
         </p>
 
@@ -63,25 +63,23 @@ export const MathCourseCard: React.FC<MathCourseCardProps> = ({ course }) => {
           {chips.map((chip) => (
             <span
               key={chip}
-              className="px-2.5 py-1 rounded-lg bg-[#FFFDF7] dark:bg-[#082419] border border-slate-200 dark:border-emerald-900 text-[11px] font-bold text-[#172347] dark:text-emerald-100"
+              className="px-2.5 py-1 rounded-lg bg-[var(--surface-tint)] border border-[var(--border-subtle)] text-[11px] font-bold text-[var(--text-primary)]"
             >
               {chip}
             </span>
           ))}
         </div>
 
-        <div className="mt-auto pt-4 border-t border-slate-100 dark:border-emerald-900 space-y-3">
+        <div className="mt-auto pt-4 border-t border-[var(--border-subtle)] space-y-3">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-slate-500 dark:text-emerald-200/75">Fee</span>
-            <span className="font-extrabold text-[#172347] dark:text-amber-300">
-              {feeDisplay}
-            </span>
+            <span className="font-semibold text-[var(--text-muted)]">Fee</span>
+            <span className="font-extrabold text-[var(--text-primary)]">{feeDisplay}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <Link
               to={`/courses/${course.slug}`}
-              className="flex-1 min-h-11 px-3.5 py-2 rounded-xl bg-[#172347] hover:bg-[#223466] dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+              className="flex-1 min-h-11 px-3.5 py-2 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
             >
               <span>Learn More</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -90,9 +88,12 @@ export const MathCourseCard: React.FC<MathCourseCardProps> = ({ course }) => {
               href={whatsappLink}
               target="_blank"
               rel="noreferrer"
-              className="min-h-11 px-3.5 py-2 rounded-xl bg-[#2E7D32] hover:bg-[#236327] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+              className="min-h-11 px-3.5 py-2 rounded-xl bg-[var(--surface-tint)] hover:bg-[var(--surface-tint-hover)] text-[var(--text-primary)] border border-[var(--border-default)] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
             >
-              <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              <MessageCircle
+                className="w-3.5 h-3.5 text-[var(--accent-secondary)]"
+                aria-hidden="true"
+              />
               <span>Ask on WhatsApp</span>
             </a>
           </div>

@@ -19,19 +19,23 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_CLASSES: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary:
-    'bg-[#063a23] hover:bg-emerald-900 text-white shadow-sm dark:bg-emerald-600 dark:hover:bg-emerald-500',
-  navy: 'bg-[#063a23] hover:bg-emerald-900 text-white shadow-sm dark:bg-emerald-600 dark:hover:bg-emerald-500',
-  amber: 'bg-amber-400 hover:bg-amber-300 text-[#063a23] shadow-xs',
-  coral: 'bg-[#ea580c] hover:bg-[#c2410c] text-white shadow-sm',
-  green: 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm',
-  accent: 'bg-[#ea580c] hover:bg-[#c2410c] text-white shadow-sm',
+    'bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white shadow-[var(--shadow-card)]',
+  navy: 'bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white shadow-[var(--shadow-card)]',
+  amber:
+    'bg-[var(--surface-tint)] hover:bg-[var(--surface-tint-hover)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-[var(--shadow-card)]',
+  coral:
+    'bg-[var(--accent-secondary)] hover:bg-[var(--accent-primary)] text-white shadow-[var(--shadow-card)]',
+  green:
+    'bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white shadow-[var(--shadow-card)]',
+  accent:
+    'bg-[var(--accent-secondary)] hover:bg-[var(--accent-primary)] text-white shadow-[var(--shadow-card)]',
   secondary:
-    'bg-[#f0faf5] hover:bg-emerald-100 text-[#0c462e] dark:bg-[#082419] dark:text-emerald-100 dark:hover:bg-emerald-950',
+    'bg-[var(--surface-tint)] hover:bg-[var(--surface-tint-hover)] text-[var(--text-primary)] border border-[var(--border-subtle)]',
   outline:
-    'border border-slate-200 bg-white hover:bg-[#f0faf5] text-[#0c462e] dark:border-emerald-800 dark:bg-[#071e15] dark:text-emerald-100 dark:hover:bg-emerald-950',
-  ghost:
-    'text-[#0c462e] hover:bg-[#f0faf5] dark:text-emerald-100 dark:hover:bg-emerald-950/70',
-  danger: 'bg-red-600 hover:bg-red-700 text-white shadow-sm',
+    'border border-[var(--border-default)] bg-[var(--surface-card)] hover:bg-[var(--surface-tint)] text-[var(--text-primary)]',
+  ghost: 'text-[var(--text-primary)] hover:bg-[var(--surface-tint)]',
+  danger:
+    'bg-[var(--danger-solid)] hover:bg-[var(--danger-solid-hover)] text-white shadow-[var(--shadow-card)]',
 };
 
 const SIZE_CLASSES: Record<NonNullable<ButtonProps['size']>, string> = {
@@ -55,7 +59,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ea580c] disabled:opacity-50 disabled:cursor-not-allowed sm:whitespace-nowrap ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] disabled:opacity-50 disabled:cursor-not-allowed sm:whitespace-nowrap ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...props}
     >
       {loading && <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />}

@@ -42,17 +42,17 @@ export const ResetPasswordPage: React.FC = () => {
         title="Choose New Password"
         description="Set a new password for your account."
       />
-      <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 shadow-xl p-7 space-y-5">
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
+      <div className="w-full max-w-md rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] shadow-[var(--shadow-elevated)] p-7 space-y-5">
+        <h1 className="font-display text-2xl font-bold text-[var(--text-primary)]">
           Choose a new password
         </h1>
 
         {done ? (
-          <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-xs space-y-3">
+          <div className="p-4 rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-default)] text-xs text-[var(--text-primary)] space-y-3">
             <p>Your password has been updated cleanly.</p>
             <Link
               to="/login"
-              className="inline-block font-bold text-[#063a23] dark:text-emerald-300 underline"
+              className="inline-block font-bold text-[var(--accent-primary)] underline"
             >
               Sign In Now
             </Link>
@@ -60,7 +60,7 @@ export const ResetPasswordPage: React.FC = () => {
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
             {errors.root?.message && (
-              <p role="alert" className="text-xs font-semibold text-red-600">
+              <p role="alert" className="text-xs font-semibold text-[var(--danger-text)]">
                 {errors.root.message}
               </p>
             )}
@@ -78,7 +78,7 @@ export const ResetPasswordPage: React.FC = () => {
                 {...register('password')}
               />
             </FormField>
-            <Button type="submit" variant="accent" loading={isSubmitting} className="w-full">
+            <Button type="submit" variant="primary" loading={isSubmitting} className="w-full">
               Update Password
             </Button>
           </form>

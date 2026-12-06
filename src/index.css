@@ -1,7 +1,5 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @font-face {
   font-family: 'JetBrains Mono';
   src: url('/fonts/jetbrains-mono.woff2') format('woff2');
@@ -11,45 +9,64 @@
 }
 
 :root {
-  --brand-primary: #063a23;
-  --brand-primary-deep: #04120c;
-  --brand-primary-hover: #084c2e;
-  --brand-primary-text: #0c462e;
-  --brand-amber: #fbbf24;
-  --brand-coral: #ea580c;
-  --brand-coral-strong: #c2410c;
-  --brand-green: #059669;
-  --brand-teal: #0f766e;
-  --brand-purple: #7e22ce;
-  --surface-bg: #ffffff;
-  --surface-tint: #f0faf5;
-  --surface-warm: #fff7ee;
-  --card-border: #e2e8f0;
-  --text-main: #0f172a;
-  --text-muted: #475569;
+  /* White & Green Palette Scale */
+  --white: #ffffff;
+  --white-soft: #f8fbf9;
+  --green-25: #f3f9f5;
+  --green-50: #eaf5ee;
+  --green-100: #d5ebdd;
+  --green-200: #b0d8bf;
+  --green-300: #7fbf98;
+  --green-400: #4aa16c;
+  --green-500: #268049;
+  --green-600: #1a6839;
+  --green-700: #11522b;
+  --green-800: #0a3b1e;
+  --green-900: #062814;
+  --green-950: #03180c;
 
-  /* Mapped legacy tokens -> Front-Page Root Emerald & Orange Palette */
-  --brand-navy: var(--brand-primary);
-  --brand-navy-deep: var(--brand-primary-deep);
+  /* Semantic Surface, Text & Border Tokens (Light Mode) */
+  --surface-page: var(--white-soft);
+  --surface-card: var(--white);
+  --surface-subtle: var(--green-25);
+  --surface-tint: var(--green-50);
+  --surface-tint-hover: var(--green-100);
+  --surface-header: rgba(255, 255, 255, 0.96);
+  --surface-dark: var(--green-800);
+  --surface-dark-deep: var(--green-900);
+  --surface-overlay: rgba(6, 40, 20, 0.55);
 
-  /* Math-world public theme palette */
-  --math-navy: #172347;
-  --math-amber: #f8b91e;
-  --math-coral: #f26a21;
-  --math-leaf: #5a9e3b;
-  --math-sky: #3aa6f0;
-  --math-purple: #6b33d6;
-  --math-paper: #fffdf7;
-}
+  --text-primary: var(--green-900);
+  --text-body: #1f3b2a;
+  --text-muted: #476854;
+  --text-on-dark: var(--white);
+  --text-on-dark-muted: var(--green-100);
 
-.dark {
-  --surface-bg: #04120c;
-  --surface-tint: #071e15;
-  --surface-warm: #082419;
-  --card-border: #064e3b;
-  --text-main: #f8fafc;
-  --text-muted: #a7f3d0;
-  --math-paper: #06140e;
+  --border-subtle: var(--green-100);
+  --border-default: var(--green-200);
+  --border-strong: var(--green-600);
+  --border-on-dark: rgba(255, 255, 255, 0.16);
+
+  --accent-primary: var(--green-700);
+  --accent-primary-hover: var(--green-800);
+  --accent-secondary: var(--green-600);
+  --accent-soft: var(--green-50);
+  --accent-highlight: var(--green-300);
+
+  --shadow-card: 0 2px 14px rgba(10, 59, 30, 0.06);
+  --shadow-elevated: 0 12px 32px rgba(6, 40, 20, 0.12);
+
+  /* Minimal Functional Danger Tokens (Errors, Delete, Sign Out only) */
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-text: #991b1b;
+  --danger-solid: #b91c1c;
+  --danger-solid-hover: #991b1b;
+
+  /* Legacy alias mappings for existing utility rules */
+  --surface-bg: var(--surface-page);
+  --card-border: var(--border-subtle);
+  --text-main: var(--text-primary);
 }
 
 @theme {
@@ -104,39 +121,24 @@
 }
 
 .soft-card {
-  background: var(--surface-bg);
-  border: 1px solid var(--card-border);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 1.5rem;
-  box-shadow: 0 2px 14px rgba(6, 58, 35, 0.05);
-}
-
-.dark .soft-card {
-  background: #071e15;
-  border-color: #064e3b;
+  box-shadow: var(--shadow-card);
 }
 
 /* Math-notebook graph paper & subtle motifs */
 .math-grid-bg {
-  background-color: var(--math-paper);
+  background-color: var(--surface-page);
   background-image:
-    linear-gradient(to right, rgba(23, 35, 71, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 35, 71, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(17, 82, 43, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 82, 43, 0.055) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
-.dark .math-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(167, 243, 208, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(167, 243, 208, 0.05) 1px, transparent 1px);
-}
-
 .math-dots-bg {
-  background-image: radial-gradient(rgba(23, 35, 71, 0.1) 1.25px, transparent 1.25px);
+  background-image: radial-gradient(rgba(17, 82, 43, 0.1) 1.25px, transparent 1.25px);
   background-size: 20px 20px;
-}
-
-.dark .math-dots-bg {
-  background-image: radial-gradient(rgba(167, 243, 208, 0.08) 1.25px, transparent 1.25px);
 }
 
 @keyframes marquee-scroll {

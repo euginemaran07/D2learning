@@ -10,11 +10,7 @@ interface MentorDialogProps {
   onBookCall: () => void;
 }
 
-export const MentorDialog: React.FC<MentorDialogProps> = ({
-  mentor,
-  onClose,
-  onBookCall,
-}) => {
+export const MentorDialog: React.FC<MentorDialogProps> = ({ mentor, onClose, onBookCall }) => {
   return (
     <Dialog
       open={Boolean(mentor)}
@@ -40,27 +36,25 @@ export const MentorDialog: React.FC<MentorDialogProps> = ({
           <div className="flex items-center gap-4">
             <Avatar initials={mentor.initials} size="lg" tone={mentor.accentTone} />
             <div>
-              <p className="text-xs font-bold text-orange-600 dark:text-orange-400">
+              <p className="text-xs font-bold text-[var(--accent-secondary)]">
                 {mentor.badge}
               </p>
-              <p className="text-xs text-slate-500 dark:text-emerald-200/75 mt-0.5">
+              <p className="text-xs text-[var(--text-muted)] mt-0.5">
                 {mentor.studentsMentored} mentored · {mentor.experienceYears}
               </p>
             </div>
           </div>
 
-          <p className="text-sm text-slate-600 dark:text-emerald-100/85 leading-relaxed">
-            {mentor.bio}
-          </p>
+          <p className="text-sm text-[var(--text-body)] leading-relaxed">{mentor.bio}</p>
 
-          <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-[#051a11] border border-emerald-100 dark:border-emerald-900 text-xs space-y-1.5">
+          <div className="p-4 rounded-2xl bg-[var(--surface-tint)] border border-[var(--border-subtle)] text-xs space-y-1.5">
             <div>
-              <strong className="text-[#063a23] dark:text-emerald-300">Core Stack: </strong>
-              <span className="text-slate-700 dark:text-emerald-100">{mentor.coreSkills}</span>
+              <strong className="text-[var(--accent-primary)]">Core Stack: </strong>
+              <span className="text-[var(--text-body)]">{mentor.coreSkills}</span>
             </div>
             <div>
-              <strong className="text-[#063a23] dark:text-emerald-300">Live Office Hours: </strong>
-              <span className="text-slate-700 dark:text-emerald-100">{mentor.officeHours}</span>
+              <strong className="text-[var(--accent-primary)]">Live Office Hours: </strong>
+              <span className="text-[var(--text-body)]">{mentor.officeHours}</span>
             </div>
           </div>
         </div>

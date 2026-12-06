@@ -168,14 +168,14 @@ export const AdminPortalPage: React.FC = () => {
         variant="admin"
         groups={SIDEBAR_GROUPS}
         topbarLeft={
-          <div className="flex items-center gap-2 text-sm font-bold text-[#063a23] dark:text-white">
-            <span className="text-slate-400 font-semibold">Admin Portal</span>
-            <span className="text-slate-300">/</span>
-            <span className="truncate">{pageTitle}</span>
+          <div className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+            <span className="text-[var(--text-muted)] font-semibold">Admin Portal</span>
+            <span className="text-[var(--border-default)]">/</span>
+            <span className="font-display truncate">{pageTitle}</span>
           </div>
         }
         topbarRightExtra={
-          <Button variant="amber" size="sm" onClick={() => setUploadOpen(true)}>
+          <Button variant="primary" size="sm" onClick={() => setUploadOpen(true)}>
             <Upload className="w-3.5 h-3.5" />
             <span>Upload Document</span>
           </Button>

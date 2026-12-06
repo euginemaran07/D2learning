@@ -23,7 +23,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       data-allow-x-scroll="true"
-      className={`inline-flex items-center gap-1.5 p-1.5 rounded-full bg-white dark:bg-[#071e15] border border-slate-200 dark:border-emerald-900 shadow-xs overflow-x-auto max-w-full ${className}`}
+      className={`inline-flex items-center gap-1.5 p-1.5 rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] shadow-[var(--shadow-card)] overflow-x-auto max-w-full ${className}`}
     >
       {items.map((item) => {
         const active = value === item.id;
@@ -36,8 +36,8 @@ export function Tabs<T extends string>({
             onClick={() => onChange(item.id)}
             className={`min-h-10 sm:min-h-9 px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors inline-flex items-center gap-2 ${
               active
-                ? 'bg-[#063a23] text-white shadow-xs dark:bg-emerald-600'
-                : 'text-slate-600 dark:text-emerald-200 hover:text-[#0c462e] dark:hover:text-white hover:bg-[#f0faf5] dark:hover:bg-[#082419]'
+                ? 'bg-[var(--accent-primary)] text-white shadow-[var(--shadow-card)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-tint)]'
             }`}
           >
             <span>{item.label}</span>
@@ -45,8 +45,8 @@ export function Tabs<T extends string>({
               <span
                 className={`px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
                   active
-                    ? 'bg-amber-400 text-[#063a23]'
-                    : 'bg-[#f0faf5] text-[#0c462e] dark:bg-[#082419] dark:text-emerald-200'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-[var(--surface-tint)] text-[var(--text-primary)]'
                 }`}
               >
                 {item.count}

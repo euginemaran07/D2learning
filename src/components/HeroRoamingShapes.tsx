@@ -20,22 +20,22 @@ interface RoamItem {
 
 const TONE_CLASSES: Record<BrandTone, { ring: string; circle: string; symbol: string }> = {
   navy: {
-    ring: 'border-2 border-[#172347]/35 dark:border-amber-200/35 bg-transparent',
+    ring: 'border-2 border-[var(--accent-primary)]/30 bg-transparent',
     circle:
-      'bg-[#172347]/10 dark:bg-sky-200/12 text-[#172347] dark:text-slate-100 border border-[#172347]/20 dark:border-sky-200/25',
-    symbol: 'text-[#172347] dark:text-slate-200',
+      'bg-[var(--accent-primary)]/10 text-[var(--text-primary)] border border-[var(--border-default)]',
+    symbol: 'text-[var(--accent-primary)]',
   },
   amber: {
-    ring: 'border-2 border-[#F8B91E]/65 dark:border-[#F8B91E]/45 bg-transparent',
+    ring: 'border-2 border-[var(--accent-secondary)]/55 bg-transparent',
     circle:
-      'bg-[#F8B91E]/22 dark:bg-[#F8B91E]/18 text-[#172347] dark:text-amber-200 border border-[#F8B91E]/45',
-    symbol: 'text-[#B57B00] dark:text-amber-300',
+      'bg-[var(--surface-tint)] text-[var(--text-primary)] border border-[var(--border-strong)]',
+    symbol: 'text-[var(--accent-secondary)]',
   },
   coral: {
-    ring: 'border-2 border-[#F26A21]/45 dark:border-[#F26A21]/40 bg-transparent',
+    ring: 'border-2 border-[var(--accent-soft)]/55 bg-transparent',
     circle:
-      'bg-[#F26A21]/14 dark:bg-[#F26A21]/18 text-[#B84307] dark:text-orange-200 border border-[#F26A21]/30',
-    symbol: 'text-[#F26A21] dark:text-orange-300',
+      'bg-[var(--surface-tint-hover)] text-[var(--accent-primary)] border border-[var(--border-default)]',
+    symbol: 'text-[var(--accent-secondary)]',
   },
 };
 
